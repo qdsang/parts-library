@@ -1,0 +1,38 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 6.5,
+    "px_per_mm": 18,
+    "direction_note": "长脚 = 正极，短脚 = 负极"
+  },
+  "board": {
+    "width_mm": 12,
+    "height_mm": 12,
+    "orientation": "Ø12 × 9.5mm"
+  },
+  "verified": true,
+  "source_note": "极性依据外壳 \"+\" 标识与通用规格书 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "pos",
+      "silkscreen": "+",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "长脚"
+    },
+    {
+      "id": "neg",
+      "silkscreen": "-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "短脚"
+    }
+  ]
+}

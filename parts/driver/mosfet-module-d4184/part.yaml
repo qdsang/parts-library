@@ -1,0 +1,251 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: driver-mosfet-module-d4184
+name: MOS 管驱动模块（D4184）
+aliases:
+  - MOS 模块
+  - MOSFET 模块
+  - 场效应管模块
+  - MOS 管开关模块
+  - PWM 调速模块
+  - XY-MOS
+category: driver
+subcategory: mosfet-switch
+tags:
+  - 大电流
+  - PWM
+  - 3.3V/5V 控制
+  - 单路
+status: draft
+identity:
+  vendor: 多家
+  chip: D4184
+  series: null
+  note: 板上一颗 N 沟道 MOS + 驱动电阻，起到"用小信号开关大电流"的作用。它能 PWM 调速，但不隔离（输入输出共地），这和继电器、光耦模块不一样。
+specs:
+  - key: mosfet
+    label: 开关器件
+    value: D4184（N-MOSFET）
+    source: community
+    verified_at: null
+    note: 卖家口径不一：一类标 5–36V / 15A / 400W，另一类标 40V / 50A，同板不同批
+  - key: vin
+    label: 负载电压
+    value: 5–36
+    unit: V
+    source: community
+    verified_at: null
+    note: 负载电源从这里进，不是从控制板取电
+  - key: vctrl
+    label: 控制电平
+    value: 3.3–20
+    unit: V
+    source: community
+    verified_at: null
+    note: 高电平导通；3.3V 的 ESP32 GPIO 直接推得动
+  - key: pwm
+    label: PWM 频率
+    value: 0–20
+    unit: kHz
+    source: community
+    verified_at: null
+  - key: current
+    label: 通过电流
+    value: 15（标称，加强散热可到 30）
+    unit: A
+    source: community
+    verified_at: null
+    note: 厂家口径，未实测；持续 15A 一定要加散热片
+  - key: size
+    label: 外形
+    value: 34 × 17 × 12
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 位螺钉端子 ×2（IN+/IN-、OUT+/OUT-）+ 控制排针（GND、PWM/TRIG）
+    logic_voltage: 3.3
+    input_voltage:
+      - 5
+      - 36
+    five_v_tolerant: true
+    supply_current_ma:
+      peak: 15000
+    note: 负载负极接 OUT-、正极接 OUT+（低边开关，切的是负极回路）；控制端只需 GND + PWM 两根线。控制地与负载地共地，不能当隔离用。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    note: 板右端上下各一个 Ø3 安装孔（实物照可见，坐标待量）；左端是两组螺钉端子，不受力时也可以只靠双面胶
+capabilities:
+  pwm: true
+  isolation: false
+dimensions:
+  length: 34
+  width: 17
+  height: 12
+  weight: 5
+  bbox_tolerance: 4
+mechanical:
+  grade: approximate
+  source:
+    name: 零件档案里的长宽高（卖家页 / 资料标注）
+    note: 只做外形，长宽直接取 dimensions；板厚、圆角按这类模块的常见值给，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 34, width_mm: 17, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: unmeasured
+  mount_holes: []
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    first_x_mm: 26
+    first_z_mm: 4
+    along: z
+    single_side: a
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+  caveat: "右侧上下各有一个 Ø3 安装孔，两张实物照都能看到，但孔心坐标没量。J1 是 3 孔 2.54 单排（GND / 空 / TRIG-PWM），位置按实物照比例估，没量。左侧是两组螺钉端子（IN± / OUT±），不是排针。外形 34×17、板厚 1.6 是资料/推定值。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: pcb
+      at:
+        - 0
+        - 0
+        - 0
+      size:
+        - 34
+        - 1.6
+        - 17
+      color:
+        - 0.1
+        - 0.2
+        - 0.42
+      metallic: 0.1
+      roughness: 0.6
+    - shape: box
+      name: term-in
+      at:
+        - -11
+        - 5.5
+        - -3
+      size:
+        - 10
+        - 9
+        - 8
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: term-out
+      at:
+        - 11
+        - 5.5
+        - -3
+      size:
+        - 10
+        - 9
+        - 8
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: mos-1
+      at:
+        - -4
+        - 2.6
+        - 3.5
+      size:
+        - 6.5
+        - 2
+        - 6
+      color:
+        - 0.09
+        - 0.09
+        - 0.1
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: mos-2
+      at:
+        - 3
+        - 2.6
+        - 3.5
+      size:
+        - 6.5
+        - 2
+        - 6
+      color:
+        - 0.09
+        - 0.09
+        - 0.1
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: header
+      at:
+        - 15.2
+        - 2
+        - 0
+      size:
+        - 2.6
+        - 2.4
+        - 5.5
+      color:
+        - 0.12
+        - 0.12
+        - 0.13
+      metallic: 0.2
+      roughness: 0.7
+  note: 只建外形：PCB + 两只端子 + 两颗 MOS + 控制排针座。
+stock:
+  qty: 3
+  location: 元件盒 D-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 卖家接线示意：IN± 进、OUT± 出、GND + Trig/PWM 控制，0–20kHz
+  - view: front
+    file: 02-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: XY-MOS 丝印版正面，两端端子与三点控制针位置清楚
+price_summary:
+  currency: CNY
+  range:
+    - 4
+    - 12
+  typical: 7
+  checked_at: null
+  note: 单块 ¥4–8；带散热片或加光耦隔离的版本 ¥10 以上。同等参数下别只看价格，看有没有加续流二极管。
+resources:
+  - type: vendor
+    label: D4184 模块参数与接线（非原厂，卖家整理）
+    url: https://nshopvn.com/product/mach-cong-suat-mosfet-d4184-pwm/
+    accessed_at: 2026-12-15
+    note: 5–36V / 15A / 400W、控制 3.3–20V、0–20kHz、34×17×12 都出自这类页面
+  - type: vendor
+    label: LaskaKit 同款模块页（40V/50A 口径）
+    url: https://www.laskakit.cz/en/relay-and-mosfet/
+    accessed_at: 2026-12-15
+    note: 用来说明"同板不同批参数标法不一"，不是我实测结论

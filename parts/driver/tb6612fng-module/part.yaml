@@ -1,0 +1,176 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-tb6612fng-module
+name: TB6612FNG 双路电机驱动模块
+aliases: [TB6612, TB6612FNG 模块, 6612 驱动, 双路 H 桥]
+category: driver
+subcategory: motor-driver
+tags: [5V, 双路, 1.2A, 低发热, 贴片]
+status: draft
+identity:
+  vendor: Toshiba
+  chip: TB6612FNG
+  series: TB6612
+  note: L298N 的常见替代：MOS 全桥，压降小、不用散热片，1.2A 持续 / 3.2A 峰值。逻辑 3.3V 也能推，适合 ESP32。
+specs:
+  - key: channels
+    label: 通道
+    value: 2 路 H 桥
+    source: official
+    verified_at: null
+  - key: vm
+    label: 电机电压 VM
+    value: 2.5–13.5
+    unit: V
+    source: official
+    verified_at: null
+  - key: vcc
+    label: 逻辑电压 VCC
+    value: 2.7–5.5
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 单路电流
+    value: '1.2'
+    unit: A
+    source: official
+    verified_at: null
+    note: 峰值 3.2A（脉宽 <10ms）；持续超过 1.2A 要自己加散热
+  - key: freq
+    label: PWM 频率
+    value: ≤100
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: standby
+    label: 待机
+    value: STBY 拉低即待机
+    source: official
+    verified_at: null
+    note: STBY 悬空可能不转，很多板子自带下拉，克隆板不一定
+interfaces:
+  electrical:
+    connector: 2×8 排针（2.54，两侧对排）
+    logic_voltage: 3.3
+    input_voltage: [2.5, 13.5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 1
+      peak: 3200
+    note: VM 与 VCC 分开：VM 接电池，VCC 接 3.3/5V 逻辑。两颗电机的地必须和主控共地。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 16
+    note: 板约 26×20mm，自带 0.1uF 与 10uF 滤波
+capabilities: {}
+dimensions:
+  length: 26
+  width: 20
+  height: 5
+  weight: 3
+  bbox_tolerance: 1.5
+  note: 按常见红色模块量，不同批次孔位一致、板宽 ±0.5mm
+mechanical:
+  grade: approximate
+  source:
+    name: 零件档案里的长宽高（卖家页 / 资料标注）
+    note: 只做外形，长宽直接取 dimensions；板厚、圆角按这类模块的常见值给，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 26, width_mm: 20, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 8
+    pitch_mm: 2.54
+    first_x_mm: 4.11
+    row_gap_mm: 17
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "这块板没有独立安装孔：两侧各 8 个大椭圆盘是 2×8 排针孔，四角那几个属于同一列，不是安装孔。外形 26×20 为资料值，板厚按 1.6 推定；排针孔按 pinmap 16 脚与 2.54 节距排出。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.72, 0.16, 0.15]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: header
+      at: [0,2.25, 8.4]
+      size: [20.3, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: header
+      at: [0,2.25, -8.4]
+      size: [20.3, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: chip
+      at: [-1,1.5, 0]
+      size: [10, 1.2, 5.2]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: cap
+      at: [7.5,2, -6]
+      size: [4, 2.6, 4]
+      color: [0.83, 0.74, 0.42]
+      metallic: 0.6
+      roughness: 0.4
+  note: 红色板 + 两侧各 8 针 + SSOP-24 芯片 + 钽电容，按 26×20×5 近似。
+stock:
+  qty: 2
+  location: 元件盒 D-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：左侧 8 针 PWMA/AIN2/AIN1/STBY/BIN1/BIN2/PWMB/GND，右侧 8 针 VM/VCC/GND/AO1/AO2/BO2/BO1/GND
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面只有焊点，丝印全部在正面，插线时按正面字走
+price_summary:
+  currency: CNY
+  range: [6, 15]
+  typical: 9
+  checked_at: null
+  note: 经验区间：裸模块 ¥6–10，带排针焊好的约 ¥10–15。
+resources:
+  - type: datasheet
+    label: Pololu TB6612FNG 载板资料（含引脚表）
+    url: "https://www.pololu.com/product/713"
+    accessed_at: 2026-12-15
+  - type: tutorial
+    label: Adafruit TB6612  breakout 教程
+    url: "https://learn.adafruit.com/adafruit-tb6612-h-bridge-dc-stepper-motor-driver-breakout"
+    accessed_at: 2026-12-15
+  - type: tutorial
+    label: DroneBot Workshop：TB6612FNG 接线与代码
+    url: "https://dronebotworkshop.com/tb6612fng/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

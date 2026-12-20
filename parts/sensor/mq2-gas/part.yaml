@@ -1,0 +1,238 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-mq2-gas
+name: MQ-2 烟雾可燃气体传感器模块
+aliases: [MQ-2, MQ2, 烟雾传感器, 可燃气体模块, 气敏模块]
+category: sensor
+subcategory: gas
+tags: [烟雾, 可燃气体, 模拟+数字双输出, 需预热, 5V]
+status: draft
+identity:
+  vendor: 多家
+  chip: MQ-2 气敏元件（SnO₂）
+  series: MQ 系列
+  note: 酒精棉一擦就报警、打火机的气凑近也响。只能判"有没有"，判不了"多少 ppm"。
+specs:
+  - key: gas
+    label: 可测气体
+    value: 液化气 / 甲烷 / 丙烷 / 氢气 / 酒精 / 烟雾
+    source: official
+    verified_at: null
+    note: 对酒精极度敏感，喷点酒精就报，做成品时要考虑误报
+  - key: supply
+    label: 供电
+    value: 5
+    unit: V
+    source: official
+    verified_at: null
+    note: 必须 5V；3.3V 下加热丝温度不够，读数飘
+  - key: current
+    label: 工作电流
+    value: 150–160
+    unit: mA
+    source: official
+    verified_at: null
+    note: 加热丝常通，电池供电要算进功耗
+  - key: out
+    label: 输出
+    value: AO 模拟 0–5V + DO 数字（阈值可调）
+    source: official
+    verified_at: null
+    note: DO 的阈值靠板上蓝色电位器调，出厂位置各批不同
+  - key: warm
+    label: 预热
+    value: 20 秒起，24 小时到稳定
+    source: official
+    verified_at: null
+    note: 冷启动头几分钟读数偏高，属正常
+  - key: size
+    label: 板尺寸
+    value: 32×20
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 4P 排针（2.54）
+    logic_voltage: 5
+    input_voltage: [5, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 150
+      peak: 160
+    note: DO 输出是 5V 电平，接 3.3V 主控要分压或串电阻；AO 直接进 ADC（ESP32 记得衰减档）。
+  mechanical:
+    mount: hole
+    header_pitch: 2.54
+    pin_count: 4
+    note: 板 32×20mm，4 个 M3 孔（孔距 27×15）；金属罩朝上，别被外壳压住
+capabilities:
+  analog: true
+  digital: true
+buses: []
+dimensions:
+  length: 32
+  width: 20
+  height: 22
+  weight: 7
+  bbox_tolerance: 1.5
+  note: 带标注图为板 32×20、孔距 27×15；含金属罩高约 22mm，连针脚总高约 27mm
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 32
+    width_mm: 20
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 2.5
+      "y": 2.5
+      d: 3.2
+      label: M1
+      pos_source: photo
+    - x: 29.5
+      "y": 2.5
+      d: 3.2
+      label: M2
+      pos_source: photo
+    - x: 29.5
+      "y": 17.5
+      d: 3.2
+      label: M3
+      pos_source: photo
+    - x: 2.5
+      "y": 17.5
+      d: 3.2
+      label: M4
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 4
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 6.19
+    first_x_mm: 29
+    single_side: a
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: true
+      matched: 4/4
+  caveat: MQ-2 / FC-22 32×20：4 针在右侧短边沿板宽排，从上到下 VCC/GND/DO/AO；四角 4 个 Ø3.2 孔，孔距 27×15（x≈2.5/29.5、y≈2.5/17.5，来自带孔距标注的卖家图）。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.08
+        - 0.2
+        - 0.5
+      metallic: 0.25
+      roughness: 0.55
+    - shape: cyl
+      name: can
+      at:
+        - -3
+        - 10
+        - 0
+      r: 9.5
+      h: 15
+      axis: 'y'
+      color:
+        - 0.72
+        - 0.74
+        - 0.76
+      metallic: 0.95
+      roughness: 0.45
+    - shape: cyl
+      name: base
+      at:
+        - -3
+        - 1.2
+        - 0
+      r: 10.5
+      h: 1.4
+      axis: 'y'
+      color:
+        - 0.62
+        - 0.63
+        - 0.66
+      metallic: 0.9
+      roughness: 0.4
+    - shape: box
+      name: pot
+      at:
+        - -10
+        - 2.6
+        - 4
+      size:
+        - 7
+        - 4.6
+        - 7
+      color:
+        - 0.12
+        - 0.3
+        - 0.72
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: lm393
+      at:
+        - -2
+        - 1.6
+        - 5.5
+      size:
+        - 5
+        - 1.2
+        - 4
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0.25
+      roughness: 0.5
+  note: 蓝板 + 金属网罩气敏元件 + 蓝色电位器 + 比较器 + 4 针。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 32/27mm 与 20/15mm（板宽与孔距），4 针 A0/DO/GND/VCC
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：32×22mm 板、金属罩朝上、蓝色电位器与 4 针
+price_summary:
+  currency: CNY
+  range: [2, 6]
+  typical: 3
+  checked_at: null
+  note: 经验区间：单只 ¥2–4，一包 5 只 ¥8–12。
+resources:
+  - type: datasheet
+    label: MQ-2 气敏元件数据手册（灵敏度曲线与预热要求）
+    url: "https://www.winsen-sensor.com/d/files/semiconductor/mq-2.pdf"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

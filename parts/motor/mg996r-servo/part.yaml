@@ -1,0 +1,483 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: motor-mg996r-servo
+name: MG996R 舵机（55g 金属齿 180°）
+aliases:
+  - MG996R
+  - MG996
+  - 55g 舵机
+  - 大扭矩舵机
+category: motor
+subcategory: servo
+tags:
+  - 5V
+  - PWM
+  - 高扭矩
+  - 55g
+  - 金属齿
+  - 25T
+status: draft
+identity:
+  vendor: TowerPro / 多家
+  chip: null
+  series: MG996R
+  note: 标准尺寸大扭矩舵机，双滚珠、金属齿、25T 花键。适合机械臂/转向这类需要 9–11 kg·cm 的场景；堵转电流 2A 以上，别直接从开发板 5V 引脚取电。
+specs:
+  - key: voltage
+    label: 工作电压
+    value: 4.8–7.2
+    unit: V
+    source: official
+    verified_at: '2026-12-20'
+    note: 推荐 5–6V 供电；长期堵转会发热，电源要留足余量
+  - key: torque
+    label: 堵转扭矩
+    value: '9.4'
+    unit: kg·cm
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 约 9.4；6V 约 11 kg·cm（部分批次标 13）
+  - key: speed
+    label: 速度
+    value: '0.17'
+    unit: s/60°
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 约 0.17–0.20；6V 约 0.14 s/60°，不同批次有差异
+  - key: angle
+    label: 行程
+    value: 180°
+    source: official
+    verified_at: '2026-12-20'
+    note: 同系列常另有 360° 连续旋转版，外观接近，购买/接线前先看型号后缀或实物标注
+  - key: current
+    label: 堵转电流
+    value: 2500
+    unit: mA
+    source: community
+    verified_at: '2026-12-20'
+    note: 常见实测/卖家数据；多只同时动作或带负载时，建议用独立 5V 供电并共地
+interfaces:
+  electrical:
+    connector: 3 线（棕/红/橙），杜邦母头
+    logic_voltage: 3.3
+    input_voltage:
+      - 4.8
+      - 6
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 10
+      peak: 2500
+    note: 棕=GND，红=VCC（5V），橙=信号。信号 3.3V 可驱动；有负载时建议独立 5–6V 稳压供电并共地。
+  mechanical:
+    mount: screw
+    shaft_dia: 6
+    shaft_flat: false
+    mount_hole_dia: 4
+    hole_pitch: 48.6
+    note: 两侧安装耳各 2 个 Ø4.0 孔（共 4 孔，M3 螺丝），长向孔距 48.6mm，同端双孔间距 10.0mm，耳心距底 26.8mm；输出轴为 25T 金属花键
+capabilities: {}
+mechanical:
+  grade: surveyed
+  source:
+    name: TowerPro MG996R 尺寸表/尺寸图（HobbyElectronica 转录）
+    url: https://www.hobbyelectronica.nl/product/mg996r-digital-servo/
+    note: >-
+      A=42.7/B=40.9/C=37/D=20/E=54/F=26.8 取该尺寸表与图；四孔 48.6×10 布置、Ø4.0 孔径、耳厚2.5 取 MG995/MG996R
+      通用机械图复核。不同厂家孔距48.2–50、总长53.4–54.5，紧配夹具前建议卡尺抽检
+    checked_at: '2026-12-20'
+  pin_holes_source: not_applicable
+  outline:
+    shape: rounded_rect
+    length_mm: 54
+    width_mm: 20
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_source: assumed
+  mount_holes_source: drawing
+  mount_holes:
+    - label: M1
+      x: 2.7
+      'y': 5
+      d: 4
+      pos_source: drawing
+    - label: M2
+      x: 2.7
+      'y': 15
+      d: 4
+      pos_source: drawing
+    - label: M3
+      x: 51.3
+      'y': 5
+      d: 4
+      pos_source: drawing
+    - label: M4
+      x: 51.3
+      'y': 15
+      d: 4
+      pos_source: drawing
+dimensions:
+  length: 54
+  width: 20
+  height: 42.7
+  weight: 55
+  bbox_tolerance: 1.5
+  note: 总长含两侧安装耳 54.0（机身 40.9）；宽 20.0；总高含输出轴 42.7（机壳 37.0，不含舵盘）；4 个 Ø4.0 安装孔，长向孔距 48.6，同端双孔间距 10.0，耳心距底 26.8
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: body
+      at:
+        - 0
+        - -2.8500000000000014
+        - 0
+      size:
+        - 40.9
+        - 37
+        - 20
+      color:
+        - 0.07
+        - 0.075
+        - 0.085
+      metallic: 0.28
+      roughness: 0.5
+    - shape: box
+      name: bottom-seam
+      at:
+        - 0
+        - -20.85
+        - 0
+      size:
+        - 39.5
+        - 1
+        - 18.6
+      color:
+        - 0.052500000000000005
+        - 0.056249999999999994
+        - 0.06375
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: ear-base
+      at:
+        - -22.375
+        - 5.449999999999999
+        - 0
+      size:
+        - 3.8500000000000014
+        - 2.5
+        - 13.799999999999999
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+    - shape: cyl
+      name: ear-end
+      at:
+        - -24.3
+        - 5.449999999999999
+        - -5
+      r: 2.6999999999999993
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - -24.3
+        - 6.725
+        - -5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: cyl
+      name: ear-end
+      at:
+        - -24.3
+        - 5.449999999999999
+        - 5
+      r: 2.6999999999999993
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - -24.3
+        - 6.725
+        - 5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: box
+      name: ear-base
+      at:
+        - 22.375
+        - 5.449999999999999
+        - 0
+      size:
+        - 3.8500000000000014
+        - 2.5
+        - 13.799999999999999
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+    - shape: cyl
+      name: ear-end
+      at:
+        - 24.3
+        - 5.449999999999999
+        - -5
+      r: 2.6999999999999993
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - 24.3
+        - 6.725
+        - -5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: cyl
+      name: ear-end
+      at:
+        - 24.3
+        - 5.449999999999999
+        - 5
+      r: 2.6999999999999993
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.085
+        - 0.095
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - 24.3
+        - 6.725
+        - 5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: box
+      name: top-cover
+      at:
+        - 0
+        - 16.549999999999997
+        - 0
+      size:
+        - 38.699999999999996
+        - 1.8
+        - 17.8
+      color:
+        - 0.085
+        - 0.09
+        - 0.1
+      metallic: 0.3
+      roughness: 0.48
+    - shape: cyl
+      name: output-boss
+      at:
+        - 0
+        - 18.25
+        - 0
+      r: 6
+      h: 1.6
+      axis: 'y'
+      color:
+        - 0.085
+        - 0.09
+        - 0.1
+      metallic: 0.3
+      roughness: 0.45
+      seg: 36
+    - shape: cyl
+      name: output-spline
+      at:
+        - 0
+        - 20.2
+        - 0
+      r: 2.95
+      h: 2.3000000000000043
+      axis: 'y'
+      color:
+        - 0.72
+        - 0.6
+        - 0.3
+      metallic: 0.8
+      roughness: 0.28
+      seg: 36
+    - shape: cyl
+      name: spline-hole
+      at:
+        - 0
+        - 21.325000000000003
+        - 0
+      r: 1.2
+      h: 0.06
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 24
+    - shape: cyl
+      name: case-screw
+      at:
+        - -16.45
+        - 12.649999999999999
+        - 10.03
+      r: 1
+      h: 0.08
+      axis: z
+      color:
+        - 0.58
+        - 0.6
+        - 0.62
+      metallic: 0.8
+      roughness: 0.35
+      seg: 20
+    - shape: cyl
+      name: case-screw
+      at:
+        - 16.45
+        - 12.649999999999999
+        - 10.03
+      r: 1
+      h: 0.08
+      axis: z
+      color:
+        - 0.58
+        - 0.6
+        - 0.62
+      metallic: 0.8
+      roughness: 0.35
+      seg: 20
+    - shape: box
+      name: label
+      at:
+        - 0
+        - -5.810000000000002
+        - 10.045
+      size:
+        - 17.996
+        - 9.25
+        - 0.07
+      color:
+        - 0.52
+        - 0.12
+        - 0.44
+      metallic: 0.08
+      roughness: 0.55
+    - shape: box
+      name: label-accent
+      at:
+        - 0
+        - -11.360000000000001
+        - 10.085
+      size:
+        - 13.906
+        - 1.2
+        - 0.04
+      color:
+        - 0.78
+        - 0.74
+        - 0.62
+      metallic: 0.3
+      roughness: 0.4
+  note: 标准舵机比例：40.9×20×37mm 机壳 + 两侧双孔安装耳（总长54、4×Ø4孔）+ 黑色台阶顶盖 + 金属 25T 输出轴；总高42.7按 MG996R 尺寸表重建，壳体/螺丝/齿形细节简化。
+stock:
+  qty: 0
+  location: 元件盒 C-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: '2026-12-20'
+    note: MG996R 斜视：黑色壳体、两侧安装耳、金属 25T 输出轴与线束
+  - view: front
+    file: 02-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: '2026-12-20'
+    note: MG996R 正面：顶部安装孔与紫色型号标签
+price_summary:
+  currency: CNY
+  range:
+    - 25
+    - 45
+  typical: 35
+  checked_at: null
+  note: 国产约 ¥25–35；带金属舵盘/品牌的套装约 ¥40+
+resources:
+  - type: wiki
+    label: TowerPro MG996R 产品页
+    url: https://www.towerpro.com.tw/product/mg996r/
+    accessed_at: '2026-12-20'
+pinmap: pinmap.json

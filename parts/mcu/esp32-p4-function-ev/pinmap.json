@@ -1,0 +1,441 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 8,
+    "direction_note": "俯视元件面：USB-C 端朝上（x=0），J1 2×20 排针沿板底横排，MIPI DSI/CSI 在右侧；与实拍、3D 顶视同向",
+    "top_note": "USB-C / USB-A 端（x=0）",
+    "bottom_note": "2×20 排针 J1 端"
+  },
+  "board": {
+    "width_mm": 88,
+    "height_mm": 74,
+    "orientation": "USB-C 朝上（x=0 端），J1 朝下，MIPI 在右侧"
+  },
+  "verified": true,
+  "verified_note": "按乐鑫用户指南 v1.5.2 Header Block 40 脚表逐脚录入，并与官方尺寸图 J1 丝印位置逐脚对齐。",
+  "source_note": "Espressif ESP32-P4-Function-EV-Board v1.5.2 用户指南 J1 表 + 官方尺寸图（2026-12-20）",
+  "interfaces": {
+    "uart": {
+      "tx": "gpio37",
+      "rx": "gpio38"
+    }
+  },
+  "pins": [
+    {
+      "id": "5v",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "5v-2",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio37",
+      "silkscreen": "37",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 37,
+      "sub": "U0TXD"
+    },
+    {
+      "id": "gpio38",
+      "silkscreen": "38",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 38,
+      "sub": "U0RXD"
+    },
+    {
+      "id": "gpio22",
+      "silkscreen": "22",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 22
+    },
+    {
+      "id": "gnd-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio5",
+      "silkscreen": "5",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 5
+    },
+    {
+      "id": "gpio4",
+      "silkscreen": "4",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 4
+    },
+    {
+      "id": "gnd-3",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio1",
+      "silkscreen": "NC(1)",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 1,
+      "sub": "GPIO1（需改电阻启用，默认 NC）"
+    },
+    {
+      "id": "gpio36",
+      "silkscreen": "36",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 36
+    },
+    {
+      "id": "gpio32",
+      "silkscreen": "32",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 32
+    },
+    {
+      "id": "nc-28",
+      "silkscreen": "NC",
+      "functions": [],
+      "side": "a",
+      "confidence": "high",
+      "sub": "未连接"
+    },
+    {
+      "id": "gnd-4",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio54",
+      "silkscreen": "54",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 54
+    },
+    {
+      "id": "gnd-5",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio46",
+      "silkscreen": "46",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 46
+    },
+    {
+      "id": "gpio27",
+      "silkscreen": "27",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 27
+    },
+    {
+      "id": "gpio45",
+      "silkscreen": "NC(45)",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 45,
+      "sub": "GPIO45（需移电阻启用，默认 NC）"
+    },
+    {
+      "id": "3v3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio7",
+      "silkscreen": "7",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 7
+    },
+    {
+      "id": "gpio8",
+      "silkscreen": "8",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 8
+    },
+    {
+      "id": "gpio23",
+      "silkscreen": "23",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 23
+    },
+    {
+      "id": "gnd-6",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio21",
+      "silkscreen": "21",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 21
+    },
+    {
+      "id": "gpio20",
+      "silkscreen": "20",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 20
+    },
+    {
+      "id": "gpio6",
+      "silkscreen": "6",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 6
+    },
+    {
+      "id": "3v3-2",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio3",
+      "silkscreen": "3",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 3
+    },
+    {
+      "id": "gpio2",
+      "silkscreen": "2",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 2
+    },
+    {
+      "id": "gpio0",
+      "silkscreen": "NC(0)",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 0,
+      "sub": "GPIO0（需改电阻启用，默认 NC）"
+    },
+    {
+      "id": "gnd-7",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "nc-27",
+      "silkscreen": "NC",
+      "functions": [],
+      "side": "b",
+      "confidence": "high",
+      "sub": "未连接"
+    },
+    {
+      "id": "gpio33",
+      "silkscreen": "33",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 33
+    },
+    {
+      "id": "gpio26",
+      "silkscreen": "26",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 26
+    },
+    {
+      "id": "gpio48",
+      "silkscreen": "48",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 48
+    },
+    {
+      "id": "gpio53",
+      "silkscreen": "53",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 53
+    },
+    {
+      "id": "gpio47",
+      "silkscreen": "47",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 47
+    },
+    {
+      "id": "gnd-8",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    }
+  ]
+}

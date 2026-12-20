@@ -1,0 +1,56 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 22,
+    "direction_note": "不是排针件：VOUT/GND 在一端（x 小），VIN/GND 在另一端；按左右两组画"
+  },
+  "board": {
+    "width_mm": 24,
+    "height_mm": 13,
+    "note": "四角焊盘，两角 GND 是同一个网络"
+  },
+  "verified": false,
+  "verified_note": "焊盘位置按带标注实物图比例估，没有量孔距；正反两版（24×13 与 25×14）孔位差约 1mm。VOUT 端在 x 小一侧按实物照片排。",
+  "source_note": "引脚名依据实物丝印 VIN/VOUT/GND/ADJ 与卖家规格 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "vin",
+      "silkscreen": "VIN",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "2.5–11.5V 进"
+    },
+    {
+      "id": "gnd-a",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "vout",
+      "silkscreen": "VOUT",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low",
+      "sub": "5/9/12V 选档出"
+    },
+    {
+      "id": "gnd-b",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "low"
+    }
+  ]
+}

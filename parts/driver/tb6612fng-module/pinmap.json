@@ -1,0 +1,176 @@
+{
+  "layout": {
+    "type": "dual",
+    "horizontal": true,
+    "pitch_mm": 2.54,
+    "px_per_mm": 14,
+    "direction_note": "两排各 8 针，沿长边相对；从板子同一端数起（丝印朝上，靠电容那端为 1）"
+  },
+  "board": {
+    "width_mm": 26,
+    "height_mm": 20,
+    "note": "两侧排针沿长边，间距 20mm"
+  },
+  "verified": false,
+  "verified_note": "引脚名称依据 Pololu/Adafruit 的载板资料，但国内红色模块的两列起始端可能相反。接线前对着板上丝印认，别按位置背。",
+  "source_note": "引脚名称与功能依据 Toshiba TB6612FNG 与 Pololu #713 资料 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "pwma",
+      "silkscreen": "PWMA",
+      "functions": [
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 路"
+    },
+    {
+      "id": "ain2",
+      "silkscreen": "AIN2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 向 2"
+    },
+    {
+      "id": "ain1",
+      "silkscreen": "AIN1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 向 1"
+    },
+    {
+      "id": "stby",
+      "silkscreen": "STBY",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "使能"
+    },
+    {
+      "id": "bin1",
+      "silkscreen": "BIN1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B 向 1"
+    },
+    {
+      "id": "bin2",
+      "silkscreen": "BIN2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B 向 2"
+    },
+    {
+      "id": "pwmb",
+      "silkscreen": "PWMB",
+      "functions": [
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B 路"
+    },
+    {
+      "id": "gnd-1",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "vm",
+      "silkscreen": "VM",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "2.5–13.5V"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "3.3/5V"
+    },
+    {
+      "id": "gnd-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "ao1",
+      "silkscreen": "AO1",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A+"
+    },
+    {
+      "id": "ao2",
+      "silkscreen": "AO2",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A−"
+    },
+    {
+      "id": "bo2",
+      "silkscreen": "BO2",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "B−"
+    },
+    {
+      "id": "bo1",
+      "silkscreen": "BO1",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "B+"
+    },
+    {
+      "id": "gnd-3",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ]
+}

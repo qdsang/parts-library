@@ -1,0 +1,184 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-a4988-module
+name: A4988 步进电机驱动模块
+aliases: [A4988, A4988 驱动, 步进驱动模块, 4988, 3D 打印机驱动]
+category: driver
+subcategory: stepper-driver
+tags: [8-35V, 1A, 微步, 步进, 散热片]
+status: draft
+identity:
+  vendor: Allegro（芯片）/ 多家载板
+  chip: A4988
+  series: A4988
+  note: 3D 打印机最常见的步进驱动小板，自带 translator，只给 STEP/DIR 两个信号就能转；VMOT 端必须并一颗 100µF 以上的电解电容。
+specs:
+  - key: motor_v
+    label: 电机电压 VMOT
+    value: 8–35
+    unit: V
+    source: official
+    verified_at: null
+    note: 低于 8V 芯片可能起不来；模块丝印写 8–35V
+  - key: logic_v
+    label: 逻辑电压 VDD
+    value: 3–5.5
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 单相电流
+    value: '1'
+    unit: A
+    source: official
+    verified_at: null
+    note: 不加散热片 1A / 相；加散热片与风冷可到 2A。持续跑要自己贴散热片
+  - key: microstep
+    label: 微步
+    value: 整步 / 1/2 / 1/4 / 1/8 / 1/16
+    source: official
+    verified_at: null
+    note: 由 MS1/MS2/MS3 三个脚组合选择，全高为整步
+  - key: vref
+    label: 限流设定
+    value: I = Vref × 2.5
+    source: official
+    verified_at: null
+    note: 板载 Rs=0.05Ω 时成立；先用万用表量电位器对地电压再上电机
+  - key: freq
+    label: STEP 最高频率
+    value: 200
+    unit: kHz
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2×8 排针（2.54，两侧对排）
+    logic_voltage: 3.3
+    input_voltage: [8, 35]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 10
+      peak: 2000
+    note: VMOT 与 VDD 分开供。VMOT 入口并 100µF 电解 + 0.1µF 瓷片，不然插拔瞬间容易烧芯片。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 16
+    note: 板 20.3×15.2mm，插在驱动座或直接焊 8+8 排针；散热片贴芯片顶面
+capabilities:
+  pwm: true
+dimensions:
+  length: 20.3
+  width: 15.2
+  height: 5
+  weight: 2
+  bbox_tolerance: 0.8
+  note: 按 Pololu 载板 0.8"×0.6" 口径；国内红板/绿板尺寸基本一致，宽可能差 0.5mm
+mechanical:
+  grade: approximate
+  source:
+    name: Pololu A4988 载板尺寸（0.8 × 0.6 英寸）
+    note: 长宽取官方载板值，板厚 1.6、排针位置按 8 针 × 2.54 节距推出，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 20.3, width_mm: 15.2 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 8
+    pitch_mm: 2.54
+    first_x_mm: 1.27
+    row_gap_mm: 12.66
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "这块板没有独立安装孔：左右两列共 16 个圆盘全是 2×8 排针孔，四角那四个也是排针列的一部分，别当安装孔用。固定靠排针或胶。外形 20.3×15.2 为资料值，板厚按 1.6 推定；排针孔按 pinmap 16 脚与 2.54 节距排出。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.72, 0.16, 0.15]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: header
+      at: [0, 2.25, 6.33]
+      size: [20.3, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: header
+      at: [0, 2.25, -6.33]
+      size: [20.3, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: chip
+      at: [-1.2, 1.6, 0]
+      size: [5, 0.9, 5]
+      color: [0.09, 0.09, 0.1]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: cyl
+      name: pot
+      at: [5.2, 1.6, 4.2]
+      r: 1.8
+      h: 1.2
+      axis: y
+      color: [0.78, 0.76, 0.7]
+      metallic: 0.7
+      roughness: 0.35
+    - shape: box
+      name: cap
+      at: [5.5, 1.6, -4.5]
+      size: [4, 2.2, 2.6]
+      color: [0.83, 0.74, 0.42]
+      metallic: 0.6
+      roughness: 0.4
+  note: 红板 + 两侧各 8 针 + QFN 芯片 + 蓝色电位器 + 钽电容，按 20.3×15.2 近似。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（HW-134A 红板）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正面俯视：QFN 芯片居中，蓝色电位器在板角，两侧 8+8 排针
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：排针朝下、散热片单独放置；背面丝印是 ENABLE/MS1-3/RESET/SLEEP/STEP/DIR
+price_summary:
+  currency: CNY
+  range: [4, 9]
+  typical: 5.5
+  checked_at: null
+  note: 经验区间：裸板 ¥4–6，带散热片与焊好排针 ¥6–9。
+resources:
+  - type: datasheet
+    label: Pololu A4988 载板说明（引脚表 + 限流算法）
+    url: "https://www.pololu.com/product/1182"
+    accessed_at: 2026-12-16
+  - type: datasheet
+    label: Allegro A4988 数据手册
+    url: "https://www.allegromicro.com/en/products/motor-drivers/brush-dc-motor-drivers/a4988"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

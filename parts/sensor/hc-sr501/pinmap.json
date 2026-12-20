@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "背面视角：3 针在长边中部沿长边排，从左→右 VCC / OUT / GND（元件面/透镜朝上时在对面长边）"
+  },
+  "board": {
+    "width_mm": 32,
+    "height_mm": 24,
+    "orientation": "透镜朝上；排针与电位器在背面相对的两条长边",
+    "note": "32×24；透镜在正面，排针与电位器在背面相对的两条长边；四角 Ø2.5 孔"
+  },
+  "verified": true,
+  "verified_note": "背面实物照 + CircuitGeeks 背面引脚图一致，VCC/OUT/GND。",
+  "source_note": "顺序依据商品图背面丝印 VCC / OUT / GND · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "4.5–20V"
+    },
+    {
+      "id": "out",
+      "silkscreen": "OUT",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "有人=高"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

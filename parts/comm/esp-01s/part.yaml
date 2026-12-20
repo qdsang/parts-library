@@ -1,0 +1,175 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: comm-esp-01s
+name: ESP-01S WiFi 模块
+aliases: [ESP-01S, ESP01S, ESP8266 模块, ESP-01, 串口 WiFi]
+category: comm
+subcategory: wifi
+tags: [ESP8266, 1MB, 2.54 排针, 串口透传, 5V 供电]
+status: draft
+identity:
+  vendor: Ai-Thinker
+  chip: ESP8266EX
+  series: ESP-01
+  note: 最便宜的一颗"能连 WiFi 的串口"。和 Arduino／老设备搭伙时插上去就多一个云通道；引脚紧张，裸模块只有 8 个可用的孔。
+specs:
+  - key: mcu
+    label: 芯片
+    value: ESP8266EX
+    source: official
+    verified_at: null
+  - key: flash
+    label: Flash
+    value: '1'
+    unit: MB
+    source: official
+    verified_at: null
+    note: ESP-01 是老版 512KB，ESP-01S 是 1MB
+  - key: wifi
+    label: WiFi
+    value: 802.11 b/g/n 2.4G
+    source: official
+    verified_at: null
+    note: 5G 频段不支持
+  - key: supply
+    label: 供电
+    value: 3.0–3.6
+    unit: V
+    source: official
+    verified_at: null
+    note: 模块本身 3.3V；很多转接底板带 LDO 才敢接 5V，裸模块接 5V 会烧
+  - key: current
+    label: 峰值电流
+    value: '300'
+    unit: mA
+    source: community
+    verified_at: null
+    note: 发射瞬间能到 300mA 以上，USB-TTL 的 3.3V 脚常常喂不住，要独立 LDO
+  - key: uart
+    label: 串口
+    value: 115200 8N1 默认
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2×4 排针（2.54，两排）
+    logic_voltage: 3.3
+    input_voltage: [3, 3.6]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 70
+      peak: 300
+    note: 3.3V 器件，5V 主控的 TX 要串分压或电平转换；烧写时 GPIO0 拉低、RST 拉低再放开。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 8
+    note: 板 24.8×14.3mm；天线是板上 PCB 蛇形，别贴金属
+capabilities:
+  digital: true
+buses: [uart]
+dimensions:
+  length: 24.8
+  width: 14.3
+  height: 3
+  weight: 2
+  bbox_tolerance: 0.6
+  note: Ai-Thinker 官方 ESP-01S 板框 24.8×14.3mm
+mechanical:
+  grade: approximate
+  source:
+    name: Ai-Thinker ESP-01S 板框（官方规格）
+    note: 长宽取官方板框，板厚 1.6、两排孔按 2.54 推出，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 24.8, width_mm: 14.3 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 4
+    pitch_mm: 2.54
+    first_x_mm: 3.8
+    row_gap_mm: 11.76
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "这块板没有安装孔：只有 2×4 排针，板面完整可见、四角无孔，固定靠排针。外形 24.8×14.3 为资料值。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.07, 0.07, 0.08]
+      metallic: 0.2
+      roughness: 0.5
+    - shape: box
+      name: header
+      at: [0, 2.25, 5.9]
+      size: [10.16, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: header
+      at: [0, 2.25, -5.9]
+      size: [10.16, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: shield
+      at: [1.4, 1.6, 0]
+      size: [10, 1.0, 9]
+      color: [0.62, 0.52, 0.26]
+      metallic: 0.85
+      roughness: 0.3
+    - shape: box
+      name: antenna
+      at: [-9.5, 1.5, 0]
+      size: [4.4, 0.6, 13]
+      color: [0.78, 0.62, 0.28]
+      metallic: 0.9
+      roughness: 0.25
+  note: 黑板 + 两排 4 针 + 金色屏蔽罩 + 板端 PCB 天线。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正面斜视：金色屏蔽罩、PCB 蛇形天线、两排 4 针
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正俯视：丝印 ESP-01S / S Series，可看清引脚孔位
+price_summary:
+  currency: CNY
+  range: [7, 15]
+  typical: 9
+  checked_at: null
+  note: 经验区间：单模块 ¥7–10，带 USB-TTL 底板套装 ¥12–15。
+resources:
+  - type: datasheet
+    label: Ai-Thinker ESP-01S 规格书
+    url: "https://docs.ai-thinker.com/en/esp8266"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: ESP-01S 接线与 AT 固件烧写（GPIO0 拉低进下载模式）
+    url: "https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

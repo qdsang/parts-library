@@ -1,0 +1,159 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: power-mini560-buck
+name: Mini560 5A 降压模块
+aliases: [Mini560, MINI560, 迷你降压 5A, 5A 降压模块]
+category: power
+subcategory: buck
+tags: [5A, 7-20V 输入, 固定输出, 高效率, 小板]
+status: draft
+identity:
+  vendor: 多家（无标）
+  chip: Mini560
+  series: Mini560
+  note: 比 LM2596 小一圈、效率高一截的同步降压板，5A 直出。做小车／灯带／舵机供电时，一颗顶三颗 2596。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 7–20
+    unit: V
+    source: official
+    verified_at: null
+    note: 5V 输出版；3.3V 输出版是 5–20V，买前看版本
+  - key: vout
+    label: 输出电压
+    value: 3.3 / 5 / 9 / 12 固定
+    source: official
+    verified_at: null
+    note: 固定版，不能调；要可调请选同板型的可调款或 LM2596
+  - key: current
+    label: 输出电流
+    value: '5'
+    unit: A
+    source: official
+    verified_at: null
+    note: 长时间 >4A 要贴散热或吹风；压差 >2V 才好使
+  - key: freq
+    label: 开关频率
+    value: '500'
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: eff
+    label: 效率
+    value: 实测约 92–96%
+    source: community
+    verified_at: null
+    note: 卖家页写 99% 是极限条件，5V 输入转 3.3V 时只有 80% 出头
+  - key: temp
+    label: 工作温度
+    value: -40–85
+    unit: ℃
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 5 个焊盘（IN+ / IN- / OUT+ / OUT- / EN）
+    logic_voltage: 3.3
+    input_voltage: [7, 20]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 3
+      peak: 5000
+    note: 焊盘不是排针，装机要自己飞线或焊 2.54 插针；EN 悬空默认使能。
+  mechanical:
+    mount: pad
+    header_pitch: null
+    pin_count: 5
+    note: 板 29×18×5.4mm，四角有半圆缺口可上 M2 螺丝
+capabilities: {}
+dimensions:
+  length: 29
+  width: 18
+  height: 5.4
+  weight: 2
+  bbox_tolerance: 0.5
+  note: 卖家页标 29×18×5.4mm（含电感高度）
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家页标注 29 × 18 × 5.4 mm
+    note: 长宽高取卖家标注；四角缺口位按板框比例摆，焊盘位置按实物图估
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 29, width_mm: 18, corner_r_mm: 1.5, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  pin_holes_source: not_applicable
+  caveat: "这颗不是排针件：两端各两个大通孔焊盘（IN± / OUT±，另有 EN 焊盘视版本而定），所以没有 2.54 排针孔网格。板上没有圆孔，四角是半圆缺口（可上 M2），缺口中心位置按实物图比例估，做支架前量一次。外形 29×18×5.4 取卖家标注。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.13, 0.3, 0.6]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: inductor
+      at: [0, 2.7, 0]
+      size: [8.5, 3.8, 8.5]
+      color: [0.55, 0.55, 0.57]
+      metallic: 0.85
+      roughness: 0.35
+    - shape: box
+      name: cap
+      at: [-8, 2.2, 5]
+      size: [4, 2, 3]
+      color: [0.62, 0.42, 0.28]
+      metallic: 0.6
+      roughness: 0.4
+    - shape: box
+      name: cap
+      at: [8, 2.2, -5]
+      size: [4, 2, 3]
+      color: [0.62, 0.42, 0.28]
+      metallic: 0.6
+      roughness: 0.4
+    - shape: box
+      name: ic
+      at: [2, 1.5, -4]
+      size: [3, 0.8, 3]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.3
+      roughness: 0.5
+  note: 蓝板 + 中央大方电感 + 两侧钽电容 + 小 IC，按 29×18×5.4 近似。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：中央灰色大电感（印 4R7）、两侧钽电容、四角缺口
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正反面对照：背面丝印标 IN+/IN-/OUT+/OUT- 与箭头方向
+price_summary:
+  currency: CNY
+  range: [3, 8]
+  typical: 5
+  checked_at: null
+  note: 经验区间：单颗 ¥3–5，带插针焊好 ¥6–8。
+resources:
+  - type: note
+    label: Mini560 规格要点（29×18×5.4mm，500kHz，5A）
+    url: "https://www.robozar.com/product/mini560-dc-5v-5a-step-down-stabilized-module/"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

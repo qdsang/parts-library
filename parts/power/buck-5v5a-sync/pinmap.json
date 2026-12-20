@@ -1,0 +1,56 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "不是排针件：两端各 1 个 2P 蓝端子，另外 DC 母座与 USB-A 也在板面"
+  },
+  "board": {
+    "width_mm": 63,
+    "height_mm": 27,
+    "note": "输入端一端、输出端另一端；USB-A 与 DC 座同侧"
+  },
+  "verified": false,
+  "verified_note": "端子丝印为 IN+/IN-/OUT+/OUT-；DC 母座与 USB-A 是并联在同一路 5V 上。",
+  "source_note": "引脚名依据实物丝印与卖家规格页 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "in_p",
+      "silkscreen": "IN+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "9–36V 输入"
+    },
+    {
+      "id": "in_n",
+      "silkscreen": "IN-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "out_p",
+      "silkscreen": "OUT+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "5.2V/5A"
+    },
+    {
+      "id": "out_n",
+      "silkscreen": "OUT-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    }
+  ]
+}

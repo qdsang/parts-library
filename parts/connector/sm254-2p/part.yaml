@@ -1,0 +1,254 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: connector-sm254-2p
+name: SM2.54 2P 带扣插头
+aliases:
+  - SM2.54
+  - SM 2P
+  - 带扣 2P
+  - 灯带对接头
+  - 空中对接头
+category: connector
+subcategory: wire-to-inline
+tags:
+  - '2.54'
+  - 带卡扣
+  - 带线
+  - 空中对接
+status: draft
+identity:
+  vendor: 国产（lekyd 等）
+  chip: null
+  series: SM
+  note: 两头都是带卡扣的胶壳，适合"线对线"在空中对接：灯带接电源、电池接板子中间的延长线。和 XH 的区别是它不焊在板上，而是两条线对插。
+specs:
+  - key: pitch
+    label: 针距
+    value: 2.54
+    unit: mm
+    source: official
+    verified_at: null
+  - key: pins
+    label: 针数
+    value: 2
+    source: official
+    verified_at: null
+    note: 同系列 2–12P
+  - key: current
+    label: 额定电流
+    value: 3
+    unit: A
+    source: community
+    verified_at: null
+    note: 22AWG 成品线的口径；换细线要打折
+  - key: voltage
+    label: 额定电压
+    value: 250
+    unit: V
+    source: community
+    verified_at: null
+  - key: awg
+    label: 配线线规
+    value: AWG 22–26
+    source: community
+    verified_at: null
+    note: 常见成品是 22AWG，比 PH/MX 粗，能带小电流负载
+  - key: lock
+    label: 锁扣
+    value: 有（侧压式）
+    source: official
+    verified_at: null
+    note: 必须压住卡扣才能拔出，直接拽线会把端子拽脱
+interfaces:
+  electrical:
+    connector: SM2.54 2P 公母空中对接（带卡扣）
+    logic_voltage: null
+    input_voltage:
+      - 0
+      - 250
+    note: 2 芯无防呆，同色对同色接是行业习惯，但不保证；先量通断再通电。
+  mechanical:
+    mount: none
+    header_pitch: 2.54
+    note: 线对线连接，两端都是压接端子 + 胶壳，不需要焊板
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 41.5, width_mm: 6, corner_r_mm: 0.5, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 41.5
+  width: 6
+  height: 5
+  weight: 1.5
+  bbox_tolerance: 1.5
+  note: 含两侧各 8mm 示意线；单个胶壳约 12 × 6 × 5mm（含卡扣），按实物图比例估算，未量。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: socket
+      at:
+        - -9
+        - 2.5
+        - 0
+      size:
+        - 12
+        - 5
+        - 6
+      color:
+        - 0.12
+        - 0.12
+        - 0.13
+      metallic: 0
+      roughness: 0.7
+    - shape: box
+      name: socket-clip
+      at:
+        - -6
+        - 5.6
+        - 0
+      size:
+        - 5
+        - 1.2
+        - 2.6
+      color:
+        - 0.18
+        - 0.18
+        - 0.19
+      metallic: 0
+      roughness: 0.7
+    - shape: box
+      name: plug
+      at:
+        - 5
+        - 2.5
+        - 0
+      size:
+        - 11
+        - 4.6
+        - 5.4
+      color:
+        - 0.12
+        - 0.12
+        - 0.13
+      metallic: 0
+      roughness: 0.7
+    - shape: box
+      name: plug-clip
+      at:
+        - 8
+        - 5.2
+        - 0
+      size:
+        - 4.4
+        - 1.4
+        - 2.4
+      color:
+        - 0.18
+        - 0.18
+        - 0.19
+      metallic: 0
+      roughness: 0.7
+    - shape: box
+      name: wire-red-in
+      at:
+        - -19
+        - 2.5
+        - -1.27
+      size:
+        - 8
+        - 1.6
+        - 1.6
+      color:
+        - 0.62
+        - 0.12
+        - 0.1
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-black-in
+      at:
+        - -19
+        - 2.5
+        - 1.27
+      size:
+        - 8
+        - 1.6
+        - 1.6
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-red-out
+      at:
+        - 14.5
+        - 2.5
+        - -1.27
+      size:
+        - 8
+        - 1.6
+        - 1.6
+      color:
+        - 0.62
+        - 0.12
+        - 0.1
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-black-out
+      at:
+        - 14.5
+        - 2.5
+        - 1.27
+      size:
+        - 8
+        - 1.6
+        - 1.6
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0
+      roughness: 0.8
+  note: 一对公母对插状态，两侧线各截 8mm 只是示意。彩壳版本的胶壳是红/蓝/绿/黄，颜色不同不影响尺寸。
+stock:
+  qty: 0
+  location: 元件盒 J-5
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图（淘宝卖家）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 黑壳 2P 对插，卡扣凸起在两侧，能看到对插后的长度
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（lekyd 店铺）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 彩壳系列成排，仅颜色不同
+price_summary:
+  currency: CNY
+  range:
+    - 4
+    - 10
+  typical: 6
+  checked_at: null
+  note: 一包 10 对 20cm 线的经验价。彩壳和黑白同价。
+resources:
+  - type: reference
+    label: 线对线端子选型（JST 连接器总览）
+    url: https://www.jst-mfg.com/product/index_e.php
+    accessed_at: 2026-12-16
+    note: SM 属于线对线系列，与 XH/PH 的线对板不是一类

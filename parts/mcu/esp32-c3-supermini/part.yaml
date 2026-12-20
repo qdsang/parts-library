@@ -1,0 +1,323 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-esp32-c3-supermini
+name: ESP32-C3 SuperMini
+aliases:
+  - C3 SuperMini
+  - ESP32C3 迷你板
+  - ESP32-C3 超小板
+category: mcu
+subcategory: dev-board
+tags:
+  - 3.3V域
+  - wifi
+  - ble
+  - usb-c
+  - 小体积
+  - RISC-V
+status: draft
+identity:
+  vendor: 多家贴牌
+  chip: ESP32-C3FH4
+  series: ESP32-C3
+  note: S3 SuperMini 的同族弟弟：单核 RISC-V、脚更少、更便宜，做小体积联网够用。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-C3FH4
+    source: official
+    verified_at: null
+    note: 单核 RISC-V，封装内 4MB Flash
+  - key: cores
+    label: 核心
+    value: 单核 RISC-V
+    unit: 160MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: 400
+    unit: KB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 2.4G + BLE 5.0
+    source: official
+    verified_at: null
+  - key: usb
+    label: USB
+    value: USB-C（原生 USB-Serial/JTAG）
+    source: official
+    verified_at: null
+    note: 不用外挂 CH340，插上就是串口
+  - key: gpio_exposed
+    label: 本板引出 GPIO
+    value: 13
+    source: community
+    verified_at: null
+    note: 16 脚里扣掉 5V/GND/3V3
+interfaces:
+  electrical:
+    connector: usb-c
+    logic_voltage: 3.3
+    input_voltage:
+      - 5
+      - 5
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 30
+      wifi_tx_peak: 320
+    note: IO 3.3V 域，不支持 5V。5V 脚是 USB 直通，可以做输出给外设但要留意 USB 口的电流上限。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 16
+    note: 两侧各 8 个半孔焊盘，出厂通常不带针
+capabilities:
+  digital:
+    - - 全部引出脚
+      - 0–10、20、21
+  pwm:
+    - - 全部输出脚
+      - LEDC 6 通道
+  analog:
+    - - ADC1
+      - GPIO0–4
+    - - ADC2
+      - GPIO5
+buses:
+  i2c:
+    sda: null
+    scl: null
+    voltage: 3.3
+    note: 任意 GPIO 可映射，社区常用 SDA=GPIO8 / SCL=GPIO9
+  uart:
+    rx: GPIO20
+    tx: GPIO21
+    voltage: 3.3
+    note: UART0 默认脚
+builtin:
+  - type: rgb-led
+    pin: GPIO8
+    note: WS2812 单颗，部分批次接 GPIO8
+  - type: power-led
+    pin: null
+    note: 电源指示灯
+  - type: button-boot
+    pin: GPIO9
+    note: BOOT 键
+breakout:
+  exposed_count: 16
+  exposed:
+    - 5V
+    - GND
+    - 3V3
+    - '4'
+    - '3'
+    - '2'
+    - '1'
+    - '0'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '20'
+    - '21'
+  reserved:
+    - pin: GPIO18/19
+      reason: 原生 USB D-/D+，未引出
+  note: 两侧各 8 脚。这个板克隆批次多，丝印顺序和 GPIO 编号在不同卖家间有出入，未实物核对。
+dimensions:
+  length: 22.52
+  width: 18
+  height: 5
+  weight: 2
+  bbox_tolerance: 0.8
+mechanical:
+  grade: surveyed
+  source:
+    name: espboards.dev 1:1 矢量板图 + nologo.tech 尺寸图（22.52 × 18.00）
+    note: 外框按 22.52×18 标定后量取排针孔（首脚距 USB 端 1.60、排距 15.24）；矢量图无安装孔，与实物照一致；板厚 1.6 为常见值推定
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 22.52, width_mm: 18, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 8
+    pitch_mm: 2.54
+    first_x_mm: 1.60
+    row_gap_mm: 15.24
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: drawing
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false, side_b_reversed: false, matched: "16/16" }
+  caveat: "无安装孔（矢量图与实物照都确认）；排针孔位按 1:1 矢量板图量取，x=0 为 USB-C 端；板厚 1.6 是常见值而非厂商标注。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 按正反面实拍摆放：USB-C 居中、双按键并排在 USB 下方、芯片居中偏下、陶瓷天线在底边；所有器件方块收在两侧排针孔内侧，不遮挡焊盘/孔位
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.1
+        - 0.115
+        - 0.13
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: chip
+      at:
+        - 3.2
+        - 1.4
+        - 0
+      size:
+        - 5
+        - 1
+        - 5
+      color:
+        - 0.07
+        - 0.08
+        - 0.09
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: usb
+      at:
+        - -7.25
+        - 2
+        - 0
+      size:
+        - 8
+        - 3
+        - 7.4
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: usb-mouth
+      at:
+        - -11
+        - 2
+        - 0
+      size:
+        - 0.5
+        - 1.5
+        - 6
+      color:
+        - 0.07
+        - 0.08
+        - 0.09
+      metallic: 0
+      roughness: 0.9
+    - shape: box
+      name: antenna
+      at:
+        - 9.2
+        - 1
+        - 0
+      size:
+        - 2.8
+        - 0.5
+        - 4.4
+      color:
+        - 0.8
+        - 0.65
+        - 0.32
+      metallic: 0.4
+      roughness: 0.4
+    - shape: box
+      name: btn-boot
+      at:
+        - -1.4
+        - 1.5
+        - 2.3
+      size:
+        - 3.2
+        - 1.4
+        - 3
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: btn-reset
+      at:
+        - -1.4
+        - 1.5
+        - -2.3
+      size:
+        - 3.2
+        - 1.4
+        - 3
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: led
+      at:
+        - 0.2
+        - 1.15
+        - -3.5
+      size:
+        - 1.6
+        - 0.7
+        - 1.6
+      color:
+        - 0.86
+        - 0.87
+        - 0.89
+      metallic: 0.2
+      roughness: 0.6
+stock:
+  qty: 0
+  location: 元件盒 A-3
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正反面并排，5V/G/3.3/4/3/2/1/0 与 5/6/7/8/9/10/20/21 两组丝印都能读
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: FRONT/BACK 标注版，适合对照本页引脚表
+
+price_summary:
+  currency: CNY
+  range:
+    - 9
+    - 18
+  typical: 13
+  checked_at: null
+  note: 普遍比 S3 SuperMini 便宜几块钱，同样注意是否带排针。
+resources:
+  - type: datasheet
+    label: Espressif ESP32-C3 数据手册
+    url: https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf
+    accessed_at: '2026-12-15'
+pinmap: pinmap.json

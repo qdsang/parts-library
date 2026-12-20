@@ -1,0 +1,47 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "线序：棕 GND / 红 5V / 橙 信号"
+  },
+  "board": {
+    "width_mm": 32.5,
+    "height_mm": 28.5,
+    "orientation": "输出轴朝上"
+  },
+  "verified": true,
+  "source_note": "线色与引脚依据 TowerPro MG90S 资料及实物图 · 2026-12-20 录入，2026-12-20 随机械图复核",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "棕",
+      "sub": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "红",
+      "sub": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "sig",
+      "silkscreen": "橙",
+      "sub": "PWM",
+      "functions": [
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: connector-mx125-4p
+name: MX1.25 4P 带线插头
+aliases:
+  - MX1.25
+  - 1.25 端子线
+  - Molex PicoBlade
+  - 51021 端子线
+  - 小四芯
+category: connector
+subcategory: wire-to-board
+tags:
+  - '1.25'
+  - 带线
+  - 极细
+  - 板端卧贴
+status: draft
+identity:
+  vendor: Molex / 国产替代
+  chip: null
+  series: PicoBlade
+  note: 间距只有 1.25mm，是这三兄弟里最细的。3D 打印机热端、无人机图传、小四轴飞控爱用它，因为省空间；代价是线细、怕拽。
+specs:
+  - key: pitch
+    label: 针距
+    value: 1.25
+    unit: mm
+    source: official
+    verified_at: null
+  - key: pins
+    label: 针数
+    value: 4
+    source: official
+    verified_at: null
+    note: 同系列 2–10P 都有
+  - key: current
+    label: 额定电流
+    value: 1
+    unit: A
+    source: official
+    verified_at: null
+    note: 单针 1A；四针并联也别指望超过 3A
+  - key: voltage
+    label: 额定电压
+    value: 125
+    unit: V
+    source: official
+    verified_at: null
+  - key: awg
+    label: 配线线规
+    value: AWG 28–32
+    source: official
+    verified_at: null
+    note: 成品线多为 28AWG，压降明显，长距离别用它供电
+  - key: temp
+    label: 工作温度
+    value: -40 ~ 85
+    unit: ℃
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: MX1.25 4P 公母对插（无锁扣，靠摩擦力）
+    logic_voltage: null
+    input_voltage:
+      - 0
+      - 125
+    note: 没有锁扣，插拔力全靠摩擦，振动场合容易松。焊接前先套热缩管。
+  mechanical:
+    mount: none
+    header_pitch: 1.25
+    note: 板端多是卧贴（例如 1.25T-4P），焊盘很小，手焊要放大镜
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 19.5, width_mm: 6.5, corner_r_mm: 0.5, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 19.5
+  width: 6.5
+  height: 4
+  weight: 0.4
+  bbox_tolerance: 1.2
+  note: 含 12mm 示意线；胶壳本体约 6.5 × 4.5 × 3.5mm，按节距推算，未量实物。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: housing
+      at:
+        - 0
+        - 1.8
+        - 0
+      size:
+        - 4.5
+        - 3.6
+        - 6.5
+      color:
+        - 0.9
+        - 0.89
+        - 0.85
+      metallic: 0
+      roughness: 0.75
+    - shape: box
+      name: tab
+      at:
+        - -0.4
+        - 3.9
+        - 0
+      size:
+        - 2.6
+        - 0.8
+        - 2.4
+      color:
+        - 0.85
+        - 0.84
+        - 0.8
+      metallic: 0
+      roughness: 0.75
+    - shape: cyl
+      name: pin-1
+      at:
+        - -3.6
+        - 1.8
+        - -1.875
+      r: 0.15
+      h: 2.8
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-2
+      at:
+        - -3.6
+        - 1.8
+        - -0.625
+      r: 0.15
+      h: 2.8
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-3
+      at:
+        - -3.6
+        - 1.8
+        - 0.625
+      r: 0.15
+      h: 2.8
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-4
+      at:
+        - -3.6
+        - 1.8
+        - 1.875
+      r: 0.15
+      h: 2.8
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: box
+      name: wire-red
+      at:
+        - 8.5
+        - 1.8
+        - -1.875
+      size:
+        - 12
+        - 0.8
+        - 0.8
+      color:
+        - 0.62
+        - 0.12
+        - 0.1
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-black
+      at:
+        - 8.5
+        - 1.8
+        - -0.625
+      size:
+        - 12
+        - 0.8
+        - 0.8
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-yellow
+      at:
+        - 8.5
+        - 1.8
+        - 0.625
+      size:
+        - 12
+        - 0.8
+        - 0.8
+      color:
+        - 0.75
+        - 0.62
+        - 0.15
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-white
+      at:
+        - 8.5
+        - 1.8
+        - 1.875
+      size:
+        - 12
+        - 0.8
+        - 0.8
+      color:
+        - 0.85
+        - 0.85
+        - 0.85
+      metallic: 0
+      roughness: 0.8
+  note: 带线公头一侧，线截到 12mm 只是示意。板端 1.25T-4P 卧贴座子没建。
+stock:
+  qty: 0
+  location: 元件盒 J-4
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图（淘宝）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 4P 双头线，旁边钢尺可看端子宽度
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（跨境卖家）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 公头带线 + 板端座子成排，能看清 1.25 间距有多密
+price_summary:
+  currency: CNY
+  range:
+    - 5
+    - 12
+  typical: 8
+  checked_at: null
+  note: 一包 10 根 15cm 双头线的经验价。带卧贴座子的套装贵一截。
+resources:
+  - type: reference
+    label: Molex PicoBlade 1.25mm 规格（Molex 官网）
+    url: https://www.molex.com/en-us/products/connectors/wire-to-board-connectors/picoblade-connectors
+    accessed_at: 2026-12-16
+    note: 1A / 125V、AWG 28–32 的出处

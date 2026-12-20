@@ -1,0 +1,172 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: connector-dupont-wire-21cm
+name: 杜邦线 21cm（40 根一排）
+aliases:
+  - 杜邦线
+  - 跳线
+  - 排线
+  - dupont 线
+  - 母对母杜邦线
+category: connector
+subcategory: jumper-wire
+tags:
+  - '2.54'
+  - 跳线
+  - 易损件
+  - 公母可选
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: null
+  note: 三种要分清：公对公（插面包板/排母）、母对母（连模块排针）、公对母（一头插面包板一头接模块）。买错就只能干瞪眼。
+specs:
+  - key: length
+    label: 线长
+    value: 21
+    unit: cm
+    source: community
+    verified_at: null
+    note: 也有 10cm 和 30cm 的
+  - key: pitch
+    label: 端距
+    value: 2.54
+    unit: mm
+    source: official
+    verified_at: null
+  - key: awg
+    label: 线规
+    value: 26 AWG 左右
+    source: community
+    verified_at: null
+    note: 很细，只能过信号和小电流，别拿来走电机电源
+  - key: current
+    label: 建议电流
+    value: ≤ 500
+    unit: mA
+    source: estimated
+    verified_at: null
+    note: 走 1A 会明显发热
+interfaces:
+  electrical:
+    connector: 2.54mm 单排杜邦端（公/母）
+    logic_voltage: 5
+    input_voltage:
+      - 0
+      - 5
+    note: 纯导线，没有极性。但颜色要自己约定（红=VCC、黑=GND），不然拆了重接必错。
+  mechanical:
+    mount: none
+    header_pitch: 2.54
+    note: 一排 40 根，可以撕成任意根数
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 210, width_mm: 2.54, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 210
+  width: 2.54
+  height: 2.54
+  weight: 26
+  bbox_tolerance: 10
+  note: 单根长 210mm
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: wire
+      at:
+        - 0
+        - 0
+        - 0
+      size:
+        - 200
+        - 2.2
+        - 2.2
+      color:
+        - 0.2
+        - 0.22
+        - 0.25
+      metallic: 0.1
+      roughness: 0.8
+    - shape: box
+      name: plug-a
+      at:
+        - -102.5
+        - 0
+        - 0
+      size:
+        - 5
+        - 2.54
+        - 2.54
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: plug-b
+      at:
+        - 102.5
+        - 0
+        - 0
+      size:
+        - 5
+        - 2.54
+        - 2.54
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.2
+      roughness: 0.6
+  note: 一根线的示意：中间导线 + 两端端子。整排 40 根没有建模。
+stock:
+  qty: 3
+  location: 元件盒 I-1
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 20cm 40P 公对母整排，两端端子形状差异明显
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 弯折摆放，看线材软硬与排线可分性
+
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 12
+  typical: 6
+  checked_at: null
+  note: 一排 40 根 ¥3–6；带彩色和更长线材的贵一些。
+resources:
+  - type: reference
+    label: 面包板与跳线用法（Adafruit 图解）
+    url: https://learn.adafruit.com/breadboards-for-beginners
+    accessed_at: 2026-12-15
+    note: 公/母头各自的适用场景与典型接法
+  - type: reference
+    label: SparkFun 面包板教程（含跳线选型）
+    url: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all
+    accessed_at: 2026-12-15
+    note: 讲清了 2.54mm 间距为什么是默认值
+

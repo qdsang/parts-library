@@ -1,0 +1,183 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-esp32-h2-devkitm-1
+name: ESP32-H2-DevKitM-1
+aliases: [H2 DevKitM-1, ESP32-H2 开发板, Thread 开发板]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, ble5, zigbee, thread, matter, 无wifi, RISC-V, 双usb-c]
+status: partial
+identity:
+  vendor: Espressif 乐鑫
+  chip: ESP32-H2-MINI-1
+  series: ESP32-H2
+  note: H2 没有 WiFi，只有 BLE 5 + 802.15.4。做纯 Thread/Zigbee 终端或 Matter 设备时功耗和成本都比 C6 低；但想联网得靠另一颗芯片做网关。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-H2-MINI-1
+    source: official
+    verified_at: null
+    note: 模组内 4MB Flash（另有 2MB 版）
+  - key: cores
+    label: 核心
+    value: 单核 RISC-V
+    unit: 96MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: '320'
+    unit: KB
+    source: official
+    verified_at: null
+    note: 另有 128KB ROM、4KB LP 内存
+  - key: wifi
+    label: 无线
+    value: 无 WiFi；BLE 5 + 802.15.4
+    source: official
+    verified_at: null
+    note: 这是和 C6 最大的区别，别买错
+  - key: usb
+    label: USB
+    value: 2 × USB-C（UART + 原生）
+    source: official
+    verified_at: null
+  - key: gpio
+    label: GPIO
+    value: '19'
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 × 15 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 20
+      peak: 90
+    note: 有 VBAT 脚可接电池；J5 跳帽同 C6，量电流用。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 30
+    note: 板 48.26×25.4mm；板上有 32.768kHz 晶振，排针孔位官方没公开，待实测
+capabilities:
+  digital: [[全部引出脚, GPIO0–5、8–14、22–27]]
+  pwm: [[全部输出脚, LEDC 6 通道]]
+  analog: [[ADC1, GPIO0–5]]
+  other: [[802.15.4, Zigbee / Thread / Matter], [ZCD, GPIO10/11 过零检测]]
+buses:
+  i2c:
+    sda: null
+    scl: null
+    voltage: 3.3
+    note: 任意 GPIO 可映射，常用 GPIO1/GPIO2
+  uart:
+    rx: GPIO23
+    tx: GPIO24
+    voltage: 3.3
+    note: UART0 接板载桥
+builtin:
+  - type: rgb-led
+    pin: GPIO8
+    note: WS2812，装在模组里
+  - type: button-boot
+    pin: GPIO9
+    note: BOOT 键
+  - type: button-reset
+    pin: null
+    note: RST 键
+  - type: crystal
+    pin: null
+    note: 板载 32.768kHz 低功耗时钟
+breakout:
+  exposed_count: 30
+  exposed: [3V3, RST, '0', '1', '2', '3', 13/N, 14/N, '4', '5', NC, VBAT, GND, 5V, GND, GND, TX, RX, '10', '11', '25', '12', '8', '22', GND, '9', GND, '27', '26', GND]
+  reserved:
+    - pin: NC
+      reason: 官方表标注 NC，未接
+  note: 13/N 与 14/N 是接了 32.768kHz 晶振的两脚，接了晶振就不能当普通 IO 用。
+dimensions:
+  length: 48.26
+  width: 25.4
+  height: 4.96
+  weight: 8
+  bbox_tolerance: 0.6
+  note: 板框来自 h2.dxf；高度 4.96 = 板 1.6 + 模组 3.1 + 屏蔽罩 0.25，不含排针
+mechanical:
+  # 板框：乐鑫官方 dimension.dxf；排针网格：官方 dimension.pdf 的标注数字
+  grade: surveyed
+  source:
+    name: 乐鑫 ESP32-H2-DevKitM-1 尺寸图（PDF + DXF）
+    url: "https://dl.espressif.com/dl/schematics/esp32-h2-devkitm-1_v1.2_dimension.pdf"
+    note: 板框 48.26×25.40 出 DXF 闭合环；排针的两列间距 22.86、首脚距短边 5.40、脚距 2.54、单列 15 脚，全部读自官方尺寸图的标注
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 48.26, width_mm: 25.4, corner_r_mm: 0.5, corner_r_source: derived }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  # 图上没有安装孔，板子本身也没做
+  mount_holes_source: confirmed_none
+  headers:
+    rows: 2
+    count: 15
+    pitch_mm: 2.54
+    row_gap_mm: 22.86
+    first_x_mm: 7.3
+    drill_d_mm: 1
+    drill_source: assumed
+    pin_height_mm: 8.5
+    render_pins: true
+    pins_shown_by_default: false
+    note: 两列各 15 脚；row_gap 22.86 与"离板边 1.27"两道标注互相对得上（25.40−22.86=2.54，一半即 1.27）；first_x 由"首脚距短边（天线端）5.40"换算到 USB 端起算（48.26−5.40−14×2.54=7.30）。引脚按官方 pin layout 核对：图中 USB 朝上（x=0）时右列 J1 倒序（GND→3V3），左列 J3 倒序（GND→GND）
+    pin_order: { side_a_row: low, side_a_reversed: true, side_b_reversed: true, matched: "30/30" }
+  mount_holes: []
+  caveat: "这块板没有安装孔：乐鑫官方 DevKitM 只有两侧排针孔，板面四角无孔。外形 48.26×25.4 来自官方图纸。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  # 同 C6：板框是图纸真值，排针没画所以板子实心；模组位置按图纸焊盘反推
+  geometry:
+    - { shape: pcb, name: pcb, at: [0, 0, 0], color: [0.055, 0.06, 0.075], metallic: 0.2, roughness: 0.6 }
+    - { shape: box, name: module, at: [17.0, 2.35, 0.09], size: [13, 3.1, 16.6], color: [0.72, 0.73, 0.75], metallic: 0.8, roughness: 0.35 }
+    - { shape: box, name: module-shield, at: [17.0, 4.03, 0.09], size: [8, 0.25, 11], color: [0.86, 0.87, 0.88], metallic: 0.6, roughness: 0.4 }
+    - { shape: box, name: usb-uart, at: [-19.6, 2.2, 0], size: [8.6, 3.2, 7.4], color: [0.16, 0.165, 0.18], metallic: 0.3, roughness: 0.5 }
+    - { shape: box, name: usb-uart-mouth, at: [-23.6, 2.2, 0], size: [0.6, 1.6, 6.2], color: [0.05, 0.05, 0.06], metallic: 0, roughness: 0.9 }
+    - { shape: box, name: btn-boot, at: [10.5, 1.35, 7.5], size: [3.6, 1.1, 3.6], color: [0.14, 0.15, 0.16], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: btn-reset, at: [15.2, 1.35, 7.5], size: [3.6, 1.1, 3.6], color: [0.14, 0.15, 0.16], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: led-rgb, at: [3.5, 1.25, -7], size: [2.4, 0.9, 2.4], color: [0.9, 0.9, 0.92], metallic: 0.1, roughness: 0.2 }
+  note: 模组 13×16.6 与 USB/按键位置按 h2.dxf 的焊盘反推；排针未建（图纸没画孔）。
+
+stock:
+  qty: 0
+  location: 未入库
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：双 USB-C 在顶端、模组在底端（已统一 USB 朝上）；侧沿 3V3 RST 0 1 2 3 13/N 14/N 4 5 VBAT 5V GND
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角：板载 32.768kHz 晶振与 J5 跳帽
+price_summary:
+  currency: CNY
+  range: [50, 95]
+  typical: 68
+  checked_at: null
+  note: 经验区间：国内货少，原厂 ¥68–88；海外渠道含运费更高。
+resources:
+  - type: doc
+    label: ESP32-H2-DevKitM-1 用户指南（含 J1/J3 引脚表）
+    url: "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

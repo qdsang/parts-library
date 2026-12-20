@@ -1,0 +1,190 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-bh1750
+name: BH1750 数字光照度模块（GY-302）
+aliases: [BH1750, GY-302, 光照传感器, 照度模块]
+category: sensor
+subcategory: light
+tags: [3.3V/5V, I2C, 照度, lx, 16bit]
+status: draft
+identity:
+  vendor: ROHM
+  chip: BH1750FVI
+  series: BH1750
+  note: 直接输出 lux，不用自己标定；比光敏电阻线性好得多。窗口有方向性，装的时候注意感光面朝向。
+specs:
+  - key: range
+    label: 量程
+    value: 1–65535
+    unit: lx
+    source: official
+    verified_at: null
+  - key: acc
+    label: 精度
+    value: ±20
+    unit: "%"
+    source: official
+    verified_at: null
+    note: 手册标称；受光源光谱影响，LED 下偏差更大
+  - key: bus
+    label: 接口
+    value: I2C
+    source: official
+    verified_at: null
+    note: ADDR 拉低 0x23，拉高 0x5C
+  - key: res
+    label: 分辨率
+    value: '1'
+    unit: lx
+    source: official
+    verified_at: null
+    note: H 模式 1lx / 120ms，L 模式 4lx / 16ms
+  - key: supply
+    label: 供电
+    value: 2.4–3.6
+    unit: V
+    source: official
+    verified_at: null
+    note: 模块带 LDO，VCC 可接 5V
+interfaces:
+  electrical:
+    connector: 5 脚排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [3, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0.12
+      peak: 0.19
+    note: I2C 上拉在模块上，总线挂多个设备时注意总上拉不要太小。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3.0
+    note: 板 18.5×13.5mm，5 针在短边焊盘、仅对边 2 个 Ø3.0 孔；感光窗口朝上，别被外壳挡住
+capabilities: {}
+dimensions:
+  length: 18.5
+  width: 13.5
+  height: 4
+  weight: 1.5
+  bbox_tolerance: 1.5
+  note: 卖家标注 18.5×13.5mm，含排针约 4mm 高
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rounded_rect
+    length_mm: 18.5
+    width_mm: 13.5
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 15.9
+      "y": 2.5
+      d: 3
+      label: M1
+      pos_source: photo
+    - x: 15.9
+      "y": 11
+      d: 3
+      label: M2
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 5
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 1.5
+    first_x_mm: 1.5
+    single_side: b
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      side_b_reversed: false
+      matched: 5/5
+  caveat: GY-302：5 针排针在左侧短边沿板宽排（首针距边约 1.5mm），焊盘在背面；只有右侧 2 个 Ø3.0 孔（不是 4 个），孔心距右边约 2.6mm、上下约 2.5/11.0；按 18.5×13.5 标注图折算。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.1, 0.22, 0.55]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: chip
+      at: [1,1, 2]
+      size: [3, 0.9, 3]
+      color: [0.07, 0.07, 0.08]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: window
+      at: [-2,1.3, 2]
+      size: [2.2, 0.6, 2.2]
+      color: [0.85, 0.88, 0.92]
+      metallic: 0.1
+      roughness: 0.15
+    - shape: box
+      name: header
+      at: [-6.4,1.5, 0]
+      size: [2.5, 2.4, 12.7]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: cyl
+      name: hole-a
+      at: [-7.5,-0.85, 4.4]
+      r: 1.9
+      h: 0.4
+      color: [0.9, 0.9, 0.88]
+      metallic: 0.2
+      roughness: 0.4
+  note: 蓝色小板 + BH1750 贴片 + 白色感光窗 + 5 针，按 18.5×13.5×4 近似。
+stock:
+  qty: 1
+  location: 元件盒 E-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：BH1750FVI 丝印、白色感光窗口与 5 个焊盘
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面：GY-302 丝印 + VCC/GND/SCL/SDA/ADDR，卖家图上标注 18.5×13.5mm
+price_summary:
+  currency: CNY
+  range: [4, 12]
+  typical: 6
+  checked_at: null
+  note: 经验区间：GY-302 小板 ¥4–6；带亚克力外壳的 ¥10 左右。
+resources:
+  - type: datasheet
+    label: ROHM BH1750FVI 数据手册（PDF）
+    url: "https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf"
+    accessed_at: 2026-12-15
+  - type: library
+    label: claws/BH1750 Arduino 库
+    url: "https://github.com/claws/BH1750"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

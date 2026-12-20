@@ -1,0 +1,153 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: power-s08-buck-boost
+name: S08 自动升降压模块
+aliases: [S08, 自动升降压, 升降压一体模块, 2.5-15V 转 5V]
+category: power
+subcategory: buck-boost
+tags: [自动升降压, 2.5-15V 输入, 双电感, 小体积]
+status: draft
+identity:
+  vendor: 多家
+  chip: S08 方案（同步升降压 IC）
+  series: S08
+  note: 输入低于或高于输出都能稳住——3.7V 锂电、单节太阳能板都能直接喂，出 5V 不掉。比"先升再降"两级方案省板子。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 2.5–15
+    unit: V
+    source: official
+    verified_at: null
+  - key: vout
+    label: 输出电压
+    value: 3.3 / 3.7 / 4.2 / 5 / 9 / 12（背面焊盘短接选档）
+    unit: V
+    source: official
+    verified_at: null
+    note: 出厂默认 5V；改档要动背面 0Ω 焊盘，不是拨码
+  - key: current
+    label: 输出电流
+    value: 0.6–1
+    unit: A
+    source: community
+    verified_at: null
+    note: 卖家图注"最大电流 0.6A"，实测过 0.8A 电感发烫；宣传"2A"的是更大一档的板，别混
+  - key: freq
+    label: 开关频率
+    value: 约 1
+    unit: MHz
+    source: community
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 18×14
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 4 个焊盘（V+ / V- / Vo+ / Vo-）
+    logic_voltage: 3.3
+    input_voltage: [2.5, 15]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 2
+      peak: 1000
+    note: 输入反接没保护，前后各串个保险或二极管更稳。
+  mechanical:
+    mount: pad
+    header_pitch: null
+    pin_count: 4
+    note: 18×14mm 小板，四角是焊盘孔；两个功率电感占高度
+capabilities: {}
+dimensions:
+  length: 18
+  width: 14
+  height: 6
+  weight: 1
+  bbox_tolerance: 1
+  note: 带标注的实物图为 18×14mm；含电感高约 6mm
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标尺寸 18 × 14 mm
+    note: 长宽取标注值，板厚 1.0、四角焊盘孔按 M2 给，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 18, width_mm: 14 }
+  thickness_mm: 1.0
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 2, y: 2, d: 2.2 }
+    - { x: 16, y: 2, d: 2.2 }
+    - { x: 2, y: 12, d: 2.2 }
+    - { x: 16, y: 12, d: 2.2 }
+  caveat: "四角是焊盘孔不是机牙孔；电感与 IC 位置按实物图比例估。档位焊盘在背面，做壳要留背面操作口。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.62, 0.12, 0.1]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: cyl
+      name: ind1
+      at: [-3, 4.2, 2]
+      r: 2.7
+      h: 3.6
+      axis: y
+      color: [0.16, 0.16, 0.17]
+      metallic: 0.2
+      roughness: 0.85
+    - shape: cyl
+      name: ind2
+      at: [3, 4.2, 2]
+      r: 2.7
+      h: 3.6
+      axis: y
+      color: [0.16, 0.16, 0.17]
+      metallic: 0.2
+      roughness: 0.85
+    - shape: box
+      name: ic
+      at: [0, 2, -3.6]
+      size: [3, 1.4, 3]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+  note: 红板 + 两颗黑色功率电感 + 升降压 IC + 四角焊盘孔。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 18×14mm，两颗 "330" 电感，V+/V-/Vo+/Vo- 焊盘
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：另一面丝印 S08 与档位焊盘表（3V3/4V2/5V/9V/12V）
+price_summary:
+  currency: CNY
+  range: [1, 5]
+  typical: 2.2
+  checked_at: null
+  note: 经验区间：单只 ¥1.5–3（优信标 ¥2.18），一包 5 只 ¥8–10。
+resources:
+  - type: note
+    label: S08 升降压模块档位改法与实测（卖家评价页）
+    url: "https://pingjia.taobao.com/QmpkUm9KeUMzWUFJQ2YweUVnbWt4QT09.html"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

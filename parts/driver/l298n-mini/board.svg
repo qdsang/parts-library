@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 588" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="26.0" y="38" width="420.0" height="492.0" rx="20.0" fill="url(#pcbGrad)"/><rect x="26.0" y="38" width="420.0" height="492.0" rx="20.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  <g class="mount-hole" data-mount-hole="M1"><circle cx="186.0" cy="438.0" r="35.6" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="2.8"/><circle cx="186.0" cy="438.0" r="30.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="pin" data-pin="in4"><circle class="pad-ring" cx="402.0" cy="458.0" r="16.4"/><circle class="pad-hole" cx="402.0" cy="458.0" r="9.0"/><circle class="pad-hit" cx="402.0" cy="458.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in3"><circle class="pad-ring" cx="351.2" cy="458.0" r="16.4"/><circle class="pad-hole" cx="351.2" cy="458.0" r="9.0"/><circle class="pad-hit" cx="351.2" cy="458.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in2"><circle class="pad-ring" cx="300.4" cy="458.0" r="16.4"/><circle class="pad-hole" cx="300.4" cy="458.0" r="9.0"/><circle class="pad-hit" cx="300.4" cy="458.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in1"><circle class="pad-ring" cx="249.6" cy="458.0" r="16.4"/><circle class="pad-hole" cx="249.6" cy="458.0" r="9.0"/><circle class="pad-hit" cx="249.6" cy="458.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b2"><circle class="pad-ring" cx="394.0" cy="108.0" r="16.4"/><circle class="pad-hole" cx="394.0" cy="108.0" r="9.0"/><circle class="pad-hit" cx="394.0" cy="108.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b1"><circle class="pad-ring" cx="343.2" cy="108.0" r="16.4"/><circle class="pad-hole" cx="343.2" cy="108.0" r="9.0"/><circle class="pad-hit" cx="343.2" cy="108.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a2"><circle class="pad-ring" cx="292.4" cy="108.0" r="16.4"/><circle class="pad-hole" cx="292.4" cy="108.0" r="9.0"/><circle class="pad-hit" cx="292.4" cy="108.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a1"><circle class="pad-ring" cx="241.6" cy="108.0" r="16.4"/><circle class="pad-hole" cx="241.6" cy="108.0" r="9.0"/><circle class="pad-hit" cx="241.6" cy="108.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="126.0" cy="458.0" r="16.4"/><circle class="pad-hole" cx="126.0" cy="458.0" r="9.0"/><circle class="pad-hit" cx="126.0" cy="458.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="vplus"><circle class="pad-ring" cx="75.2" cy="458.0" r="16.4"/><circle class="pad-hole" cx="75.2" cy="458.0" r="9.0"/><circle class="pad-hit" cx="75.2" cy="458.0" r="23.4" fill="transparent"/></g>
+  <text class="pad-label pad-label-in" x="402.0" y="423.6" text-anchor="middle" style="font-size:11.2px">IN4</text><text class="pad-gpio pad-gpio-in" x="402.0" y="411.6" text-anchor="middle" style="font-size:8.4px">B</text>
+  <text class="pad-label pad-label-in" x="351.2" y="423.6" text-anchor="middle" style="font-size:11.2px">IN3</text><text class="pad-gpio pad-gpio-in" x="351.2" y="411.6" text-anchor="middle" style="font-size:8.4px">B</text>
+  <text class="pad-label pad-label-in" x="300.4" y="423.6" text-anchor="middle" style="font-size:11.2px">IN2</text><text class="pad-gpio pad-gpio-in" x="300.4" y="411.6" text-anchor="middle" style="font-size:8.4px">A</text>
+  <text class="pad-label pad-label-in" x="249.6" y="423.6" text-anchor="middle" style="font-size:11.2px">IN1</text><text class="pad-gpio pad-gpio-in" x="249.6" y="411.6" text-anchor="middle" style="font-size:8.4px">A</text>
+  <text class="pad-label pad-label-in" x="394.0" y="142.4" text-anchor="middle" style="font-size:11.2px">B2</text><text class="pad-gpio pad-gpio-in" x="394.0" y="154.4" text-anchor="middle" style="font-size:8.4px">MOTOR-B</text>
+  <text class="pad-label pad-label-in" x="343.2" y="142.4" text-anchor="middle" style="font-size:11.2px">B1</text><text class="pad-gpio pad-gpio-in" x="343.2" y="154.4" text-anchor="middle" style="font-size:8.4px">MOTOR-B</text>
+  <text class="pad-label pad-label-in" x="292.4" y="142.4" text-anchor="middle" style="font-size:11.2px">A2</text><text class="pad-gpio pad-gpio-in" x="292.4" y="154.4" text-anchor="middle" style="font-size:8.4px">MOTOR-A</text>
+  <text class="pad-label pad-label-in" x="241.6" y="142.4" text-anchor="middle" style="font-size:11.2px">A1</text><text class="pad-gpio pad-gpio-in" x="241.6" y="154.4" text-anchor="middle" style="font-size:8.4px">MOTOR-A</text>
+  <text class="pad-label pad-label-in" x="126.0" y="423.6" text-anchor="middle" style="font-size:11.2px">−</text><text class="pad-gpio pad-gpio-in" x="126.0" y="411.6" text-anchor="middle" style="font-size:8.4px">GND</text>
+  <text class="pad-label pad-label-in" x="75.2" y="423.6" text-anchor="middle" style="font-size:11.2px">+</text>
+  
+  
+
+  <text class="edge-note" x="236" y="18" text-anchor="middle">↑ 迷你 L298N 双路驱动（24.7×21mm） · x=0 端</text>
+  
+  
+  <text class="note" x="236" y="560" text-anchor="middle">俯视 · 元件面朝上 · 板框 24.6 × 21 mm</text>
+  <text class="note" x="236" y="576" text-anchor="middle">孔位/排针按机械数据：实物斜视照（24.6×21mm 标注，透视折算）</text>
+</svg>

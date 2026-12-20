@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "3 针在右端短边沿板宽排；图示从左→右 VCC / GND / OUT（实物丝印自上而下 OUT→VCC）"
+  },
+  "board": {
+    "width_mm": 32,
+    "height_mm": 14,
+    "orientation": "红外对管在一端，排针在另一端",
+    "note": "32×14；红外对管在左端，3 针在右端短边，排针旁 1 个 Ø3.0 孔"
+  },
+  "verified": true,
+  "verified_note": "正确 FC-51 实物照（02-detail）丝印清楚 OUT/GND/VCC；原 01-front 是错图已移除。",
+  "source_note": "正确 FC-51 实物图丝印（原 01-front 错图已移除） · 2026-12-20 校",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "3.3–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "out",
+      "silkscreen": "OUT",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "遮挡=低"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

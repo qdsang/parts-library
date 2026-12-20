@@ -1,0 +1,69 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "5 针在左端短边沿板宽排；图示从左→右 ADDR / SDA / SCL / GND / VCC（实物背面自上而下为 VCC→ADDR）"
+  },
+  "board": {
+    "width_mm": 18.5,
+    "height_mm": 13.5,
+    "orientation": "感光窗朝上，排针在短边",
+    "note": "18.5×13.5；感光窗朝上，5 针在左侧短边，仅右侧 2 个 Ø3.0 孔"
+  },
+  "verified": true,
+  "verified_note": "18.5×13.5 标注图背面丝印清楚，5 脚顺序 VCC/GND/SCL/SDA/ADDR。",
+  "source_note": "顺序依据商品图正反面丝印 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "3–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "scl",
+      "silkscreen": "SCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "时钟"
+    },
+    {
+      "id": "sda",
+      "silkscreen": "SDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "数据"
+    },
+    {
+      "id": "addr",
+      "silkscreen": "ADDR",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "地址"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

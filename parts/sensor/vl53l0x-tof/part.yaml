@@ -1,0 +1,193 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-vl53l0x-tof
+name: VL53L0X 激光测距模块
+aliases: [VL53L0X, GY-530, GY-VL53L0XV2, ToF 测距, 激光测距]
+category: sensor
+subcategory: distance
+tags: [ToF 激光, I2C, 2m 测距, 940nm, 不受颜色影响]
+status: draft
+identity:
+  vendor: 意法半导体（芯片）/ 多家载板
+  chip: VL53L0X
+  series: FlightSense
+  note: 打一束看不见的红外激光算飞行时间，测的是"到障碍物的直线距离"，跟物体颜色、反光关系小——超声波测不了的软布、玻璃它也能测。
+specs:
+  - key: range
+    label: 量程
+    value: 30–2000
+    unit: mm
+    source: official
+    verified_at: null
+    note: 2000mm 是白目标、暗环境下的理想值；室内日光下实际 1200mm 左右
+  - key: accuracy
+    label: 精度
+    value: ±3%（长距）/ ±25mm（2m 内）
+    source: official
+    verified_at: null
+  - key: supply
+    label: 供电
+    value: 2.8–5
+    unit: V
+    source: official
+    verified_at: null
+    note: 载板自带 LDO 和电平转换，5V 与 3.3V 主控都能直连
+  - key: i2c
+    label: I2C 地址
+    value: 0x29（默认，可改）
+    source: official
+    verified_at: null
+    note: 多个模块并用要在 XSHUT 上做地址重分配
+  - key: laser
+    label: 激光
+    value: 940nm Class 1（人眼安全）
+    source: official
+    verified_at: null
+  - key: rate
+    label: 测距频率
+    value: 最高约 50
+    unit: Hz
+    source: official
+    verified_at: null
+    note: 默认配置约 30Hz，拉满会牺牲精度
+  - key: size
+    label: 板尺寸
+    value: 25×10.6
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 6P 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [2.8, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 5
+      peak: 20
+    note: SCL/SDA 要 4.7k 上拉（多数载板已带）；GPIO1 是中断输出，XSHUT 是使能脚（低电平关机）。
+  mechanical:
+    mount: hole
+    header_pitch: 2.54
+    pin_count: 6
+    note: 板 25×10.6mm（主体 15.6 + 两端耳），两耳各 1 个 Ø2.2 孔（孔心距约 20.6）；镜头要露出来，别被外壳挡住
+capabilities:
+  digital: true
+buses: [i2c]
+dimensions:
+  length: 25
+  width: 10.6
+  height: 3.2
+  weight: 2
+  bbox_tolerance: 1
+  note: 带标注图为 25 × 10.6mm、孔距 15.6mm；高含传感器与排针约 3.2mm
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 25
+    width_mm: 10.6
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 2.2
+      "y": 5.3
+      d: 2.2
+      label: M1
+      pos_source: photo
+    - x: 22.8
+      "y": 5.3
+      d: 2.2
+      label: M2
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 6
+    pitch_mm: 2.54
+    first_y_mm: 9
+    first_x_mm: 6.1
+    single_side: a
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 6/6
+  caveat: GY-530 / VL53L0X 25×10.6：主体 15.6mm + 两端耳；6 针沿一条长边排，左→右 VIN/GND/SCL/SDA/GPIO1/XSHUT，首针距左端 6.1mm、排针距该边 1.6mm（y≈9.0）；两耳各 1 个 Ø2.2 孔（x≈2.2/22.8、y≈5.3）。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.36, 0.16, 0.42]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: sensor
+      at: [2, 1.5, 0]
+      size: [4.4, 1.1, 2.4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: cyl
+      name: lens
+      at: [2, 2.2, 0]
+      r: 0.9
+      h: 0.6
+      axis: y
+      color: [0.2, 0.22, 0.26]
+      metallic: 0.9
+      roughness: 0.25
+    - shape: box
+      name: header
+      at: [-2.5, 1.65, 3.7]
+      size: [12.7, 1.6, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+  note: 紫板 + 中间黑色 ToF 传感器与镜头 + 单排 6 针。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 25 / 10.6 / 15.6mm，丝印 VIN GND SCL SDA GPIO1 XSHUT
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 四个不同载板版本对照，紫/黑/蓝板都有，引脚一致
+price_summary:
+  currency: CNY
+  range: [8, 20]
+  typical: 12
+  checked_at: null
+  note: 经验区间：单只 ¥8–14，VL53L1X（4m 版）¥18–25。
+resources:
+  - type: datasheet
+    label: VL53L0X 数据手册（ST 官方）
+    url: "https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html"
+    accessed_at: 2026-12-16
+  - type: library
+    label: Adafruit VL53L0X 驱动库（Arduino）
+    url: "https://github.com/adafruit/Adafruit_VL53L0X"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

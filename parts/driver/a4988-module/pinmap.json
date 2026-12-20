@@ -1,0 +1,145 @@
+{
+  "layout": {
+    "type": "dual",
+    "horizontal": true,
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "两排各 8 针，沿两条长边相对；丝印朝上、芯片在左中，两排都从同一端（靠电位器那端）数起"
+  },
+  "board": {
+    "width_mm": 20.3,
+    "height_mm": 15.2,
+    "note": "排针沿长边，两排间距 12.66mm"
+  },
+  "verified": false,
+  "verified_note": "引脚名按 Pololu 官方载板整理，国内红板丝印顺序基本一致但个别批次把 RESET/SLEEP 位置对调。接线前对板上丝印认。",
+  "source_note": "引脚名与功能依据 Allegro A4988 数据手册与 Pololu #1182 载板资料 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "enable",
+      "silkscreen": "ENABLE",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低有效"
+    },
+    {
+      "id": "ms1",
+      "silkscreen": "MS1",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "微步"
+    },
+    {
+      "id": "ms2",
+      "silkscreen": "MS2",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "微步"
+    },
+    {
+      "id": "ms3",
+      "silkscreen": "MS3",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "微步"
+    },
+    {
+      "id": "reset",
+      "silkscreen": "RESET",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低有效"
+    },
+    {
+      "id": "sleep",
+      "silkscreen": "SLEEP",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低有效"
+    },
+    {
+      "id": "step",
+      "silkscreen": "STEP",
+      "functions": ["digital", "pwm"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "脉冲"
+    },
+    {
+      "id": "dir",
+      "silkscreen": "DIR",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "方向"
+    },
+    {
+      "id": "vmot",
+      "silkscreen": "VMOT",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "8–35V"
+    },
+    {
+      "id": "gnd-1",
+      "silkscreen": "GND",
+      "functions": ["ground"],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "2b",
+      "silkscreen": "2B",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "B 相"
+    },
+    {
+      "id": "2a",
+      "silkscreen": "2A",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "B 相"
+    },
+    {
+      "id": "1a",
+      "silkscreen": "1A",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A 相"
+    },
+    {
+      "id": "1b",
+      "silkscreen": "1B",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A 相"
+    },
+    {
+      "id": "vdd",
+      "silkscreen": "VDD",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "3–5.5V"
+    },
+    {
+      "id": "gnd-2",
+      "silkscreen": "GND",
+      "functions": ["ground"],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ]
+}

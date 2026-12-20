@@ -1,0 +1,245 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-hc-sr04
+name: HC-SR04 超声波测距模块
+aliases:
+  - HC-SR04
+  - 超声波模块
+  - sr04
+  - 超声波测距
+category: sensor
+subcategory: distance
+tags:
+  - 5V
+  - 数字
+  - 测距
+  - 2–400cm
+  - 常见
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: HC-SR04
+  note: 2cm–4m 测距，精度 3mm 左右。3.3V 的板子（ESP32/Pico）接它要注意 ECHO 是 5V 输出，得分压。
+specs:
+  - key: range
+    label: 测距范围
+    value: 2–400
+    unit: cm
+    source: official
+    verified_at: null
+  - key: accuracy
+    label: 精度
+    value: '0.3'
+    unit: cm
+    source: official
+    verified_at: null
+  - key: angle
+    label: 探测角度
+    value: 15
+    unit: °
+    source: official
+    verified_at: null
+  - key: freq
+    label: 工作频率
+    value: 40
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: echo
+    label: ECHO 电平
+    value: 5V
+    source: official
+    verified_at: null
+    note: 3.3V 的 MCU 必须分压（1k+2k）或用电平转换，直接接会打坏 IO
+interfaces:
+  electrical:
+    connector: 4 脚排针（2.54）
+    logic_voltage: 5
+    input_voltage:
+      - 5
+      - 5
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 2
+      peak: 15
+    note: VCC 必须 5V（3.3V 供不起来）。TRIG 给 10µs 高电平触发，ECHO 输出高电平宽度 = 往返时间。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 1.5
+    hole_pitch: null
+    note: 四角 Ø1.5 定位孔（孔心距边 1.5mm）；4 针沿下沿单排
+capabilities: {}
+dimensions:
+  length: 45
+  width: 20
+  height: 15
+  weight: 8
+  bbox_tolerance: 1.5
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rounded_rect
+    length_mm: 45
+    width_mm: 20
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 1.5
+      "y": 1.5
+      d: 1.5
+      label: M1
+      pos_source: photo
+    - x: 43.5
+      "y": 1.5
+      d: 1.5
+      label: M2
+      pos_source: photo
+    - x: 43.5
+      "y": 18.5
+      d: 1.5
+      label: M3
+      pos_source: photo
+    - x: 1.5
+      "y": 18.5
+      d: 1.5
+      label: M4
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 4
+    pitch_mm: 2.54
+    first_y_mm: 2.5
+    first_x_mm: 18.69
+    single_side: a
+    housing: false
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 4/4
+  caveat: HC-SR04 45×20：四角 4 个 Ø1.5 定位孔（距边 1.5mm，来自正反面实物照折算；原厂规格书只给外形 45×20×15，孔位需实测确认）；4 针沿长边排、左→右 VCC/TRIG/ECHO/GND，首针距左端 18.69mm。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.06
+        - 0.16
+        - 0.42
+      metallic: 0.2
+      roughness: 0.6
+    - shape: cyl
+      name: can-t
+      at:
+        - -13
+        - 7
+        - 0
+      r: 8
+      h: 11
+      axis: 'y'
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.35
+      seg: 28
+    - shape: cyl
+      name: can-r
+      at:
+        - 13
+        - 7
+        - 0
+      r: 8
+      h: 11
+      axis: 'y'
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.35
+      seg: 28
+    - shape: box
+      name: xtal
+      at:
+        - 0
+        - 2.6
+        - -6
+      size:
+        - 5
+        - 2
+        - 4
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.35
+    - shape: box
+      name: chip
+      at:
+        - 0
+        - 2.2
+        - 4
+      size:
+        - 6
+        - 1.2
+        - 6
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.2
+      roughness: 0.6
+  note: 两个银色超声头 + 蓝色板，按 45×20×15 近似；4 针脚孔不画塑壳/焊盘条，避免盖住脚孔；四角安装孔可见。
+stock:
+  qty: 0
+  location: 元件盒 E-2
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面 T/R 换能器 + 背面丝印并排，四针顺序 Vcc/Trig/Echo/Gnd 可辨
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: Front/Back 标注版，接口芯片位置清楚
+
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 9
+  typical: 5
+  checked_at: null
+  note: ¥3–5 是普通版；防水版（JSN-SR04T）要 ¥20 以上。
+resources:
+  - type: datasheet
+    label: HC-SR04 数据手册与原理
+    url: https://www.mouser.com/datasheet/2/813/HCSR04-1022824.pdf
+    accessed_at: '2026-12-15'
+pinmap: pinmap.json

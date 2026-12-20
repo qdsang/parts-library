@@ -1,0 +1,22 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "不是排针件：四角各一个焊盘，IN 在一端、OUT 在另一端；这里按左右两组画"
+  },
+  "board": {
+    "width_mm": 22.3,
+    "height_mm": 16.8,
+    "note": "焊盘靠四角，孔位按标注比例估"
+  },
+  "verified": false,
+  "verified_note": "焊盘位置按带标注实物图比例估，没有量孔距；丝印 IN+/IN-/OUT+/OUT- 是这批迷你板的通用做法，个别版本只标 VIN/VOUT。",
+  "source_note": "引脚名依据实物丝印与卖家规格 · 2026-12-16 录入",
+  "pins": [
+    { "id": "in+", "silkscreen": "IN+", "functions": ["power"], "side": "a", "confidence": "low", "sub": "5–40V 进" },
+    { "id": "in-", "silkscreen": "IN-", "functions": ["ground"], "side": "a", "confidence": "low" },
+    { "id": "out+", "silkscreen": "OUT+", "functions": ["power"], "side": "b", "confidence": "low", "sub": "1.2–35V 可调出" },
+    { "id": "out-", "silkscreen": "OUT-", "functions": ["ground"], "side": "b", "confidence": "low" }
+  ]
+}

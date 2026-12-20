@@ -1,0 +1,245 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: driver-relay-module-1ch-5v
+name: 1 路继电器模块（5V，光耦隔离）
+aliases:
+  - 继电器模块
+  - 单路继电器
+  - relay module
+  - 5V 继电器
+  - SRD-05VDC-SL-C 模块
+category: driver
+subcategory: relay
+tags:
+  - 隔离
+  - 开关量
+  - AC 负载
+  - 5V
+status: draft
+identity:
+  vendor: 多家
+  chip: SRD-05VDC-SL-C
+  series: null
+  note: 继电器是机械触点，只能"开/关"，不能调功率。要调速调光用 MOS 模块，两者别混用。
+specs:
+  - key: coil
+    label: 线圈电压
+    value: 5
+    unit: V
+    source: official
+    verified_at: null
+  - key: coil_power
+    label: 线圈功耗
+    value: 0.36
+    unit: W
+    source: official
+    verified_at: null
+    note: SRD-05VDC-SL-C 是 L 版（0.36W），5V 下约 70mA，单个 GPIO 推不动
+  - key: contact
+    label: 触点容量
+    value: 10A 250VAC / 10A 30VDC
+    source: official
+    verified_at: null
+    note: 继电器外壳上直接印着，照片可核；带载通断次数远低于空载
+  - key: form
+    label: 触点形式
+    value: 1 组转换（NO / COM / NC）
+    source: official
+    verified_at: null
+  - key: size
+    label: 外形
+    value: 50 × 26 × 19
+    source: estimated
+    verified_at: null
+    note: 按常见单路模块量级估，批次间差 2–3mm
+interfaces:
+  electrical:
+    connector: 控制排针 3 针（DC+/DC-/IN）+ 输出螺钉端子 3 位（NO/COM/NC）
+    logic_voltage: 3.3
+    input_voltage:
+      - 5
+      - 5
+    five_v_tolerant: true
+    supply_current_ma:
+      typical: 70
+    note: 板上是光耦 + 三极管驱动，触点侧与线圈侧可隔离；但只要把模块的 VCC 和 JD-VCC 短接、或与 MCU 共用一路 5V，隔离就名存实亡（共地）。触点侧接 220V 时务必断电接线。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    note: 四角有 M3 安装孔，可固定在底板上
+capabilities:
+  isolation: true
+  pwm: false
+dimensions:
+  length: 50
+  width: 26
+  height: 19
+  weight: 18
+  bbox_tolerance: 5
+mechanical:
+  grade: surveyed
+  source:
+    name: 实物斜视照（50×26 红板，透视折算）
+    note: 外形 50×26、板厚 1.6 为资料值 + 推定；四角 Ø3.2 孔、两端 5.08 蓝端子 6 个脚孔位置按实物照折算（photo，非卡尺直读），±1mm
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 50, width_mm: 26, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 2.8, y: 2.8, d: 3.2, label: M1, pos_source: derived }
+    - { x: 47.2, y: 2.8, d: 3.2, label: M2, pos_source: derived }
+    - { x: 47.2, y: 23.2, d: 3.2, label: M3, pos_source: derived }
+    - { x: 2.8, y: 23.2, d: 3.2, label: M4, pos_source: derived }
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 5.08
+    along: z
+    first_z_mm: 7.92
+    first_x_mm: 4
+    single_side: b
+    housing: false
+    drill_d_mm: 1.8
+    drill_source: photo
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_b_reversed: true
+      matched: 3/3
+    extra_groups:
+      - id: out
+        rows: 1
+        count: 3
+        pitch_mm: 5.08
+        along: z
+        first_z_mm: 7.92
+        first_x_mm: 46
+        single_side: a
+        housing: false
+        drill_d_mm: 1.8
+        reverse: true
+        source: photo
+  caveat: "外形 50×26、板厚 1.6 为资料值 + 推定；四角 Ø3.2 孔按实物斜视照取距边 2.8mm；控制端 3 个 5.08mm 蓝端子脚孔（DC+/DC-/IN）在 x≈4，输出端 3 个 5.08mm 蓝端子脚孔（NO/COM/NC）在 x≈46，两排都沿板宽方向居中（y=7.92/13.0/18.08）；端子标号以板上丝印为准。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.1
+        - 0.11
+        - 0.12
+      metallic: 0.1
+      roughness: 0.65
+    - shape: box
+      name: relay
+      at:
+        - -4
+        - 9.3
+        - 0
+      size:
+        - 19
+        - 15.5
+        - 15.5
+      color:
+        - 0.16
+        - 0.3
+        - 0.68
+      metallic: 0
+      roughness: 0.5
+    - shape: box
+      name: term-out-edge
+      at:
+        - -24
+        - 5
+        - 0
+      size:
+        - 1.6
+        - 10
+        - 13.5
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: term-in-edge
+      at:
+        - 24
+        - 5
+        - 0
+      size:
+        - 1.6
+        - 10
+        - 13.5
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: cyl
+      name: led
+      at:
+        - 14
+        - 3
+        - 8
+      r: 1.5
+      h: 3
+      axis: 'y'
+      color:
+        - 0.8
+        - 0.15
+        - 0.15
+      metallic: 0
+      roughness: 0.4
+      seg: 16
+  note: PCB + 继电器本体 + 两端蓝色端子边缘条 + 指示 LED；端子位置只画边缘条，不盖住 6 个端子脚孔，顶视可检查孔位。
+stock:
+  qty: 2
+  location: 元件盒 D-4
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 红色板：DC+/DC-/IN 控制排针 + 3 位输出端子，丝印注明支持高/低电平触发
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 黑色板：继电器壳上 10A 250VAC / 10A 30VDC 与型号 SRD-05VDC-SL-C 直接可读
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 9
+  typical: 4.5
+  checked_at: null
+  note: 单路模块 ¥3–5 常见；带光耦隔离、可切换高/低电平触发的贵 1–2 元。多路模块按路数线性加价。
+resources:
+  - type: datasheet
+    label: Songle SRD 系列继电器数据手册（Mouser 镜像）
+    url: https://www.mouser.com/datasheet/2/272/SRD_05VDC_SL_C-2489437.pdf
+    accessed_at: 2026-12-15
+    note: 线圈功耗 L=0.36W / D=0.45W、触点 7A/10A/15A 分档、订货编码规则都在里面
+pinmap: pinmap.json
+breakout:
+  exposed_count: 6
+  exposed:
+    - "DC+"
+    - "DC-"
+    - "IN"
+    - "NO"
+    - "COM"
+    - "NC"

@@ -1,0 +1,296 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: mcu-esp32-cam
+name: ESP32-CAM（AI-Thinker，OV2640）
+aliases:
+  - ESP32 CAM
+  - esp32cam
+  - 摄像头开发板
+  - ESP32 摄像头模块
+  - AI-Thinker CAM
+category: mcu
+subcategory: camera-board
+tags:
+  - WiFi
+  - 摄像头
+  - TF 卡
+  - 5V
+  - DIP-16
+status: draft
+identity:
+  vendor: AI-Thinker（安信可）
+  chip: ESP32-S
+  series: ESP32-CAM
+  note: 板上没有 USB 口，也没有 USB 转串口芯片。要烧录必须外接 USB-TTL（CH340/CP2102/FTDI），并且烧录时要拉低 GPIO0。这是它和 DevKit 最大的差别。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-S（双核 LX6，最高 240MHz）
+    source: official
+    verified_at: null
+  - key: flash
+    label: Flash
+    value: 4（32Mbit，部分批次 8）
+    unit: MB
+    source: official
+    verified_at: null
+  - key: psram
+    label: PSRAM
+    value: 4
+    unit: MB
+    source: official
+    verified_at: null
+    note: 摄像头抓 JPEG 帧要靠它，没有 PSRAM 的版本高分辨率会失败
+  - key: camera
+    label: 摄像头
+    value: OV2640（200 万像素，可换 OV7670）
+    source: official
+    verified_at: null
+  - key: voltage
+    label: 供电
+    value: 5
+    unit: V
+    source: official
+    verified_at: null
+    note: 3V3 脚也能进电，但掉压/复位问题多，官方建议走 5V
+  - key: current
+    label: 工作电流
+    value: 180（关闪光）/ 310（闪光最亮）
+    unit: mA
+    source: official
+    verified_at: null
+    note: 深度睡眠最低 6mA
+  - key: size
+    label: 外形
+    value: 27 × 40.5 × 4.5
+    source: official
+    verified_at: null
+    note: 不含镜头与排针
+interfaces:
+  electrical:
+    connector: DIP-16，2×8 排针（2.54mm）
+    logic_voltage: 3.3
+    input_voltage:
+      - 5
+      - 5
+    five_v_tolerant: true
+    supply_current_ma:
+      typical: 180
+      peak: 310
+    note: 摄像头 + WiFi 一起跑时瞬时电流能到 300mA 以上，用电脑 USB 直供容易反复重启，建议独立 5V/1A 以上电源。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    note: "板面无安装孔（正反面实物照确认），固定靠排针或另配支架"
+dimensions:
+  length: 40.5
+  width: 27
+  height: 10.2
+  weight: 10
+  bbox_tolerance: 0.6
+  note: "平面 40.5×27；板+TF 卡座厚约 4.5，含 OV2640 镜头凸起总高约 10.2（模型按零件中心到镜头顶面 10.15 建模），排针未计"
+mechanical:
+  grade: surveyed
+  source:
+    name: AI-Thinker ESP32-CAM 规格 + DFRobot 尺寸标注图 + 正反面实物照
+    note: 平面 40.5×27（DFRobot 尺寸图；高 10.2 为含 OV2640 镜头的模型总高）；2×8 排针脚距 2.54、排距 22.86 由图直标；底排距板底 4.58，反算 x=0（天线/镜头端）到首脚 18.14；实物照与尺寸图均无安装孔
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 40.5, width_mm: 27.0, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 8
+    pitch_mm: 2.54
+    # x=0 为天线/摄像头端；排针整组偏向板尾（TF 卡/丝印端），不是居中
+    first_x_mm: 18.14
+    row_gap_mm: 22.86
+    drill_d_mm: 1
+    drill_source: drawing
+    source: drawing
+    note: 排针沿 40.5 长边排、两排分在 27 两侧；底脚距板尾 4.58，脚距 2.54，排距 22.86
+    pin_order: { side_a_row: high, side_a_reversed: false, side_b_reversed: false, matched: "16/16" }
+  caveat: "无安装孔（正反面实物照与尺寸图确认），固定靠排针或另配支架；板厚 1.6 为常见值；40.5 为标称板长（DFRobot 图圆整标 40）。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.07
+        - 0.07
+        - 0.08
+      metallic: 0.1
+      roughness: 0.6
+    - shape: box
+      name: shield
+      at:
+        - -10.5
+        - -1.9
+        - 0
+      size:
+        - 15
+        - 2
+        - 20
+      color:
+        - 0.72
+        - 0.73
+        - 0.75
+      metallic: 0.85
+      roughness: 0.3
+    - shape: cyl
+      name: lens
+      at:
+        - -10.2
+        - 4.2
+        - 0
+      r: 4.2
+      h: 5.4
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.08
+        - 0.09
+      metallic: 0.4
+      roughness: 0.45
+      seg: 24
+    - shape: cyl
+      name: lens-glass
+      at:
+        - -10.2
+        - 7.1
+        - 0
+      r: 2.6
+      h: 0.3
+      axis: 'y'
+      color:
+        - 0.05
+        - 0.12
+        - 0.22
+      metallic: 0.6
+      roughness: 0.15
+      seg: 24
+    - shape: box
+      name: sd-slot
+      at:
+        - 4.5
+        - 2.4
+        - 0
+      size:
+        - 12
+        - 2.4
+        - 15
+      color:
+        - 0.16
+        - 0.17
+        - 0.19
+      metallic: 0.15
+      roughness: 0.35
+    - shape: box
+      name: fpc
+      at:
+        - -1.5
+        - 2.4
+        - 0
+      size:
+        - 5
+        - 1.2
+        - 14
+      color:
+        - 0.85
+        - 0.6
+        - 0.25
+      metallic: 0.1
+      roughness: 0.6
+    - shape: box
+      name: pin-row-a
+      at:
+        - 6.6
+        - 1.4
+        - 11.43
+      size:
+        - 21
+        - 2.2
+        - 2.6
+      color:
+        - 0.12
+        - 0.12
+        - 0.13
+      metallic: 0.2
+      roughness: 0.7
+    - shape: box
+      name: pin-row-b
+      at:
+        - 6.6
+        - 1.4
+        - -11.43
+      size:
+        - 21
+        - 2.2
+        - 2.6
+      color:
+        - 0.12
+        - 0.12
+        - 0.13
+      metallic: 0.2
+      roughness: 0.7
+  note: PCB + ESP32-S 屏蔽罩（−X 侧）+ 镜头（+X 侧）+ TF 卡座（+X 端）+ FPC 排线 + 两侧排针座（±Z）；镜头高度超出 dimensions 的 4.5mm 板厚。
+stock:
+  qty: 1
+  location: 元件盒 B-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正反面并排：正面 TF 卡座 + 摄像头，背面 ESP32-S 模组与两侧排针
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 元件位置逐个标注（IPEX、PSRAM、稳压、闪光灯），认板最快的一张
+price_summary:
+  currency: CNY
+  range:
+    - 15
+    - 35
+  typical: 22
+  checked_at: null
+  note: 带 OV2640 的普通版 ¥15–25；带下载底板/烧录器的套装 ¥30 上下。标"ESP32-CAM-MB"的是加了 USB 转串口的版本，插电脑就能烧。
+resources:
+  - type: code
+    label: espressif/esp32-camera（官方驱动 + 例程）
+    url: https://github.com/espressif/esp32-camera
+    accessed_at: 2026-12-15
+    note: esp_camera_init() 的配置结构、各引脚定义都在这里，比抄博客靠谱
+  - type: pinout
+    label: microcontrollerslab ESP32-CAM 引脚说明
+    url: https://microcontrollerslab.com/esp32-cam-ai-thinker-pinout-gpio-pins-features-how-to-program/
+    accessed_at: 2026-12-15
+    note: 16 针顺序、摄像头 D0–D7/PCLK/VSYNC 与 GPIO 的对应表都出自这篇
+pinmap: pinmap.json
+breakout:
+  exposed_count: 16
+  exposed:
+    - 5V
+    - GND
+    - '12'
+    - '13'
+    - '15'
+    - '14'
+    - '2'
+    - '4'
+    - 3V3
+    - '16'
+    - '0'
+    - 3.3V/5V
+    - U0R
+    - U0T

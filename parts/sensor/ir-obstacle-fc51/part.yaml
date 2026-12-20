@@ -1,0 +1,218 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-ir-obstacle-fc51
+name: FC-51 红外避障模块
+aliases: [FC-51, 红外避障, 避障传感器, MH-B 红外]
+category: sensor
+subcategory: proximity
+tags: [3.3V/5V, 数字, 避障, 2–30cm, 可调]
+status: draft
+identity:
+  vendor: 多家
+  chip: LM393 比较器 + 红外对管
+  series: MH-Sensor
+  note: "只给\"有/无遮挡\"的数字量，测不了具体距离。黑色物体吸红外，白墙能测更远；环境光强时阈值要重调。"
+specs:
+  - key: range
+    label: 检测距离
+    value: 2–30
+    unit: cm
+    source: community
+    verified_at: null
+    note: 靠蓝色电位器调；黑面反射差，实际可能只有 5–8cm
+  - key: voltage
+    label: 工作电压
+    value: 3.3–5
+    unit: V
+    source: community
+    verified_at: null
+  - key: out
+    label: 输出
+    value: 数字，遮挡时拉低
+    source: community
+    verified_at: null
+    note: 板上有两颗 LED：电源灯常亮，信号灯遮挡时亮
+  - key: angle
+    label: 有效角
+    value: 约 35
+    unit: °
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 3 脚排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 8
+      peak: 20
+    note: 输出是开集/推挽两种版本都有；接 3.3V 主控前先量一下高电平是 3.3 还是 5V。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    note: 板 32×14mm，排针旁 1 个 Ø3.0 孔；两只 LED 要露出外壳
+capabilities: {}
+dimensions:
+  length: 32
+  width: 14
+  height: 10
+  weight: 3
+  bbox_tolerance: 2
+  note: 高度按含红外管的高度估；板本身 1.6mm
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rounded_rect
+    length_mm: 32
+    width_mm: 14
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 25.2
+      "y": 7
+      d: 3
+      label: M1
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 4.46
+    first_x_mm: 29.8
+    single_side: b
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_b_reversed: true
+      matched: 3/3
+  caveat: FC-51 / MH-B 32×14：红外对管在左端，3 针在右端短边沿板宽排，从上到下 OUT/GND/VCC；排针左侧 1 个 Ø3.0 安装孔（x≈25.2,y≈7）。01-front 旧图错配成 KY-026，已撤掉。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.08
+        - 0.22
+        - 0.5
+      metallic: 0.2
+      roughness: 0.6
+    - shape: cyl
+      name: ir-led
+      at:
+        - -11
+        - 4.2
+        - -3.6
+      r: 2.4
+      h: 9
+      axis: x
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0.2
+      roughness: 0.6
+    - shape: cyl
+      name: ir-rx
+      at:
+        - -11
+        - 4.2
+        - 3.6
+      r: 2.4
+      h: 9
+      axis: x
+      color:
+        - 0.85
+        - 0.87
+        - 0.9
+      metallic: 0.1
+      roughness: 0.3
+    - shape: box
+      name: pot
+      at:
+        - 2
+        - 4.2
+        - 0
+      size:
+        - 5
+        - 4
+        - 5
+      color:
+        - 0.16
+        - 0.28
+        - 0.62
+      metallic: 0.4
+      roughness: 0.5
+    - shape: box
+      name: comp
+      at:
+        - 0.5
+        - 1
+        - -4
+      size:
+        - 4
+        - 1.4
+        - 6
+      color:
+        - 0.07
+        - 0.07
+        - 0.08
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: header
+      at:
+        - 13.5
+        - 1.6
+        - 0
+      size:
+        - 2.5
+        - 2.5
+        - 7.6
+      color:
+        - 0.08
+        - 0.08
+        - 0.09
+      metallic: 0.15
+      roughness: 0.8
+  note: 蓝色小板 + 一黑一白红外对管 + 蓝色电位器 + 3 针，按 32×14×10 近似。
+stock:
+  qty: 4
+  location: 元件盒 E-4
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-20
+    note: 正确 FC-51 / MH-B 实物：红外对管在左、3 针在右（OUT/GND/VCC）；原 01-front 错配成 KY-026，已移除
+price_summary:
+  currency: CNY
+  range: [1.5, 5]
+  typical: 2.5
+  checked_at: null
+  note: 经验区间：单只 ¥1.5–3；小车套件里常按 4 只一组卖。
+resources:
+  - type: tutorial
+    label: leap.tardate：FC-51 模块实测（含示波器波形）
+    url: "https://leap.tardate.com/electronics101/ir/fc-51-sensor-module/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

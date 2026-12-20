@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "3 针在左端短边沿板宽排；图示从左→右 S（信号）/ +（VCC）/ −（GND）"
+  },
+  "board": {
+    "width_mm": 15.3,
+    "height_mm": 19,
+    "note": "19×15.3；一体接收头，3 针在左端短边，2 个 Ø3.0 孔"
+  },
+  "verified": true,
+  "verified_note": "卖家 3 线说明与实物图一致：S 信号、+ 电源、− 地；2 个 3mm 孔在接收头一侧。",
+  "source_note": "卖家实物图丝印 + 通用模块定义 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "minus",
+      "silkscreen": "-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "电源负"
+    },
+    {
+      "id": "plus",
+      "silkscreen": "+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "2.7–5.5V"
+    },
+    {
+      "id": "s",
+      "silkscreen": "S",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "解调后的遥控波形"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

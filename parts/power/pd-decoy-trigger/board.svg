@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 460" class="board-svg" id="boardSvg">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); font-size: 8.5px; letter-spacing: .2px; }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pad-rect { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring, .pin:hover .pad-rect { fill: #ffd85e; }
+    .silk { fill: #8fa89a; font-size: 9.5px; letter-spacing: .6px; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9px; letter-spacing: .3px; }
+    .board-svg .is-active .pad-ring, .board-svg .is-active .pad-rect { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+    <linearGradient id="compGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4149"/>
+      <stop offset="100%" stop-color="#20262c"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="65" y="26" width="540" height="360" rx="8" fill="url(#pcbGrad)"/>
+  <rect x="65" y="26" width="540" height="360" rx="8" fill="none" stroke="#2c4a3a" stroke-width="1.3"/>
+
+  <!-- 板上元件区：只画一块占位，别假装画出了真实布局 -->
+  <rect x="151.4" y="90.8" width="367.20000000000005" height="187.20000000000002" rx="5" fill="url(#compGrad)" opacity="0.55"/>
+  <text class="silk" x="335" y="198.8" text-anchor="middle">PD/QC 快充诱骗器模块</text>
+  
+
+  <rect class="header-body" x="302.14" y="366" width="65.72000000000003" height="16" rx="2" fill="#43474e" stroke="#6b7078" stroke-width="1"/>
+  <g class="pin" data-pin="vcc"><circle class="pad-ring" cx="312.14" cy="374" r="8"/><circle class="pad-hole" cx="312.14" cy="374" r="4"/><circle class="pad-hit" cx="312.14" cy="374" r="13" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="357.86" cy="374" r="8"/><circle class="pad-hole" cx="357.86" cy="374" r="4"/><circle class="pad-hit" cx="357.86" cy="374" r="13" fill="transparent"/></g>
+  <text class="pad-label" x="312.14" y="404" text-anchor="middle">VCC</text><text class="pad-gpio" x="312.14" y="415" text-anchor="middle">诱骗后输出</text>
+  <text class="pad-label" x="357.86" y="404" text-anchor="middle">GND</text>
+
+  <text class="note" x="335" y="440" text-anchor="middle">不是排针件：VCC/GND 是 2 个焊盘，在 Type-C 对侧</text>
+  <text class="note" x="335" y="454" text-anchor="middle">引脚名依据实物丝印与卖家说明 · 2026-12-16 录入</text>
+</svg>

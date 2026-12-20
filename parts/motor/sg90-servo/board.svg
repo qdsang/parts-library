@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 446" class="board-svg" id="boardSvg">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); font-size: 8.5px; letter-spacing: .2px; }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pad-rect { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring, .pin:hover .pad-rect { fill: #ffd85e; }
+    .silk { fill: #8fa89a; font-size: 9.5px; letter-spacing: .6px; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9px; letter-spacing: .3px; }
+    .board-svg .is-active .pad-ring, .board-svg .is-active .pad-rect { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+    <linearGradient id="compGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4149"/>
+      <stop offset="100%" stop-color="#20262c"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="36" y="26" width="390" height="342" rx="8" fill="url(#pcbGrad)"/>
+  <rect x="36" y="26" width="390" height="342" rx="8" fill="none" stroke="#2c4a3a" stroke-width="1.3"/>
+
+  <!-- 板上元件区：只画一块占位，别假装画出了真实布局 -->
+  <rect x="98.4" y="87.56" width="265.20000000000005" height="177.84" rx="5" fill="url(#compGrad)" opacity="0.55"/>
+  <text class="silk" x="231" y="190.16" text-anchor="middle">SG90 舵机（9g 180°）</text>
+  <text class="silk" x="231" y="204.16" text-anchor="middle">输出轴朝上</text>
+
+  <rect class="header-body" x="190.52" y="348" width="80.96000000000001" height="16" rx="2" fill="#43474e" stroke="#6b7078" stroke-width="1"/>
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="200.52" cy="356" r="8"/><circle class="pad-hole" cx="200.52" cy="356" r="4"/><circle class="pad-hit" cx="200.52" cy="356" r="13" fill="transparent"/></g>
+  <g class="pin" data-pin="vcc"><circle class="pad-ring" cx="231" cy="356" r="8"/><circle class="pad-hole" cx="231" cy="356" r="4"/><circle class="pad-hit" cx="231" cy="356" r="13" fill="transparent"/></g>
+  <g class="pin" data-pin="sig"><circle class="pad-ring" cx="261.48" cy="356" r="8"/><circle class="pad-hole" cx="261.48" cy="356" r="4"/><circle class="pad-hit" cx="261.48" cy="356" r="13" fill="transparent"/></g>
+  <text class="pad-label" x="200.52" y="386" text-anchor="middle">棕</text>
+  <text class="pad-label" x="231" y="402" text-anchor="middle">红</text>
+  <text class="pad-label" x="261.48" y="386" text-anchor="middle">橙</text>
+
+  <text class="note" x="231" y="426" text-anchor="middle">线序：棕 GND / 红 5V / 橙 信号</text>
+  <text class="note" x="231" y="440" text-anchor="middle">线色与功能依据 SG90 数据手册 · 2026-12-20 随模型重建复核</text>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "不是排针件：IN 在箭头尾部、OUT 在箭头头部；这里按两组焊盘分左右侧画"
+  },
+  "board": {
+    "width_mm": 29,
+    "height_mm": 18,
+    "note": "焊盘在板两端，间距按板长比例估"
+  },
+  "verified": false,
+  "verified_note": "焊盘位置按实物图比例估，不是量出来的；丝印 IN+/IN-/OUT+/OUT- 与箭头是这批板通用的，EN 有的版本没引出。",
+  "source_note": "引脚名依据实物丝印与卖家规格 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "in+",
+      "silkscreen": "IN+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low",
+      "sub": "7–20V 进"
+    },
+    {
+      "id": "in-",
+      "silkscreen": "IN-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "out+",
+      "silkscreen": "OUT+",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "5V 出"
+    },
+    {
+      "id": "out-",
+      "silkscreen": "OUT-",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "en",
+      "silkscreen": "EN",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "悬空即使能"
+    }
+  ]
+}

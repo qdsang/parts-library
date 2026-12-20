@@ -1,0 +1,484 @@
+{
+  "part_id": "mcu-esp32-s2-mini",
+  "verified": true,
+  "verified_at": "2026-12-20",
+  "source": "LOLIN S2 Mini 官方引脚图（espboards.dev pinout-high-resolution.svg）与 1:1 board.svg 矢量量测；物理孔位以 mechanical.headers 为准",
+  "layout": {
+    "type": "dual",
+    "direction_note": "USB-C 端朝上（x=0 端）。左右两外侧列（16 脚）是 D1 mini 兼容排针，可接线；靠内的两列 16 脚在引脚图中列出（灰色焊盘），不参与草图接线。",
+    "top_note": "USB-C 端",
+    "bottom_note": "天线/末端"
+  },
+  "pins": [
+    {
+      "id": "vbus",
+      "label": "VBUS",
+      "side": "a",
+      "functions": [
+        "power"
+      ],
+      "note": "USB 5V（VBUS 焊盘，非稳压输出）",
+      "x_mm": 8.82,
+      "silkscreen": "VBUS",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd-1",
+      "label": "GND",
+      "side": "a",
+      "functions": [
+        "gnd"
+      ],
+      "x_mm": 11.36,
+      "silkscreen": "GND",
+      "confidence": "high"
+    },
+    {
+      "id": "io16",
+      "label": "IO16",
+      "side": "a",
+      "gpio": 16,
+      "functions": [
+        "gpio",
+        "adc2",
+        "uart"
+      ],
+      "note": "UART0 RX 备选 / ADC2",
+      "x_mm": 13.9,
+      "silkscreen": "IO16",
+      "confidence": "high"
+    },
+    {
+      "id": "io18",
+      "label": "IO18",
+      "side": "a",
+      "gpio": 18,
+      "functions": [
+        "gpio",
+        "adc2",
+        "spi",
+        "pwm"
+      ],
+      "x_mm": 16.44,
+      "silkscreen": "IO18",
+      "confidence": "high"
+    },
+    {
+      "id": "io33",
+      "label": "IO33",
+      "side": "a",
+      "gpio": 33,
+      "functions": [
+        "gpio",
+        "spi",
+        "pwm"
+      ],
+      "note": "FSPIHD",
+      "x_mm": 18.98,
+      "silkscreen": "IO33",
+      "confidence": "high"
+    },
+    {
+      "id": "io35",
+      "label": "IO35",
+      "side": "a",
+      "gpio": 35,
+      "functions": [
+        "gpio",
+        "spi"
+      ],
+      "note": "FSPID",
+      "x_mm": 21.52,
+      "silkscreen": "IO35",
+      "confidence": "high"
+    },
+    {
+      "id": "io37",
+      "label": "IO37",
+      "side": "a",
+      "gpio": 37,
+      "functions": [
+        "gpio",
+        "spi"
+      ],
+      "note": "FSPIQ",
+      "x_mm": 24.06,
+      "silkscreen": "IO37",
+      "confidence": "high"
+    },
+    {
+      "id": "io39",
+      "label": "IO39",
+      "side": "a",
+      "gpio": 39,
+      "functions": [
+        "gpio"
+      ],
+      "note": "MTCK",
+      "x_mm": 26.6,
+      "silkscreen": "IO39",
+      "confidence": "high"
+    },
+    {
+      "id": "3v3",
+      "label": "3V3",
+      "side": "b",
+      "functions": [
+        "power"
+      ],
+      "note": "3.3V 电源（可输入可输出）",
+      "x_mm": 8.82,
+      "silkscreen": "3V3",
+      "confidence": "high"
+    },
+    {
+      "id": "io12",
+      "label": "IO12",
+      "side": "b",
+      "gpio": 12,
+      "functions": [
+        "gpio",
+        "adc2",
+        "pwm"
+      ],
+      "x_mm": 11.36,
+      "silkscreen": "IO12",
+      "confidence": "high"
+    },
+    {
+      "id": "io11",
+      "label": "IO11",
+      "side": "b",
+      "gpio": 11,
+      "functions": [
+        "gpio",
+        "adc2",
+        "pwm"
+      ],
+      "x_mm": 13.9,
+      "silkscreen": "IO11",
+      "confidence": "high"
+    },
+    {
+      "id": "io9",
+      "label": "IO9",
+      "side": "b",
+      "gpio": 9,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 16.44,
+      "silkscreen": "IO9",
+      "confidence": "high"
+    },
+    {
+      "id": "io7",
+      "label": "IO7",
+      "side": "b",
+      "gpio": 7,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 18.98,
+      "silkscreen": "IO7",
+      "confidence": "high"
+    },
+    {
+      "id": "io5",
+      "label": "IO5",
+      "side": "b",
+      "gpio": 5,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 21.52,
+      "silkscreen": "IO5",
+      "confidence": "high"
+    },
+    {
+      "id": "io3",
+      "label": "IO3",
+      "side": "b",
+      "gpio": 3,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "note": "strap 脚",
+      "x_mm": 24.06,
+      "silkscreen": "IO3",
+      "confidence": "high"
+    },
+    {
+      "id": "en",
+      "label": "EN",
+      "side": "b",
+      "functions": [
+        "reset"
+      ],
+      "note": "芯片使能 / 复位",
+      "x_mm": 26.6,
+      "silkscreen": "EN",
+      "confidence": "high"
+    }
+  ],
+  "extra_pins": [
+    {
+      "id": "io15",
+      "label": "IO15",
+      "side": "inner-a",
+      "gpio": 15,
+      "functions": [
+        "gpio",
+        "adc2",
+        "pwm"
+      ],
+      "note": "板载 LED（部分批次 IO16）",
+      "x_mm": 8.82,
+      "y_mm": 21.59,
+      "silkscreen": "IO15",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd-2",
+      "label": "GND",
+      "side": "inner-a",
+      "functions": [
+        "gnd"
+      ],
+      "x_mm": 11.36,
+      "y_mm": 21.59,
+      "silkscreen": "GND",
+      "confidence": "high"
+    },
+    {
+      "id": "io17",
+      "label": "IO17",
+      "side": "inner-a",
+      "gpio": 17,
+      "functions": [
+        "gpio",
+        "adc2",
+        "dac",
+        "pwm"
+      ],
+      "note": "DAC1",
+      "x_mm": 13.9,
+      "y_mm": 21.59,
+      "silkscreen": "IO17",
+      "confidence": "high"
+    },
+    {
+      "id": "io21",
+      "label": "IO21",
+      "side": "inner-a",
+      "gpio": 21,
+      "functions": [
+        "gpio",
+        "adc2",
+        "pwm"
+      ],
+      "x_mm": 16.44,
+      "y_mm": 21.59,
+      "silkscreen": "IO21",
+      "confidence": "high"
+    },
+    {
+      "id": "io34",
+      "label": "IO34",
+      "side": "inner-a",
+      "gpio": 34,
+      "functions": [
+        "gpio",
+        "spi"
+      ],
+      "note": "FSPICLK",
+      "x_mm": 18.98,
+      "y_mm": 21.59,
+      "silkscreen": "IO34",
+      "confidence": "high"
+    },
+    {
+      "id": "io36",
+      "label": "IO36",
+      "side": "inner-a",
+      "gpio": 36,
+      "functions": [
+        "gpio",
+        "spi"
+      ],
+      "note": "FSPICS0",
+      "x_mm": 21.52,
+      "y_mm": 21.59,
+      "silkscreen": "IO36",
+      "confidence": "high"
+    },
+    {
+      "id": "io38",
+      "label": "IO38",
+      "side": "inner-a",
+      "gpio": 38,
+      "functions": [
+        "gpio"
+      ],
+      "x_mm": 24.06,
+      "y_mm": 21.59,
+      "note": "FSPI 复用脚",
+      "silkscreen": "IO38",
+      "confidence": "high"
+    },
+    {
+      "id": "io40",
+      "label": "IO40",
+      "side": "inner-a",
+      "gpio": 40,
+      "functions": [
+        "gpio"
+      ],
+      "note": "FSPIWP",
+      "x_mm": 26.6,
+      "y_mm": 21.59,
+      "silkscreen": "IO40",
+      "confidence": "high"
+    },
+    {
+      "id": "io14",
+      "label": "IO14",
+      "side": "inner-b",
+      "gpio": 14,
+      "functions": [
+        "gpio",
+        "adc2",
+        "dac",
+        "pwm"
+      ],
+      "note": "DAC2",
+      "x_mm": 8.82,
+      "y_mm": 3.81,
+      "silkscreen": "IO14",
+      "confidence": "high"
+    },
+    {
+      "id": "io13",
+      "label": "IO13",
+      "side": "inner-b",
+      "gpio": 13,
+      "functions": [
+        "gpio",
+        "adc2",
+        "pwm"
+      ],
+      "x_mm": 11.36,
+      "y_mm": 3.81,
+      "silkscreen": "IO13",
+      "confidence": "high"
+    },
+    {
+      "id": "io10",
+      "label": "IO10",
+      "side": "inner-b",
+      "gpio": 10,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 13.9,
+      "y_mm": 3.81,
+      "silkscreen": "IO10",
+      "confidence": "high"
+    },
+    {
+      "id": "io8",
+      "label": "IO8",
+      "side": "inner-b",
+      "gpio": 8,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 16.44,
+      "y_mm": 3.81,
+      "silkscreen": "IO8",
+      "confidence": "high"
+    },
+    {
+      "id": "io6",
+      "label": "IO6",
+      "side": "inner-b",
+      "gpio": 6,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 18.98,
+      "y_mm": 3.81,
+      "silkscreen": "IO6",
+      "confidence": "high"
+    },
+    {
+      "id": "io4",
+      "label": "IO4",
+      "side": "inner-b",
+      "gpio": 4,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 21.52,
+      "y_mm": 3.81,
+      "silkscreen": "IO4",
+      "confidence": "high"
+    },
+    {
+      "id": "io2",
+      "label": "IO2",
+      "side": "inner-b",
+      "gpio": 2,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "note": "strap 脚",
+      "x_mm": 24.06,
+      "y_mm": 3.81,
+      "silkscreen": "IO2",
+      "confidence": "high"
+    },
+    {
+      "id": "io1",
+      "label": "IO1",
+      "side": "inner-b",
+      "gpio": 1,
+      "functions": [
+        "gpio",
+        "adc1",
+        "pwm"
+      ],
+      "x_mm": 26.6,
+      "y_mm": 3.81,
+      "silkscreen": "IO1",
+      "confidence": "high"
+    }
+  ],
+  "interfaces": {
+    "i2c": {
+      "sda": "io11",
+      "scl": "io12"
+    }
+  },
+  "board": {
+    "orientation": "USB-C 朝上（x=0 端），元件面朝上"
+  }
+}

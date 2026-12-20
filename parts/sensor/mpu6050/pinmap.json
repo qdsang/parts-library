@@ -1,0 +1,99 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "图示俯视：8 针沿左侧长边单排，从上→下 VCC / GND / SCL / SDA / XDA / XCL / AD0 / INT（背面丝印反向）"
+  },
+  "board": {
+    "width_mm": 21,
+    "height_mm": 16,
+    "orientation": "排针在左侧长边，芯片面朝上，安装孔在右侧上下两角",
+    "note": "21×16；8 针在左侧长边（首针 VCC 在上），两安装孔在右侧上下两角"
+  },
+  "verified": true,
+  "verified_note": "GY-521 正反面实物照丝印清楚，正反面互为镜像；图示按首针 VCC 在上的方向排布，与标准定义一致。",
+  "source_note": "顺序依据商品图正反面丝印 · 2026-12-20 复核方向",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "3.3–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "scl",
+      "silkscreen": "SCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "时钟"
+    },
+    {
+      "id": "sda",
+      "silkscreen": "SDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "数据"
+    },
+    {
+      "id": "xda",
+      "silkscreen": "XDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "从机 SDA"
+    },
+    {
+      "id": "xcl",
+      "silkscreen": "XCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "从机 SCL"
+    },
+    {
+      "id": "ad0",
+      "silkscreen": "AD0",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "地址"
+    },
+    {
+      "id": "int",
+      "silkscreen": "INT",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "中断输出"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

@@ -1,0 +1,152 @@
+id: sensor-hall-ky003
+name: 霍尔磁传感器模块（KY-003 / A3144）
+aliases: [KY-003, A3144 模块, 霍尔开关, 磁感应模块]
+category: sensor
+subcategory: hall
+tags: [霍尔, 磁感应, 数字输出, 3.3-5V]
+status: draft
+identity:
+  vendor: 多家通用
+  chip: A3144
+  series: null
+  note: 磁铁靠近就翻转，做门磁、转速计、限位都用它。只认磁场方向，磁极反了不触发。
+specs:
+  - key: type
+    label: 类型
+    value: 单极霍尔开关（数字）
+    source: official
+    verified_at: null
+  - key: range
+    label: 感应距离
+    value: 25–50
+    unit: mm
+    source: community
+    verified_at: null
+  - key: supply
+    label: 供电
+    value: 4.5–24
+    unit: V
+    source: official
+    verified_at: null
+  - key: out
+    label: 输出
+    value: 开集电极，需上拉
+    source: official
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 18.8×15
+    unit: mm
+    source: community
+    verified_at: null
+
+interfaces:
+  electrical:
+    connector: 3 针排针（S / 中间空 / -）
+    logic_voltage: 3.3
+    input_voltage: [4.5, 5.5]
+    five_v_tolerant: True
+    supply_current_ma:
+      idle: 3
+      peak: 8
+    note: 输出是开集电极，板上已带 10k 上拉；接 5V 供电时输出高电平是 5V，进 3.3V 芯片要串分压。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 3
+    note: 3 针 2.54 单排连续排列（S / + / −），板 18.8×15mm，霍尔端 2 个 Ø2.6 孔
+capabilities: {}
+dimensions:
+  length: 18.8
+  width: 15
+  height: 8
+  weight: 1.6
+  bbox_tolerance: 1
+  note: 18.8×15mm；8 是高（板 + 霍尔管 4.1mm）
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 18.8
+    width_mm: 15
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 3
+      "y": 3
+      d: 2.6
+      label: M1
+      pos_source: photo
+    - x: 3
+      "y": 12
+      d: 2.6
+      label: M2
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 4.96
+    first_x_mm: 16.3
+    single_side: a
+    housing: false
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 3/3
+  caveat: KY-003 18.8×15：A3144 霍尔头在左端（x=0 端），3 针在右端短边沿板宽排，从上到下 S / +（VCC）/ −（GND）；2 个 Ø2.6 安装孔在霍尔端顶部左右两角（x≈3.0，y≈3.0 与 y≈12.0，左右对称），不是四角。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 小板 + 立式霍尔管（TO-92）+ 上拉电阻。
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.05, 0.05, 0.06]
+    - shape: box
+      name: hall
+      at: [-5, 4.5, 0]
+      size: [4, 4.1, 1.6]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: res
+      at: [4, 1.2, 0]
+      size: [3, 1, 1.2]
+      color: [0.15, 0.15, 0.15]
+      metallic: 0.2
+      roughness: 0.6
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 18.8/15mm，丝印 S/G/-
+price_summary:
+  currency: CNY
+  range: [1.5, 4]
+  typical: 2.5
+  checked_at: null
+  note: 经验区间：单只 ¥1.5–3。
+resources: []
+pinmap: pinmap.json

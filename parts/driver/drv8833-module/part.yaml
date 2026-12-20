@@ -1,0 +1,173 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-drv8833-module
+name: DRV8833 双路电机驱动模块
+aliases: [DRV8833, 8833 驱动, 小体积双路驱动, 1.5A 双路]
+category: driver
+subcategory: motor-driver
+tags: [3.3V/5V, 双路, 1.5A, 小体积, 低发热]
+status: draft
+identity:
+  vendor: TI
+  chip: DRV8833
+  series: DRV88xx
+  note: 比 TB6612 更小更便宜，3V 就能推；代价是耐压只有 10.8V，12V 系统别用。N20 / TT 这类小电机正合适。
+specs:
+  - key: channels
+    label: 通道
+    value: 2 路 H 桥
+    source: official
+    verified_at: null
+  - key: vm
+    label: 电机电压
+    value: 2.7–10.8
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 单路持续电流
+    value: '1.5'
+    unit: A
+    source: official
+    verified_at: null
+    note: 峰值 2A 左右，实际持续能力受板子散热限制
+  - key: rdson
+    label: 导通电阻
+    value: '360'
+    unit: mΩ
+    source: official
+    verified_at: null
+    note: 整桥（上下管各 0.36Ω 量级），1A 时压降约 0.7V
+  - key: freq
+    label: PWM 频率
+    value: ≤250
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: sleep
+    label: 待机
+    value: sleep 脚拉低进入低功耗
+    source: official
+    verified_at: null
+    note: 模块上一般标 SLP / STBY，悬空时状态不确定
+interfaces:
+  electrical:
+    connector: 2×6 排针（2.54，两侧对排）
+    logic_voltage: 3.3
+    input_voltage: [2.7, 10.8]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 1
+      peak: 2000
+    note: 逻辑电平跟 VCC 走，3.3V 主控可直连；VM 和 VCC 分开供电时务必共地。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 12
+    note: 板 18.4×16mm，可以塞进很小的结构里
+capabilities: {}
+dimensions:
+  length: 18.4
+  width: 16
+  height: 4
+  weight: 2
+  bbox_tolerance: 1.5
+  note: 按常见黑色模块量；红色版本尺寸相近但引脚顺序不同
+mechanical:
+  grade: approximate
+  source:
+    name: 零件档案里的长宽高（卖家页 / 资料标注）
+    note: 只做外形，长宽直接取 dimensions；板厚、圆角按这类模块的常见值给，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 18.4, width_mm: 16, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 6
+    pitch_mm: 2.54
+    first_x_mm: 2.85
+    row_gap_mm: 13
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "两侧各 6 个大圆是焊接盘（焊排针或直接焊线用），不是安装孔——这块板本来就没有安装孔，固定靠排针或双面胶。外形 18.4×16 是资料值，板厚按 1.6 推定。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.09, 0.1, 0.11]
+      metallic: 0.2
+      roughness: 0.65
+    - shape: box
+      name: header-a
+      at: [0,1.8, 6.2]
+      size: [12.7, 2.4, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: header-b
+      at: [0,1.8, -6.2]
+      size: [12.7, 2.4, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: chip
+      at: [0,1.1, 0]
+      size: [5.5, 1.1, 4.5]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: cap
+      at: [6.5,1, 4]
+      size: [3.5, 1.6, 3]
+      color: [0.8, 0.7, 0.4]
+      metallic: 0.5
+      roughness: 0.45
+  note: 黑色小板 + 两排各 6 针 + DRV8833 贴片 + 小电感/电容，按 18.4×16×4 近似。
+stock:
+  qty: 3
+  location: 元件盒 D-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：DRV8833 丝印、两排 2×6 焊盘与滤波电容
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面丝印 IN1–IN4 / OUT1–OUT4，插线前按这面认
+price_summary:
+  currency: CNY
+  range: [4, 12]
+  typical: 7
+  checked_at: null
+  note: 经验区间：裸板 ¥4–7，带排针/端子的 ¥9 上下。
+resources:
+  - type: datasheet
+    label: TI DRV8833 产品页（手册下载）
+    url: "https://www.ti.com/product/DRV8833"
+    accessed_at: 2026-12-15
+  - type: datasheet
+    label: Pololu DRV8833 载板（引脚表 + 电流实测）
+    url: "https://www.pololu.com/product/2130"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

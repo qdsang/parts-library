@@ -1,0 +1,253 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-l298n
+name: L298N 双路电机驱动模块
+aliases:
+  - L298N
+  - L298 电机驱动
+  - 双H桥
+  - l298n 驱动板
+category: driver
+subcategory: motor-driver
+tags:
+  - 5V
+  - 双路
+  - 大电流
+  - 发热大
+  - 接线端子
+status: draft
+identity:
+  vendor: 多家
+  chip: L298N
+  series: L298
+  note: 最经典的电机驱动，教程多、接线直观。代价是压降大（约 2V）、发热明显，效率比 TB6612 低一截。
+specs:
+  - key: channels
+    label: 通道
+    value: 2 路 H 桥
+    source: official
+    verified_at: null
+  - key: voltage
+    label: 电机电压
+    value: 5–35
+    unit: V
+    source: official
+    verified_at: null
+    note: 板载 5V 使能跳帽时，输入最低要 7V 才能稳住逻辑 5V
+  - key: current
+    label: 单路持续电流
+    value: 2
+    unit: A
+    source: official
+    verified_at: null
+    note: 峰值 3A，但板子没有像样散热片时 1A 就开始烫
+  - key: drop
+    label: 压降
+    value: 约 2
+    unit: V
+    source: official
+    verified_at: null
+    note: 这是它最大的缺点：12V 进去，电机实际只拿到 10V
+  - key: logic
+    label: 逻辑电平
+    value: 5V（板载稳压可到 5–7V 输入）
+    source: official
+    verified_at: null
+    note: 3.3V 的 MCU 直连 ENA/IN1 一般也能识别，但不保证
+interfaces:
+  electrical:
+    connector: 螺丝接线端子（电机 ×2、电源 ×1）+ 排针（逻辑）
+    logic_voltage: 5
+    input_voltage:
+      - 5
+      - 35
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 20
+      peak: 3000
+    note: 接线顺序：VCC/GND 给电机电源，+5V 是输出（给 MCU 供电用，别反着接），ENA/IN1/IN2 控 A 路，ENB/IN3/IN4 控 B 路。拔掉 5V 跳帽就必须外部单独给逻辑 5V。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    hole_pitch: 37
+    note: 四个角 M3 安装孔
+capabilities: {}
+dimensions:
+  length: 43
+  width: 43
+  height: 27
+  weight: 30
+  bbox_tolerance: 2
+  note: 高度含散热片
+mechanical:
+  grade: surveyed
+  source:
+    name: 实物斜视照 + 通行 43×43 版式（透视折算）
+    note: 外形 43×43 与四角孔距 36.6mm 取商家规格；端子/排针脚孔位置按实物顶视版式与实拍折算（photo，非卡尺直读），装夹具前卡尺复核
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 43, width_mm: 43, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 3.2, y: 3.2, d: 3, label: M1, pos_source: derived }
+    - { x: 39.8, y: 3.2, d: 3, label: M2, pos_source: derived }
+    - { x: 39.8, y: 39.8, d: 3, label: M3, pos_source: derived }
+    - { x: 3.2, y: 39.8, d: 3, label: M4, pos_source: derived }
+  headers:
+    rows: 1
+    count: 6
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 6.0
+    first_x_mm: 38.5
+    single_side: a
+    housing: false
+    drill_d_mm: 1
+    drill_source: photo
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: true
+      matched: 6/6
+    extra_groups:
+      - id: power
+        rows: 1
+        count: 3
+        pitch_mm: 5.08
+        along: z
+        first_z_mm: 23.5
+        first_x_mm: 39
+        single_side: a
+        drill_d_mm: 1.8
+        reverse: true
+        source: photo
+      - id: outA
+        rows: 1
+        count: 2
+        pitch_mm: 5.08
+        along: x
+        first_x_mm: 16.5
+        first_y_mm: 39
+        single_side: a
+        drill_d_mm: 1.8
+        source: photo
+      - id: outB
+        rows: 1
+        count: 2
+        pitch_mm: 5.08
+        along: x
+        first_x_mm: 16.5
+        first_y_mm: 4
+        single_side: a
+        drill_d_mm: 1.8
+        source: photo
+  caveat: "43×43 方板，四角 Ø3.0 孔（中心距 36.6，距边 3.2，来自商家规格）。顶视（散热片朝上）：底边 x≈38.5 一排 6 个逻辑排针孔 ENA/IN1/IN2/IN3/IN4/ENB（2.54 节距，y=6.0…18.7）；底边左半 x≈39 一排 3 个 5.08 电源端子孔 VCC/GND/5V（y=23.5…33.66）；左边 y≈39 竖排 2 个 5.08 端子孔 OUT1/OUT2（x≈16.5/21.58）；右边 y≈4 竖排 2 个 5.08 端子孔 OUT4/OUT3（x≈16.5/21.58，丝印以上下为准）。端子/排针位置为实物照折算，±1mm。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.72, 0.16, 0.15]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: heatsink
+      at: [-4, 8.8, 0]
+      size: [22, 16, 20]
+      color: [0.62, 0.64, 0.66]
+      metallic: 0.85
+      roughness: 0.35
+    - shape: cyl
+      name: cap-1
+      at: [-16, 4.6, -11]
+      r: 3
+      h: 6
+      color: [0.16, 0.17, 0.19]
+      metallic: 0.5
+      roughness: 0.5
+    - shape: cyl
+      name: cap-2
+      at: [-9, 4.6, -11]
+      r: 3
+      h: 6
+      color: [0.16, 0.17, 0.19]
+      metallic: 0.5
+      roughness: 0.5
+    - shape: box
+      name: term-power-edge
+      at: [20.8, 4, 7.1]
+      size: [1.2, 8, 11.2]
+      color: [0.16, 0.32, 0.72]
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: term-outA-edge
+      at: [-2.4, 4, 20.8]
+      size: [12.2, 8, 1.2]
+      color: [0.16, 0.32, 0.72]
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: term-outB-edge
+      at: [-2.4, 4, -20.8]
+      size: [12.2, 8, 1.2]
+      color: [0.16, 0.32, 0.72]
+      metallic: 0
+      roughness: 0.55
+  note: 红色 43×43 板 + 黑色散热片 + 两只电解电容 + 三处蓝色端子只画边缘条（不盖住 13 个脚孔和 4 个安装孔，顶视可核对孔位）。
+stock:
+  qty: 0
+  location: 元件盒 D-1
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角正视图：散热片、三只蓝色端子、跳线帽位置
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 另一角度，输出端子与电源端子的相对位置更清楚
+
+price_summary:
+  currency: CNY
+  range:
+    - 7
+    - 16
+  typical: 10
+  checked_at: null
+  note: 经验区间：按常见电商散买价估，没有逐店采样。
+resources:
+  - type: datasheet
+    label: ST L298 数据手册（PDF）
+    url: https://www.st.com/resource/en/datasheet/l298.pdf
+    accessed_at: '2026-12-15'
+pinmap: pinmap.json
+breakout:
+  exposed_count: 13
+  exposed:
+    - "ENA"
+    - "IN1"
+    - "IN2"
+    - "IN3"
+    - "IN4"
+    - "ENB"
+    - "VCC"
+    - "GND"
+    - "5V"
+    - "OUT1"
+    - "OUT2"
+    - "OUT4"
+    - "OUT3"

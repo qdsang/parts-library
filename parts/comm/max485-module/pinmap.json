@@ -1,0 +1,81 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "两端各 4 针，沿板长方向相对；丝印朝上，绿色端子那端为总线侧"
+  },
+  "board": {
+    "width_mm": 44,
+    "height_mm": 14,
+    "note": "两排沿短边，排间距约 11.4mm"
+  },
+  "verified": false,
+  "verified_note": "两端 4 脚的内容各家一致，但排列先后（VCC 靠端子还是靠外端）有批次差异，接线前对丝印。",
+  "source_note": "引脚名依据 Maxim MAX485 数据手册与常见蓝板丝印 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "ro",
+      "silkscreen": "RO",
+      "functions": ["uart"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "接主控 RX"
+    },
+    {
+      "id": "re",
+      "silkscreen": "RE",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低有效接收使能"
+    },
+    {
+      "id": "de",
+      "silkscreen": "DE",
+      "functions": ["digital"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "高有效发送使能"
+    },
+    {
+      "id": "di",
+      "silkscreen": "DI",
+      "functions": ["uart"],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "接主控 TX"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "5V"
+    },
+    {
+      "id": "a",
+      "silkscreen": "A",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "差分 +（端子）"
+    },
+    {
+      "id": "b",
+      "silkscreen": "B",
+      "functions": ["power"],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "差分 −（端子）"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": ["ground"],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ]
+}

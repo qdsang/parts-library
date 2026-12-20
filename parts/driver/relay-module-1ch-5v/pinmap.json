@@ -1,0 +1,85 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "column_x": [
+      null,
+      0.9
+    ],
+    "direction_note": "顶端 3 孔：DC+ / DC- / IN；底端 3 孔：NO / COM / NC（均为 5.08mm 端子脚孔，板宽居中）"
+  },
+  "board": {
+    "width_mm": 26,
+    "height_mm": 50,
+    "orientation": "控制端（DC+/DC-/IN）在顶端，继电器输出端（NO/COM/NC）在底端"
+  },
+  "verified": true,
+  "verified_note": "实拍红色板：控制端 3 个蓝端子（丝印 DC+/DC-/IN）与输出端 3 个蓝端子，两端各 3 个脚孔；输出丝印以实物为准（不同批次 NO/COM/NC 顺序可能不同）。",
+  "source_note": "顺序依据商品图丝印（DC+ / DC- / IN）· 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "dcp",
+      "silkscreen": "DC+",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "5V"
+    },
+    {
+      "id": "dcm",
+      "silkscreen": "DC-",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "GND"
+    },
+    {
+      "id": "in",
+      "silkscreen": "IN",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "触发"
+    },
+    {
+      "id": "no",
+      "silkscreen": "NO",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "out",
+      "confidence": "medium",
+      "sub": "常开"
+    },
+    {
+      "id": "com",
+      "silkscreen": "COM",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "out",
+      "confidence": "medium",
+      "sub": "公共端"
+    },
+    {
+      "id": "nc",
+      "silkscreen": "NC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "out",
+      "confidence": "medium",
+      "sub": "常闭"
+    }
+  ]
+}

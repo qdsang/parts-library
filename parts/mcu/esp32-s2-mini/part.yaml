@@ -1,0 +1,174 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: mcu-esp32-s2-mini
+name: WEMOS S2 Mini（ESP32-S2）
+aliases: [S2 Mini, LOLIN S2 Mini, ESP32-S2 Mini, WEMOS S2]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, wifi, 无ble, usb-otg, 小体积, 半孔焊盘]
+status: draft
+identity:
+  vendor: WEMOS / LOLIN
+  chip: ESP32-S2FN4R2
+  series: ESP32-S2
+  note: "S2 是\"有 WiFi 没蓝牙\"的一代，原生 USB OTG 做得比 S3 还早，插上电脑能直接当 HID/CDC。S2 Mini 两长边各有内外两列半孔焊盘（共 4×8=32 孔），外侧 16 孔与 D1 mini 排针兼容。"
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-S2FN4R2
+    source: official
+    verified_at: null
+    note: 4MB Flash + 2MB PSRAM 集成在片内
+  - key: cores
+    label: 核心
+    value: 单核 Xtensa LX7
+    unit: 240MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: '320'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 2.4G（无蓝牙）
+    source: official
+    verified_at: null
+    note: 要 BLE 就得选 C3 / S3
+  - key: usb
+    label: USB
+    value: USB-C（原生 OTG）
+    source: official
+    verified_at: null
+  - key: gpio
+    label: GPIO
+    value: '27'
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 半孔焊盘（两长边各内外两列，4×8=32 孔）
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 30
+      wifi_tx_peak: 300
+    note: IO 3.3V 域。原生 USB 口既是下载口又是 OTG 口，一根线搞定。
+  mechanical:
+    mount: castellated
+    header_pitch: 2.54
+    pin_count: 32
+    note: 两长边各有内外两列半孔（2.54mm 间距），外列 16 孔与 D1 mini 盾板兼容；内列 16 孔见引脚图灰色焊盘，草图接线只列外列。
+capabilities:
+  digital: [[全部引出脚, 27 个]]
+  pwm: [[全部输出脚, LEDC 8 通道]]
+  analog: [[ADC1, GPIO1–10], [ADC2, GPIO11–20]]
+  other: [[DAC, GPIO17 / GPIO18], [摄像头, DVP 接口], [USB OTG, HID / CDC / MSC]]
+buses:
+  i2c:
+    sda: null
+    scl: null
+    voltage: 3.3
+    note: 任意 GPIO 可映射
+  uart:
+    rx: GPIO44
+    tx: GPIO43
+    voltage: 3.3
+    note: UART0，同时是 USB CDC 日志口（未引出到排针）
+builtin:
+  - type: led
+    pin: GPIO15
+    note: 板载单色 LED（部分批次接 GPIO16）
+  - type: button-boot
+    pin: GPIO0
+    note: BOOT
+  - type: button-reset
+    pin: null
+    note: RST
+breakout:
+  exposed_count: 32
+  exposed: ['VBUS', 'GND', 'IO16', 'IO18', 'IO33', 'IO35', 'IO37', 'IO39', '3V3', 'IO12', 'IO11', 'IO9', 'IO7', 'IO5', 'IO3', 'EN', 'IO15', 'GND', 'IO17', 'IO21', 'IO34', 'IO36', 'IO38', 'IO40', 'IO14', 'IO13', 'IO10', 'IO8', 'IO6', 'IO4', 'IO2', 'IO1']
+  note: "两长边各内外两列，共 32 个半孔焊盘（不是四边出针）。外侧 16 孔为 D1 mini 兼容排针，已录入 pinmap 并参与草图接线；内侧 16 孔按官方 pinout 逐脚列在引脚图 extra_pins 中（灰色焊盘、不参与接线）。"
+pinmap: pinmap.json
+dimensions:
+  length: 34.3
+  width: 25.4
+  height: 5
+  weight: 2.4
+  bbox_tolerance: 0.5
+  note: 官方 34.3 × 25.4 mm / 2.4g（D1 mini 兼容板框）；高度含 USB-C 座。
+mechanical:
+  grade: surveyed
+  source:
+    name: LOLIN 官方 Dimension V1.0.0 + ESPBoards 1:1 矢量板图 / 官方 pinout 图
+    url: "https://www.wemos.cc/en/latest/_static/files/dim_s2_mini_v1.0.0.pdf"
+    note: 板框按官方 34.3×25.4；32 个半孔与 2 个安装孔按 ESPBoards board.svg 1:1 矢量量测（外列排距 22.86、内列排距 17.78、孔列沿长边 8.82→26.60、间距 2.54；安装孔 Ø2.0 中心距 20.4、距长边 2.5、距末端 3.24）
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 34.3, width_mm: 25.4, corner_r_mm: 3, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: drawing
+  mount_holes:
+    - { x: 31.06, y: 2.5, d: 2.0, label: M1, pos_source: drawing }
+    - { x: 31.06, y: 22.9, d: 2.0, label: M2, pos_source: drawing }
+  headers:
+    rows: 2
+    count: 8
+    pitch_mm: 2.54
+    first_x_mm: 8.82
+    row_gap_mm: 22.86
+    drill_d_mm: 1.0
+    drill_source: estimated
+    source: drawing
+    render_pins: false
+    pins_shown_by_default: false
+    note: 外列 2×8（D1 mini 兼容）；内列 2×8 位于 y=3.81/21.59，仅建模焊盘条并在引脚图标出，不参与接线
+    pin_order: { side_a_row: high, side_a_reversed: false, side_b_reversed: false, matched: "16/16" }
+  caveat: "板框 34.3×25.4 来自官方；外列 16 孔与 2 个安装孔按 ESPBoards 1:1 矢量板图标定后量取（官方尺寸图只标了外形与安装孔 Ø2.0 / 孔距 20.4 / 距边 2.5）。内列 16 孔按矢量实测 y=3.81/21.59、x 同外列；引脚名按官方 pinout（外列从 USB 端起：左 VBUS…IO39，右 3V3…EN；内列：左 IO15…IO40，右 IO14…IO1）。板厚 1.6 与半孔孔径按常规推定。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - { shape: pcb, name: pcb, at: [0, 0, 0], color: [0.28, 0.09, 0.34], metallic: 0.2, roughness: 0.6 }
+    - { shape: box, name: chip, at: [1.5, 1.1, 0], size: [7, 1.0, 7], color: [0.07, 0.07, 0.08], metallic: 0.3, roughness: 0.5 }
+    - { shape: box, name: usb-c, at: [-13.4, 1.6, 0], size: [6.6, 3, 7.6], color: [0.16, 0.165, 0.18], metallic: 0.3, roughness: 0.5 }
+    - { shape: box, name: usb-mouth, at: [-16.6, 1.6, 0], size: [0.5, 1.4, 6], color: [0.05, 0.05, 0.06], metallic: 0, roughness: 0.9 }
+    - { shape: box, name: btn-rst, at: [-9.8, 1.3, 8.6], size: [3.2, 1.2, 3.2], color: [0.15, 0.16, 0.17], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: btn-boot, at: [-9.8, 1.3, -8.6], size: [3.2, 1.2, 3.2], color: [0.15, 0.16, 0.17], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: pads-inner-a, at: [0.56, 0.25, 8.89], size: [19.9, 0.3, 1.3], color: [0.8, 0.65, 0.32], metallic: 0.9, roughness: 0.35 }
+    - { shape: box, name: pads-inner-b, at: [0.56, 0.25, -8.89], size: [19.9, 0.3, 1.3], color: [0.8, 0.65, 0.32], metallic: 0.9, roughness: 0.35 }
+    - { shape: box, name: antenna, at: [12.5, 1.0, 0], size: [6, 0.3, 6], color: [0.12, 0.13, 0.14], metallic: 0.2, roughness: 0.8 }
+  note: 紫色板 34.3×25.4；左端 USB-C + 两键，中间 ESP32-S2；两长边各内外两列金色焊盘（外列由机械孔自动画铜环，内列为焊盘条），末端为天线区。
+stock:
+  qty: 1
+  location: 元件盒 A-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：紫色板、顶端 USB-C、中间 ESP32-S2 芯片（已统一 USB 朝上），两长边内外两列金色焊盘
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正反拼图：背面丝印是相邻编号成对（39/40、37/38…），接线要认准
+price_summary:
+  currency: CNY
+  range: [18, 38]
+  typical: 26
+  checked_at: null
+  note: 经验区间：LOLIN 原版 ¥28–35；克隆 ¥18–24，注意有些把 PSRAM 省了。
+resources:
+  - type: doc
+    label: LOLIN S2 Mini 官方 Wiki（引脚与原理图）
+    url: "https://www.wemos.cc/en/latest/s2/s2_mini.html"
+    accessed_at: 2026-12-15

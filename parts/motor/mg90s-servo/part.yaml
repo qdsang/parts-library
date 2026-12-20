@@ -1,0 +1,368 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: motor-mg90s-servo
+name: MG90S 舵机（9g 金属齿 180°）
+aliases:
+  - MG90S
+  - MG90S 舵机
+  - 金属齿 9g 舵机
+  - SG90 金属升级版
+category: motor
+subcategory: servo
+tags:
+  - 5V
+  - PWM
+  - 角度控制
+  - 9g
+  - 金属齿
+status: draft
+identity:
+  vendor: TowerPro / 多家
+  chip: null
+  series: MG90S
+  note: SG90 的金属齿升级版：外形、安装耳和线序基本兼容，更耐扫齿；重量和堵转电流比 SG90 略大。
+specs:
+  - key: voltage
+    label: 工作电压
+    value: 4.8–6
+    unit: V
+    source: official
+    verified_at: '2026-12-20'
+    note: 推荐 5V；不要用 3.3V 给舵机供电
+  - key: torque
+    label: 堵转扭矩
+    value: '1.8'
+    unit: kg·cm
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 下 1.8；6V 约 2.2 kg·cm
+  - key: speed
+    label: 速度
+    value: '0.10'
+    unit: s/60°
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 约 0.10 s/60°；6V 约 0.08 s/60°
+  - key: angle
+    label: 行程
+    value: 180°
+    source: official
+    verified_at: '2026-12-20'
+    note: 同系列常另有 360° 连续旋转版，外观接近，购买/接线前先看型号后缀或实物标注
+  - key: current
+    label: 堵转电流
+    value: 700
+    unit: mA
+    source: community
+    verified_at: '2026-12-20'
+    note: 常见实测/卖家数据；多只同时动作或带负载时，建议用独立 5V 供电并共地
+interfaces:
+  electrical:
+    connector: 3 线（棕/红/橙），杜邦母头
+    logic_voltage: 3.3
+    input_voltage:
+      - 4.8
+      - 6
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 10
+      peak: 700
+    note: 棕=GND，红=VCC（5V），橙=信号；兼容 SG90 的 50Hz PWM 接法。部分批次线序/插头有差异，以实物线色为准。
+  mechanical:
+    mount: screw
+    shaft_dia: 4.8
+    shaft_flat: false
+    mount_hole_dia: 2
+    hole_pitch: 27.5
+    note: 两侧安装耳各 1 个 Ø2.0 孔（M2 螺丝），孔心距 27.5mm，耳心距底 16.1mm；输出轴为 21 齿金属花键
+capabilities: {}
+mechanical:
+  grade: surveyed
+  source:
+    name: TowerPro MG90S 配置表 + 安装耳尺寸图
+    url: https://www.towerpro.com.tw/product/mg90s-3/
+    note: 总长32.5/机身22.8/宽12.2/高28.5 取 TowerPro 配置表；两侧孔心距27.5、孔径Ø2.0、耳心距底16.1按 MG90S 尺寸图。不同批次孔距27.0–27.8，紧配夹具前建议卡尺抽检
+    checked_at: '2026-12-20'
+  pin_holes_source: not_applicable
+  outline:
+    shape: rounded_rect
+    length_mm: 32.5
+    width_mm: 12.2
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_source: assumed
+  mount_holes_source: drawing
+  mount_holes:
+    - label: M1
+      x: 2.5
+      'y': 6.1
+      d: 2
+      pos_source: drawing
+    - label: M2
+      x: 30
+      'y': 6.1
+      d: 2
+      pos_source: drawing
+dimensions:
+  length: 32.5
+  width: 12.2
+  height: 28.5
+  weight: 13.4
+  bbox_tolerance: 1.2
+  note: 总长含两侧安装耳 32.5（机身 22.8）；宽 12.2；总高含输出轴 28.5（不含舵盘）；孔径 Ø2.0，孔心距 27.5
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: body
+      at:
+        - 0
+        - -2.9000000000000004
+        - 0
+      size:
+        - 22.8
+        - 22.7
+        - 12.2
+      color:
+        - 0.105
+        - 0.11
+        - 0.12
+      metallic: 0.18
+      roughness: 0.38
+    - shape: box
+      name: bottom-seam
+      at:
+        - 0
+        - -13.75
+        - 0
+      size:
+        - 21.6
+        - 1
+        - 11
+      color:
+        - 0.0756
+        - 0.07919999999999999
+        - 0.08639999999999999
+      metallic: 0.1
+      roughness: 0.6
+    - shape: box
+      name: ear-base
+      at:
+        - -12.575
+        - 1.8500000000000014
+        - 0
+      size:
+        - 2.3499999999999996
+        - 2.5
+        - 4.4
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.18
+      roughness: 0.4
+    - shape: cyl
+      name: ear-end
+      at:
+        - -13.75
+        - 1.8500000000000014
+        - 0
+      r: 2.5
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.18
+      roughness: 0.4
+      seg: 28
+    - shape: cyl
+      name: ear-hole
+      at:
+        - -13.75
+        - 3.1200000000000014
+        - 0
+      r: 1
+      h: 0.06
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 24
+    - shape: box
+      name: ear-base
+      at:
+        - 12.575
+        - 1.8500000000000014
+        - 0
+      size:
+        - 2.3499999999999996
+        - 2.5
+        - 4.4
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.18
+      roughness: 0.4
+    - shape: cyl
+      name: ear-end
+      at:
+        - 13.75
+        - 1.8500000000000014
+        - 0
+      r: 2.5
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.18
+      roughness: 0.4
+      seg: 28
+    - shape: cyl
+      name: ear-hole
+      at:
+        - 13.75
+        - 3.1200000000000014
+        - 0
+      r: 1
+      h: 0.06
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 24
+    - shape: box
+      name: top-cover
+      at:
+        - -2
+        - 9.45
+        - 0
+      size:
+        - 15.5
+        - 2
+        - 9.6
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.18
+      roughness: 0.38
+    - shape: cyl
+      name: output-boss
+      at:
+        - -4.2
+        - 11.45
+        - 0
+      r: 3.6
+      h: 2
+      axis: 'y'
+      color:
+        - 0.18
+        - 0.185
+        - 0.2
+      metallic: 0.18
+      roughness: 0.36
+      seg: 32
+    - shape: cyl
+      name: output-spline
+      at:
+        - -4.2
+        - 13.35
+        - 0
+      r: 2.4
+      h: 1.8000000000000007
+      axis: 'y'
+      color:
+        - 0.78
+        - 0.8
+        - 0.82
+      metallic: 0.82
+      roughness: 0.32
+      seg: 32
+    - shape: cyl
+      name: spline-hole
+      at:
+        - -4.2
+        - 14.23
+        - 0
+      r: 0.95
+      h: 0.05
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 24
+    - shape: box
+      name: label
+      at:
+        - 0
+        - -4.3
+        - 6.135
+      size:
+        - 11.5
+        - 6.2
+        - 0.06
+      color:
+        - 0.47
+        - 0.13
+        - 0.44
+      metallic: 0.05
+      roughness: 0.55
+    - shape: box
+      name: label-accent
+      at:
+        - 0
+        - -2.1
+        - 6.17
+      size:
+        - 9.2
+        - 1.1
+        - 0.04
+      color:
+        - 0.86
+        - 0.86
+        - 0.86
+      metallic: 0.25
+      roughness: 0.4
+  note: 黑色半透明壳体 + 紫色标签 + 金属花键输出轴，沿用 SG90 同系列微型外壳与两侧带孔安装耳；总长32.5、孔距27.5、耳心距底16.1按 MG90S 尺寸图重建，齿形/螺丝细节简化。
+stock:
+  qty: 0
+  location: 元件盒 C-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: '2026-12-20'
+    note: MG90S 黑色壳体 + 紫色标签 + 舵机臂/螺丝套装（黑色金属齿版）
+price_summary:
+  currency: CNY
+  range:
+    - 10
+    - 22
+  typical: 14
+  checked_at: null
+  note: 普通 MG90S 约 ¥10–15；带金属舵盘或套装略高
+resources:
+  - type: wiki
+    label: TowerPro MG90S 产品页
+    url: https://www.towerpro.com.tw/product/mg90s-rc-servo/
+    accessed_at: '2026-12-20'
+pinmap: pinmap.json

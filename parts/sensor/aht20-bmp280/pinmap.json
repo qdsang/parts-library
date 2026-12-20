@@ -1,0 +1,56 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "4 针在一条边单排；正面从上到下 SCL / GND / SDA / VDD"
+  },
+  "board": {
+    "width_mm": 15,
+    "height_mm": 15,
+    "note": "15×15 方板，2 个 M2 孔"
+  },
+  "verified": true,
+  "verified_note": "15×15 标注实物图丝印清楚，4 脚顺序 SCL/GND/SDA/VDD。",
+  "source_note": "引脚名依据实物丝印与 AHT20/BMP280 数据手册 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "scl",
+      "silkscreen": "SCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "sda",
+      "silkscreen": "SDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "vdd",
+      "silkscreen": "VDD",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "2.8–5V"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

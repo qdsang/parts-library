@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "3 针在右端短边沿板宽排；图示从左→右 −（GND）/ +（VCC）/ S（信号）"
+  },
+  "board": {
+    "width_mm": 15,
+    "height_mm": 18.8,
+    "note": "18.8×15；3 针在右侧短边，霍尔端顶部左右两角各 1 个 Ø2.6 孔"
+  },
+  "verified": true,
+  "verified_note": "照片丝印 S/+/- 与 KY-003 标准定义一致（中间 + 为 VCC，− 为 GND）。",
+  "source_note": "卖家实物图丝印 + 通用模块定义 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "s",
+      "silkscreen": "S",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "输出（低有效）"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "电源正 3.3–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "地"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

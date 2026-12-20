@@ -1,0 +1,169 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: hmi-buzzer-active-module
+name: 有源蜂鸣器模块（低电平触发）
+aliases: [有源蜂鸣器模块, 蜂鸣器模块, MH-FMD, 报警器模块]
+category: hmi
+subcategory: buzzer
+tags: [有源, 低电平触发, S8550 驱动, 3 针, 3.3-5V]
+status: draft
+identity:
+  vendor: 多家
+  chip: S8550 三极管 + 有源蜂鸣器
+  series: MH-FMD
+  note: 给个低电平就响，不用 PWM、不用频率——比无源蜂鸣器省事，但只会一种音调。
+specs:
+  - key: type
+    label: 类型
+    value: 有源（内部自带振荡）
+    source: official
+    verified_at: null
+    note: 上电即响，频率固定约 2.3kHz
+  - key: trigger
+    label: 触发
+    value: 低电平响（I/O 拉低）
+    source: official
+    verified_at: null
+    note: 高电平不响，程序里写 digitalWrite(pin, LOW) 才叫
+  - key: supply
+    label: 供电
+    value: 3.3–5
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 工作电流
+    value: 20–30
+    unit: mA
+    source: community
+    verified_at: null
+    note: 直接吃 IO 会超（多数 MCU 单脚 12mA 上限），所以板上带了三极管
+  - key: db
+    label: 响度
+    value: 约 85（10cm）
+    unit: dB
+    source: community
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 32×13
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 3P 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0
+      peak: 30
+    note: S8550 是 PNP：IO 低 → 三极管导通 → 蜂鸣器响。IO 悬空时可能自己响，初始化务必先拉高。
+  mechanical:
+    mount: hole
+    header_pitch: 2.54
+    pin_count: 3
+    note: 板 32×13mm，1 个 M3 孔（靠蜂鸣器一侧）；蜂鸣器朝外，别闷在密闭腔里
+capabilities:
+  digital: true
+buses: []
+dimensions:
+  length: 32
+  width: 13
+  height: 12
+  weight: 3
+  bbox_tolerance: 1
+  note: 带标注图为 3.2×1.3cm；蜂鸣器本体高约 9.5mm，含针脚总高约 12mm
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标注 32 × 13 mm
+    note: 长宽取标注值；板厚 1.6、孔径按 M3 给，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 32, width_mm: 13 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 17, y: 6.5, d: 3.2 }
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    first_x_mm: 23.5
+    first_y_mm: 6.5
+    row_gap_mm: 6.5
+    single_side: a
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: true }
+  caveat: "3 针在一端（GND/I-O/VCC 竖排），丝印顺序各批略有差异；孔位按标注图比例估。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.08, 0.22, 0.5]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: cyl
+      name: buzzer
+      at: [-9, 5.5, 0]
+      r: 6
+      h: 9.5
+      axis: y
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.2
+      roughness: 0.7
+    - shape: box
+      name: s8550
+      at: [5, 1.6, 2]
+      size: [3, 1.2, 2.4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: box
+      name: header
+      at: [12.6, 1.65, 0]
+      size: [2.5, 1.6, 7.6]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+  note: 蓝板 + 黑色圆柱蜂鸣器 + S8550 三极管 + 3 针单排。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带参数）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 3.2*1.3cm，写明 3 线制与低电平触发
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 3.2cm / 1.3cm，可见 GND/I-O/VCC 丝印与 MH-FMD 型号
+price_summary:
+  currency: CNY
+  range: [1, 4]
+  typical: 1.8
+  checked_at: null
+  note: 经验区间：单只 ¥1–2，5 只装 ¥6–8。
+resources:
+  - type: note
+    label: 有源与无源蜂鸣器的区别（选型参考）
+    url: "https://docs.arduino.cc/built-in-examples/digital/toneMelody/"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

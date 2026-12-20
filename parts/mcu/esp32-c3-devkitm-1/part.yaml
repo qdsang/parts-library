@@ -1,0 +1,244 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-esp32-c3-devkitm-1
+name: ESP32-C3-DevKitM-1
+aliases: [C3 DevKitM-1, ESP32-C3 官方开发板, C3-MINI-1 开发板]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, wifi, ble5, 官方板, 30脚, RISC-V, 面包板]
+status: partial
+identity:
+  vendor: Espressif 乐鑫
+  chip: ESP32-C3-MINI-1
+  series: ESP32-C3
+  note: C3 的官方小板，30 脚、单 Micro-USB（板载 USB-UART 桥）。比 SuperMini 多个复位键和更规整的丝印，贵一点但接线不容易懵。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-C3-MINI-1
+    source: official
+    verified_at: null
+    note: 封装内 4MB Flash
+  - key: cores
+    label: 核心
+    value: 单核 RISC-V
+    unit: 160MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: '400'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: rom
+    label: ROM
+    value: '384'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 2.4G + BLE 5
+    source: official
+    verified_at: null
+  - key: usb
+    label: USB
+    value: Micro-USB（板载桥，非原生）
+    source: official
+    verified_at: null
+    note: 要原生 USB 得用 DevKitC-02 那版
+  - key: gpio
+    label: GPIO
+    value: '22'
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 × 15 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 30
+      wifi_tx_peak: 320
+    note: IO 3.3V 域。5V 两脚是 USB 直通。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 30
+    note: 板 55×25.4mm，插面包板刚好横跨 10 孔
+capabilities:
+  digital: [[全部引出脚, GPIO0–10、18–21]]
+  pwm: [[全部输出脚, LEDC 6 通道]]
+  analog: [[ADC1, GPIO0–4], [ADC2, GPIO5（WiFi 时不可用）]]
+buses:
+  i2c:
+    sda: null
+    scl: null
+    voltage: 3.3
+    note: 任意 GPIO；社区常用 SDA=GPIO8 / SCL=GPIO9（与 RGB 灯共脚，二选一）
+  uart:
+    rx: GPIO20
+    tx: GPIO21
+    voltage: 3.3
+    note: UART0，接板载桥
+  spi:
+    sck: GPIO6
+    miso: GPIO7
+    mosi: GPIO5
+    cs: GPIO10
+    note: FSPI 默认脚
+builtin:
+  - type: rgb-led
+    pin: GPIO8
+    note: WS2812 一颗
+  - type: button-boot
+    pin: GPIO9
+    note: BOOT，按下上电进下载
+  - type: button-reset
+    pin: null
+    note: RST 键
+breakout:
+  exposed_count: 30
+  exposed: [GND, 3V3, 3V3, IO2, IO3, GND, RST, GND, IO0, IO1, IO10, GND, 5V, 5V, GND, GND, TX, RX, GND, IO9, IO8, GND, IO7, IO6, IO5, IO4, GND, IO18, IO19, GND]
+  reserved:
+    - pin: GPIO11–17
+      reason: 模组内接 Flash，不引出
+  note: 丝印是 IO2 这种带前缀的写法，别和 SuperMini 的裸数字混。
+dimensions:
+  length: 38.91
+  width: 25.4
+  height: 4.7
+  weight: 8
+  bbox_tolerance: 0.6
+  note: 板框与排针位置来自乐鑫尺寸图 DXF（图上也印着 38.91 / 25.40 / 22.86 / 2.54）；高度 4.7 是裸板（1.6 + 模组 3.1），排针另算
+mechanical:
+  grade: surveyed
+  source:
+    name: "厂商尺寸图 c3m.dxf"
+    note: "DXF 直读：图层 BOARD_OUTLINE"
+    checked_at: 2026-12-15
+  outline:
+    shape: rounded_rect
+    length_mm: 38.91
+    width_mm: 25.4
+    corner_r_mm: 1
+    corner_r_source: derived
+  thickness_mm: 1.6
+  # 这块板的图纸上没有安装孔（板子本身就没做），不是漏读
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 15
+    pitch_mm: 2.54
+    first_x_mm: 1.29
+    row_gap_mm: 22.86
+    drill_d_mm: 1.0
+    render_pins: true
+    pins_shown_by_default: false
+    drill_source: estimated
+    source: drawing
+    note: 排针中心与丝印由图纸读出，孔数 30；钻孔 ø1.0 按 0.64 方针常规值补（图纸未标）。引脚按官方用户指南 J1/J3 表逐脚核对；图中 USB 朝上（x=0）：右列 J1 倒序，左列 J3 倒序
+    pin_order: { side_a_row: low, side_a_reversed: true, side_b_reversed: true, matched: "30/30" }
+  caveat: "这块板没有安装孔：乐鑫官方 DevKitM 只有两侧排针孔，板面四角无孔，固定靠排针。外形 38.91×25.4 来自官方图纸。"
+
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 板框与 30 个排针孔来自 mechanical（厂商 DXF 直读）；模组、USB、按键尺寸取元件手册标称值，位置照实物照片摆。
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.028, 0.032, 0.04]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: module
+      at: [10.2, 1.9, 0]
+      size: [16.6, 2.2, 13.2]
+      color: [0.72, 0.73, 0.75]
+      metallic: 0.85
+      roughness: 0.35
+    - shape: box
+      name: module-shield
+      at: [10.2, 3.05, 0]
+      size: [12.2, 0.3, 11.2]
+      color: [0.55, 0.57, 0.6]
+      metallic: 0.9
+      roughness: 0.28
+    - shape: box
+      name: usb
+      at: [-15.7, 2.4, 0]
+      size: [7.4, 3.2, 8.4]
+      color: [0.16, 0.165, 0.18]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: usb-mouth
+      at: [-19.3, 2.4, 0]
+      size: [0.5, 1.4, 6.6]
+      color: [0.07, 0.08, 0.09]
+      metallic: 0
+      roughness: 0.9
+    - shape: box
+      name: btn-boot
+      at: [-12.4, 1.25, -9.6]
+      size: [3.5, 0.9, 3.0]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.1
+      roughness: 0.8
+    - shape: box
+      name: btn-rst
+      at: [-12.4, 1.25, 9.3]
+      size: [3.5, 0.9, 3.0]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.1
+      roughness: 0.8
+    - shape: box
+      name: chip-cp2102
+      at: [-6.5, 1.15, 0]
+      size: [4, 0.7, 4]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.7
+    - shape: box
+      name: led-rgb
+      at: [-2.3, 1.0, 4.2]
+      size: [1.6, 0.5, 1.6]
+      color: [0.9, 0.9, 0.92]
+      metallic: 0.2
+      roughness: 0.5
+stock:
+  qty: 1
+  location: 元件盒 A-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：Micro-USB 在顶端、模组在底端（已统一 USB 朝上），两列丝印 GND/3V3/IO2… 可直接对照下表
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角：板子比 S3 短一截，两排 15 脚
+price_summary:
+  currency: CNY
+  range: [22, 45]
+  typical: 30
+  checked_at: null
+  note: 经验区间：原厂 ¥30–45；克隆 ¥22–28。
+resources:
+  - type: doc
+    label: ESP32-C3-DevKitM-1 用户指南（含 J1/J3 引脚表）
+    url: "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

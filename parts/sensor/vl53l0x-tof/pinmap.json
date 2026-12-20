@@ -1,0 +1,76 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "6 针沿一条长边排；左→右 VIN / GND / SCL / SDA / GPIO1 / XSHUT"
+  },
+  "board": {
+    "width_mm": 25,
+    "height_mm": 10.6,
+    "note": "GY-530 25×10.6；主体 15.6 + 两端耳，6 针沿长边，两耳 Ø2.2 孔"
+  },
+  "verified": true,
+  "verified_note": "25×10.6 标注图丝印清楚，6 脚顺序一致。",
+  "source_note": "引脚名依据 GY-VL53L0XV2 丝印 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "vin",
+      "silkscreen": "VIN",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "2.8–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "scl",
+      "silkscreen": "SCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "sda",
+      "silkscreen": "SDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gpio1",
+      "silkscreen": "GPIO1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "中断输出"
+    },
+    {
+      "id": "xshut",
+      "silkscreen": "XSHUT",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "低=关机/改址"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

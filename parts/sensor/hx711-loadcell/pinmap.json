@@ -1,0 +1,98 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "两端短边各 4 孔沿板宽排；图示传感器端从左→右 A+ / A− / E− / E+，主控端从左→右 VCC / SCK / DT / GND（丝印如此排列）"
+  },
+  "board": {
+    "width_mm": 33.5,
+    "height_mm": 20.4,
+    "note": "33.5×20.4；两端短边各 4 孔，四角 Ø3.2 孔"
+  },
+  "verified": true,
+  "verified_note": "33.5×20.4 标注实物图丝印清楚：两端各 4 孔。",
+  "source_note": "引脚名依据 Avia HX711 数据手册与 SparkFun 载板资料 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "eplus",
+      "silkscreen": "E+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "激励 +"
+    },
+    {
+      "id": "eminus",
+      "silkscreen": "E−",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "激励 −"
+    },
+    {
+      "id": "aminus",
+      "silkscreen": "A−",
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 通道 −"
+    },
+    {
+      "id": "aplus",
+      "silkscreen": "A+",
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 通道 +"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "dt",
+      "silkscreen": "DT",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "数据输出 DOUT"
+    },
+    {
+      "id": "sck",
+      "silkscreen": "SCK",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "时钟 PD_SCK"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "2.7–5.5V"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

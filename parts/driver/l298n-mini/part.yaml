@@ -1,0 +1,207 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-l298n-mini
+name: 迷你 L298N 双路驱动（24.7×21mm）
+aliases: [迷你 L298N, 小 L298N, MX1508 模块, L298N mini]
+category: driver
+subcategory: motor-driver
+tags: [3.3V/5V, 双路, 1.5A, 迷你, 无散热片]
+status: draft
+identity:
+  vendor: 多家
+  chip: MX1508（部分批次 L298N 丝印）
+  series: L298 兼容小板
+  note: "卖家都叫\"迷你 L298N\"，但芯片多是 MX1508 双 H 桥，不是 ST 的 L298。好处是小、不用散热片；坏处是耐压只有 10V，且没有独立使能脚。"
+specs:
+  - key: channels
+    label: 通道
+    value: 2 路 H 桥
+    source: community
+    verified_at: null
+  - key: vm
+    label: 电机电压
+    value: 2–10
+    unit: V
+    source: community
+    verified_at: null
+    note: 标称 2–10V；12V 电池别直接上
+  - key: current
+    label: 单路电流
+    value: '1.5'
+    unit: A
+    source: community
+    verified_at: null
+    note: 峰值 2.5A，持续大电流会热保护
+  - key: logic
+    label: 信号电平
+    value: 1.8–7
+    unit: V
+    source: community
+    verified_at: null
+    note: 3.3V 直推没问题
+  - key: control
+    label: 控制方式
+    value: IN1–IN4 两线一电机
+    source: community
+    verified_at: null
+    note: 没有 STBY/PWM 脚，调速要靠 IN 脚打 PWM
+interfaces:
+  electrical:
+    connector: 单排 8 针（IN1–IN4 / OUT1–OUT4）+ 两个电源焊盘
+    logic_voltage: 3.3
+    input_voltage: [2, 10]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 1
+      peak: 2500
+    note: 电源是 +/− 两个焊盘（有的批次是端子），不是排针；接反必烧。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 2
+    note: 板 24.7×21×5mm，四角有 ø2 孔，可直接拧在车底盘上
+capabilities: {}
+dimensions:
+  length: 24.7
+  width: 21
+  height: 5
+  weight: 3
+  bbox_tolerance: 1.5
+  note: 卖家标注 24.7×21×5mm（含电解电容高度）
+mechanical:
+  grade: surveyed
+  source:
+    name: 实物斜视照（24.6×21mm 标注，透视折算）
+    note: 外形取卖家标注 24.6×21mm；焊盘孔按实物照比例量取（photo，非卡尺直读），功率焊盘与安装孔位置有 ±0.5mm 透视误差，做精装夹具前卡尺复核
+    checked_at: 2026-12-20
+  outline:
+    shape: rounded_rect
+    length_mm: 24.6
+    width_mm: 21
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 20
+      "y": 13
+      d: 3
+      label: M1
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 4
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 2.2
+    first_x_mm: 21
+    single_side: a
+    drill_d_mm: 1.3
+    drill_source: photo
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: true
+      matched: 4/4
+    extra_groups:
+      - id: motorB
+        rows: 1
+        count: 2
+        pitch_mm: 2.54
+        along: z
+        first_z_mm: 2.6
+        first_x_mm: 3.5
+        single_side: a
+        drill_d_mm: 1.3
+        reverse: true
+        source: photo
+      - id: motorA
+        rows: 1
+        count: 2
+        pitch_mm: 2.54
+        along: z
+        first_z_mm: 7.68
+        first_x_mm: 3.5
+        single_side: a
+        drill_d_mm: 1.3
+        reverse: true
+        source: photo
+      - id: power
+        rows: 1
+        count: 2
+        pitch_mm: 2.54
+        along: z
+        first_z_mm: 16
+        first_x_mm: 21
+        single_side: a
+        drill_d_mm: 1.5
+        reverse: true
+        source: photo
+  caveat: "MX1508 模块 24.6×21：不是四角孔！全板只有电源端 1 个 Ø3.0 安装孔（x≈20,y≈13）。焊盘共 10 个：右端（x≈21）单列 4 孔 IN4/IN3/IN2/IN1（y=2.2…9.82，2.54 节距）+ 下方电源 −/+ 2 孔（y≈16.0/18.54）；左端（x≈3.5）单列 4 孔 MOTOR-B 2 孔（y≈2.6/5.14）+ MOTOR-A 2 孔（y≈7.68/10.22）。板上未焊排针，全是过孔焊盘。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.72, 0.16, 0.15]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: chip
+      at: [0,1.4, -3]
+      size: [11, 1.4, 4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: cyl
+      name: cap-a
+      at: [-4.5,2.6, 5.5]
+      r: 3.2
+      h: 4
+      color: [0.15, 0.16, 0.18]
+      metallic: 0.5
+      roughness: 0.5
+    - shape: cyl
+      name: cap-b
+      at: [1.5,2.6, 5.5]
+      r: 3.2
+      h: 4
+      color: [0.15, 0.16, 0.18]
+      metallic: 0.5
+      roughness: 0.5
+  note: 红色 MX1508 小板 + 两颗 100µF 电解电容 + 芯片；不再画黑塑壳/排针，避免盖住 10 个焊盘孔和 1 个安装孔，顶视可核对孔位。
+stock:
+  qty: 2
+  location: 元件盒 D-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：两颗 100uF 电容 + MX1508 贴片，IN1–IN4 在左、OUT 在右
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 带尺寸标注的实物图：24.6×21mm，可用来核对安装空间
+price_summary:
+  currency: CNY
+  range: [3, 9]
+  typical: 5
+  checked_at: null
+  note: 经验区间：单块 ¥3–5，五个一套约 ¥15。
+resources:
+  - type: tutorial
+    label: Last Minute Engineers：L298N 接线与调速（思路通用）
+    url: "https://lastminuteengineers.com/l298n-dc-stepper-driver-arduino-tutorial/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

@@ -1,0 +1,449 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 6.5,
+    "top_note": "Micro-USB 端（x=0）",
+    "bottom_note": "SWD 调试端",
+    "direction_note": "两列各 20 脚；Micro-USB 朝上（x=0）：左列 GP0→GP28，右列 VBUS→GP15；与实拍、3D 顶视同向"
+  },
+  "board": {
+    "width_mm": 21,
+    "height_mm": 51,
+    "note": "40 脚",
+    "orientation": "Micro-USB 朝上（x=0 端），SWD 朝下"
+  },
+  "verified": true,
+  "verified_note": "按官方 Pico 数据手册录入，未实物核对。",
+  "source_note": "引脚顺序依据 Raspberry Pi Pico 官方 datasheet · 2026-12-15 录入",
+  "interfaces": {
+    "i2c": {
+      "scl": "GP5",
+      "sda": "GP4"
+    },
+    "uart": {
+      "tx": "GP0",
+      "rx": "GP1"
+    },
+    "spi": {
+      "sck": "GP18",
+      "mosi": "GP19",
+      "miso": "GP16",
+      "cs": "GP17"
+    }
+  },
+  "pins": [
+    {
+      "id": "GP0",
+      "silkscreen": "GP0",
+      "gpio": 0,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP1",
+      "silkscreen": "GP1",
+      "gpio": 1,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP2",
+      "silkscreen": "GP2",
+      "gpio": 2,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP3",
+      "silkscreen": "GP3",
+      "gpio": 3,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP4",
+      "silkscreen": "GP4",
+      "gpio": 4,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP5",
+      "silkscreen": "GP5",
+      "gpio": 5,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-3",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP6",
+      "silkscreen": "GP6",
+      "gpio": 6,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP7",
+      "silkscreen": "GP7",
+      "gpio": 7,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-4",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP8",
+      "silkscreen": "GP8",
+      "gpio": 8,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP9",
+      "silkscreen": "GP9",
+      "gpio": 9,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-5",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP10",
+      "silkscreen": "GP10",
+      "gpio": 10,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP11",
+      "silkscreen": "GP11",
+      "gpio": 11,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-6",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP12",
+      "silkscreen": "GP12",
+      "gpio": 12,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "GP13",
+      "silkscreen": "GP13",
+      "gpio": 13,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "VBUS",
+      "silkscreen": "VBUS",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "VSYS",
+      "silkscreen": "VSYS",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-7",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "3V3_EN",
+      "silkscreen": "3V3_EN",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "3V3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "ADC_VREF",
+      "silkscreen": "ADC_VREF",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP28",
+      "silkscreen": "GP28",
+      "gpio": 28,
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-8",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP27",
+      "silkscreen": "GP27",
+      "gpio": 27,
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP26",
+      "silkscreen": "GP26",
+      "gpio": 26,
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "RUN",
+      "silkscreen": "RUN",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP22",
+      "silkscreen": "GP22",
+      "gpio": 22,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-9",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP21",
+      "silkscreen": "GP21",
+      "gpio": 21,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP20",
+      "silkscreen": "GP20",
+      "gpio": 20,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP19",
+      "silkscreen": "GP19",
+      "gpio": 19,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP18",
+      "silkscreen": "GP18",
+      "gpio": 18,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GND-10",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP17",
+      "silkscreen": "GP17",
+      "gpio": 17,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "GP16",
+      "silkscreen": "GP16",
+      "gpio": 16,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

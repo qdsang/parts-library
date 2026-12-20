@@ -1,0 +1,203 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 11,
+    "direction_note": "两排各 8 针，从板子窄端（摄像头/卡座侧）数起",
+    "top_note": "天线/摄像头端（x=0）",
+    "bottom_note": "TF 卡/丝印端（IO4/GND 侧）"
+  },
+  "board": {
+    "width_mm": 27,
+    "height_mm": 40.5,
+    "note": "DIP-16，两排沿长边相对"
+  },
+  "verified": true,
+  "verified_note": "顺序取自公开 pinout 图（microcontrollerslab），没有实物对照。同一颗模块的克隆板丝印有差异，插线前先看板上字。",
+  "source_note": "引脚名称与顺序依据 AI-Thinker ESP32-CAM 公开 pinout · 2026-12-15 录入",
+  "interfaces": {
+    "uart": {
+      "tx": "u0t",
+      "rx": "u0r"
+    }
+  },
+  "pins": [
+    {
+      "id": "p5v",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "主供电"
+    },
+    {
+      "id": "gnd-1",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "io12",
+      "silkscreen": "12",
+      "gpio": 12,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "SD D2"
+    },
+    {
+      "id": "io13",
+      "silkscreen": "13",
+      "gpio": 13,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "SD D3"
+    },
+    {
+      "id": "io15",
+      "silkscreen": "15",
+      "gpio": 15,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "SD CMD"
+    },
+    {
+      "id": "io14",
+      "silkscreen": "14",
+      "gpio": 14,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "SD CLK"
+    },
+    {
+      "id": "io2",
+      "silkscreen": "2",
+      "gpio": 2,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "SD D0"
+    },
+    {
+      "id": "io4",
+      "silkscreen": "4",
+      "gpio": 4,
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "闪光灯 + SD D1"
+    },
+    {
+      "id": "p3v3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "不建议从这里供电"
+    },
+    {
+      "id": "io16",
+      "silkscreen": "16",
+      "gpio": 16,
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "部分批次被 PSRAM 占用"
+    },
+    {
+      "id": "io0",
+      "silkscreen": "0",
+      "gpio": 0,
+      "functions": [
+        "digital",
+        "strapping"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "拉低进下载模式"
+    },
+    {
+      "id": "gnd-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "vccout",
+      "silkscreen": "3.3V/5V",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "输出，跟随板上跳线选 3.3V 或 5V"
+    },
+    {
+      "id": "u0r",
+      "silkscreen": "U0R",
+      "gpio": 3,
+      "functions": [
+        "uart",
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "GPIO3 / RXD"
+    },
+    {
+      "id": "u0t",
+      "silkscreen": "U0T",
+      "gpio": 1,
+      "functions": [
+        "uart",
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "GPIO1 / TXD"
+    },
+    {
+      "id": "gnd-3",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

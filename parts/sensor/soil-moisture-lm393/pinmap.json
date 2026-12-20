@@ -1,0 +1,58 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "4 针在左端短边沿板宽排；图示从左→右 VCC / GND / DO / AO；右端 2 针接探头"
+  },
+  "board": {
+    "width_mm": 32,
+    "height_mm": 14,
+    "note": "HW-103 32×14；4 针在左端短边，右端 2 针探头口，1 个 Ø3.2 大孔"
+  },
+  "verified": false,
+  "verified_note": "丝印部分被排针遮挡，顺序按 HW-103 常见版式与实物图 AO 标注推断，插线前核对。",
+  "source_note": "引脚名依据实物丝印与常见 LM393 土壤模块资料 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "ao",
+      "silkscreen": "AO",
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "模拟湿度"
+    },
+    {
+      "id": "do",
+      "silkscreen": "DO",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "阈值触发"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "3.3–5V"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

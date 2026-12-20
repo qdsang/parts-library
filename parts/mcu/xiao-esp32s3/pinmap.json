@@ -1,0 +1,199 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 26,
+    "direction_note": "两列各 7 个半孔焊盘，2.54mm 间距；USB-C 朝上（x=0）：左列 5V→D7，右列 D6→D0；与实拍、3D 顶视同向",
+    "top_note": "USB-C 端（x=0）",
+    "bottom_note": "无 USB 端"
+  },
+  "board": {
+    "width_mm": 17.5,
+    "height_mm": 21,
+    "orientation": "USB-C 朝上（x=0 端），两列焊盘沿长边"
+  },
+  "verified": true,
+  "verified_note": "引脚名按 Seeed 官方丝印；GPIO 映射依官方 Wiki，和 XIAO C3 不同（D 编号一样、GPIO 不一样）。",
+  "source_note": "Seeed Studio XIAO ESP32S3 官方 Wiki 引脚表 · 2026-12-15 录入",
+  "interfaces": {
+    "i2c": {
+      "scl": "d5",
+      "sda": "d4"
+    },
+    "uart": {
+      "tx": "d6",
+      "rx": "d7"
+    },
+    "spi": {
+      "sck": "d8",
+      "miso": "d9",
+      "mosi": "d10"
+    }
+  },
+  "pins": [
+    {
+      "id": "5v",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "3v3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "d10",
+      "silkscreen": "D10",
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 9
+    },
+    {
+      "id": "d9",
+      "silkscreen": "D9",
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 8
+    },
+    {
+      "id": "d8",
+      "silkscreen": "D8",
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 7
+    },
+    {
+      "id": "d7",
+      "silkscreen": "D7",
+      "functions": [
+        "digital",
+        "pwm",
+        "uart"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 44,
+      "sub": "默认 RX"
+    },
+    {
+      "id": "d6",
+      "silkscreen": "D6",
+      "functions": [
+        "digital",
+        "pwm",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 43,
+      "sub": "默认 TX"
+    },
+    {
+      "id": "d5",
+      "silkscreen": "D5",
+      "functions": [
+        "digital",
+        "pwm",
+        "i2c"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 6,
+      "sub": "默认 SCL"
+    },
+    {
+      "id": "d4",
+      "silkscreen": "D4",
+      "functions": [
+        "digital",
+        "pwm",
+        "i2c"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 5,
+      "sub": "默认 SDA"
+    },
+    {
+      "id": "d3",
+      "silkscreen": "D3",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 4
+    },
+    {
+      "id": "d2",
+      "silkscreen": "D2",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 3
+    },
+    {
+      "id": "d1",
+      "silkscreen": "D1",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 2
+    },
+    {
+      "id": "d0",
+      "silkscreen": "D0",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 1
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

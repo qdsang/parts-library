@@ -1,0 +1,255 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: connector-breadboard-400
+name: 面包板 400 孔（半尺寸）
+aliases:
+  - 面包板
+  - 400 孔面包板
+  - 半尺寸面包板
+  - breadboard
+  - 免焊面包板
+category: connector
+subcategory: breadboard
+tags:
+  - 免焊
+  - 2.54
+  - 可拼接
+  - 常备
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: '400'
+  note: 400 孔 = 中间 30 列 × 10 行 + 上下各两排电源轨（每排 25 孔 ×2 侧）。830 孔是另一块更长的板，两者能拼接但孔位不通用。
+specs:
+  - key: holes
+    label: 总孔数
+    value: '400'
+    source: official
+    verified_at: null
+    note: 中间 300 + 电源轨 100；电源轨每侧 25 孔一段
+  - key: grid
+    label: 主区排布
+    value: 30 列 × 10 行
+    source: official
+    verified_at: null
+    note: a–e 五孔一组互通、f–j 五孔一组互通，中间凹槽把两侧断开
+  - key: pitch
+    label: 孔距
+    value: 2.54
+    unit: mm
+    source: official
+    verified_at: null
+    note: 与排针、DIP 芯片、杜邦线一致
+  - key: size
+    label: 外形
+    value: 85 × 55 × 8.5
+    source: estimated
+    verified_at: null
+    note: 卖家页多标 L85×W55，厚度 8.5 是含底板胶的常见值
+  - key: current
+    label: 建议单孔电流
+    value: ≤ 1
+    unit: A
+    source: estimated
+    verified_at: null
+    note: 弹簧片接触电阻不小，电机这类负载别从面包板走
+interfaces:
+  electrical:
+    connector: 2.54mm 免焊插孔（可插 0.5–0.8mm 方针 / 元件脚）
+    logic_voltage: 5
+    input_voltage:
+      - 0
+      - 36
+    five_v_tolerant: true
+    note: 红色轨整排连通、蓝色轨整排连通；中间区一列五孔互通，跨中间凹槽不导通。同一块板上多路电源要分开跳线，别指望红蓝轨自动分离。
+  mechanical:
+    mount: adhesive
+    header_pitch: 2.54
+    note: 背面自带双面胶，撕开可粘底板；两侧有燕尾榫，多块能拼成更大的板
+capabilities:
+  prototyping: true
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 85, width_mm: 55, corner_r_mm: 2, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 85
+  width: 55
+  height: 8.5
+  weight: 24
+  bbox_tolerance: 6
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: body
+      at:
+        - 0
+        - 0
+        - 0
+      size:
+        - 85
+        - 8.5
+        - 55
+      color:
+        - 0.87
+        - 0.86
+        - 0.83
+      metallic: 0
+      roughness: 0.75
+    - shape: box
+      name: rail-pos-a
+      at:
+        - 0
+        - 4.3
+        - 24
+      size:
+        - 84
+        - 0.4
+        - 4
+      color:
+        - 0.78
+        - 0.22
+        - 0.22
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: rail-neg-a
+      at:
+        - 0
+        - 4.3
+        - 18.5
+      size:
+        - 84
+        - 0.4
+        - 4
+      color:
+        - 0.2
+        - 0.36
+        - 0.76
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: rail-pos-b
+      at:
+        - 0
+        - 4.3
+        - -18.5
+      size:
+        - 84
+        - 0.4
+        - 4
+      color:
+        - 0.78
+        - 0.22
+        - 0.22
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: rail-neg-b
+      at:
+        - 0
+        - 4.3
+        - -24
+      size:
+        - 84
+        - 0.4
+        - 4
+      color:
+        - 0.2
+        - 0.36
+        - 0.76
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: groove
+      at:
+        - 0
+        - 4.3
+        - 0
+      size:
+        - 84
+        - 0.3
+        - 1.4
+      color:
+        - 0.6
+        - 0.59
+        - 0.57
+      metallic: 0
+      roughness: 0.9
+    - shape: box
+      name: tab-l
+      at:
+        - -43.5
+        - 0
+        - 0
+      size:
+        - 2
+        - 4
+        - 12
+      color:
+        - 0.82
+        - 0.81
+        - 0.78
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: tab-r
+      at:
+        - 43.5
+        - 0
+        - 0
+      size:
+        - 2
+        - 4
+        - 12
+      color:
+        - 0.82
+        - 0.81
+        - 0.78
+      metallic: 0
+      roughness: 0.8
+  note: 只有外形与红蓝电源轨，没有逐个建 400 个孔。
+stock:
+  qty: 2
+  location: 元件盒 A-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 顶视：上下各两排电源轨 + 中间 30×10 插孔，红蓝极性线一眼认出
+  - view: back
+    file: 02-back.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面自带胶 + 标称 L85mm*W55mm，可多块拼接
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 8
+  typical: 4.5
+  checked_at: null
+  note: 单块散买 ¥3–5 常见；带跳线套装 ¥8 上下。孔数越大越贵，830 孔约翻倍。
+resources:
+  - type: reference
+    label: Adafruit 面包板入门（内部连通的图解）
+    url: https://learn.adafruit.com/breadboards-for-beginners
+    accessed_at: 2026-12-15
+    note: 讲清了为什么"一列五孔互通、电源轨整排互通"
+  - type: reference
+    label: SparkFun 面包板教程（含 400/830 对比）
+    url: https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all
+    accessed_at: 2026-12-15
+    note: 尺寸、拼接方式、常见错误都有

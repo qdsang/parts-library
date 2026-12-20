@@ -1,0 +1,128 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "右端（板底）单列：上→下 IN4 / IN3 / IN2 / IN1，再往下是电源 − / +；左端（板顶）单列：MOTOR-B 两孔 + MOTOR-A 两孔"
+  },
+  "board": {
+    "width_mm": 21,
+    "height_mm": 24.6,
+    "orientation": "MOTOR-A/B 输出在左端（x=0），IN1–IN4 与电源 −/+ 在右端（x=24.6）"
+  },
+  "verified": true,
+  "verified_note": "实物照可见 10 个焊盘孔（IN1–4、MOTOR-A/B 各 2、电源 +/−）与 1 个 Ø3 安装孔；板上未焊排针。",
+  "source_note": "实物斜视照丝印（MX1508 / IN1–IN4 / MOTOR-A/B / + −）· 2026-12-20 复核",
+  "pins": [
+    {
+      "id": "in1",
+      "silkscreen": "IN1",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A"
+    },
+    {
+      "id": "in2",
+      "silkscreen": "IN2",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A"
+    },
+    {
+      "id": "in3",
+      "silkscreen": "IN3",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B"
+    },
+    {
+      "id": "in4",
+      "silkscreen": "IN4",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B"
+    },
+    {
+      "id": "b1",
+      "silkscreen": "B1",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "motorB",
+      "confidence": "medium",
+      "sub": "MOTOR-B"
+    },
+    {
+      "id": "b2",
+      "silkscreen": "B2",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "motorB",
+      "confidence": "medium",
+      "sub": "MOTOR-B"
+    },
+    {
+      "id": "a1",
+      "silkscreen": "A1",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "motorA",
+      "confidence": "medium",
+      "sub": "MOTOR-A"
+    },
+    {
+      "id": "a2",
+      "silkscreen": "A2",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "motorA",
+      "confidence": "medium",
+      "sub": "MOTOR-A"
+    },
+    {
+      "id": "vplus",
+      "silkscreen": "+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "group": "power",
+      "confidence": "medium",
+      "sub": "电机电源 2–10V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "−",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "group": "power",
+      "confidence": "medium",
+      "sub": "GND"
+    }
+  ]
+}

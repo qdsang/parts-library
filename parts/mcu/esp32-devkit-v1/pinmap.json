@@ -1,0 +1,361 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 9,
+    "direction_note": "两列各 15 脚；图中 USB 端朝上（x=0）：右列 EN→VIN 为倒序（GND 在上），左列 3V3→23 为倒序（23 在上）",
+    "top_note": "Micro-USB 端（x=0）",
+    "bottom_note": "天线端"
+  },
+  "board": {
+    "width_mm": 28.17,
+    "height_mm": 51.31,
+    "note": "30 脚 · 板框 51.31 × 28.17",
+    "orientation": "Micro-USB 朝上（x=0 端），模组朝下"
+  },
+  "verified": true,
+  "verified_note": "丝印顺序按 DOIT DevKit V1 常见布局录入，未实物核对。板子有多个克隆批次，接线前先量一下。",
+  "source_note": "引脚顺序依据 DOIT DevKit V1 公开 pinout · 2026-12-15 录入",
+  "interfaces": {
+    "i2c": {
+      "scl": "22",
+      "sda": "21"
+    },
+    "uart": {
+      "tx": "TX",
+      "rx": "RX"
+    },
+    "spi": {
+      "sck": "18",
+      "miso": "19",
+      "mosi": "23",
+      "cs": "5"
+    }
+  },
+  "pins": [
+    {
+      "id": "EN",
+      "silkscreen": "EN",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "VP",
+      "silkscreen": "VP",
+      "gpio": 36,
+      "functions": [
+        "analog",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "VN",
+      "silkscreen": "VN",
+      "gpio": 39,
+      "functions": [
+        "analog",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "34",
+      "silkscreen": "34",
+      "gpio": 34,
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "35",
+      "silkscreen": "35",
+      "gpio": 35,
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "32",
+      "silkscreen": "32",
+      "gpio": 32,
+      "functions": [
+        "analog",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "33",
+      "silkscreen": "33",
+      "gpio": 33,
+      "functions": [
+        "analog",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "25",
+      "silkscreen": "25",
+      "gpio": 25,
+      "functions": [
+        "analog",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "26",
+      "silkscreen": "26",
+      "gpio": 26,
+      "functions": [
+        "analog",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "27",
+      "silkscreen": "27",
+      "gpio": 27,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "14",
+      "silkscreen": "14",
+      "gpio": 14,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "12",
+      "silkscreen": "12",
+      "gpio": 12,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "13",
+      "silkscreen": "13",
+      "gpio": 13,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "GND",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "VIN",
+      "silkscreen": "VIN",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "3V3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "GND-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "15",
+      "silkscreen": "15",
+      "gpio": 15,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "2",
+      "silkscreen": "2",
+      "gpio": 2,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "4",
+      "silkscreen": "4",
+      "gpio": 4,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "16",
+      "silkscreen": "16",
+      "gpio": 16,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "17",
+      "silkscreen": "17",
+      "gpio": 17,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "5",
+      "silkscreen": "5",
+      "gpio": 5,
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "18",
+      "silkscreen": "18",
+      "gpio": 18,
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "19",
+      "silkscreen": "19",
+      "gpio": 19,
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "21",
+      "silkscreen": "21",
+      "gpio": 21,
+      "functions": [
+        "digital",
+        "pwm",
+        "i2c-candidate",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "RX",
+      "silkscreen": "RX",
+      "gpio": 3,
+      "functions": [
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "TX",
+      "silkscreen": "TX",
+      "gpio": 1,
+      "functions": [
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "22",
+      "silkscreen": "22",
+      "gpio": 22,
+      "functions": [
+        "digital",
+        "pwm",
+        "i2c-candidate"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "23",
+      "silkscreen": "23",
+      "gpio": 23,
+      "functions": [
+        "digital",
+        "pwm",
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 616" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="26.5" y="38" width="275.0" height="520.0" rx="12.0" fill="url(#pcbGrad)"/><rect x="26.5" y="38" width="275.0" height="520.0" rx="12.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  <g class="mount-hole" data-mount-hole="M1"><circle cx="271.5" cy="68.0" r="21.4" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.7"/><circle cx="271.5" cy="68.0" r="18.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M2"><circle cx="271.5" cy="528.0" r="21.4" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.7"/><circle cx="271.5" cy="528.0" r="18.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M3"><circle cx="56.5" cy="528.0" r="21.4" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.7"/><circle cx="56.5" cy="528.0" r="18.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M4"><circle cx="56.5" cy="68.0" r="21.4" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.7"/><circle cx="56.5" cy="68.0" r="18.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="pin" data-pin="vcc"><circle class="pad-ring" cx="225.0" cy="62.0" r="9.8"/><circle class="pad-hole" cx="225.0" cy="62.0" r="5.4"/><circle class="pad-hit" cx="225.0" cy="62.0" r="14.8" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="194.5" cy="62.0" r="9.8"/><circle class="pad-hole" cx="194.5" cy="62.0" r="5.4"/><circle class="pad-hit" cx="194.5" cy="62.0" r="14.8" fill="transparent"/></g>
+  <g class="pin" data-pin="clk"><circle class="pad-ring" cx="164.0" cy="62.0" r="9.8"/><circle class="pad-hole" cx="164.0" cy="62.0" r="5.4"/><circle class="pad-hit" cx="164.0" cy="62.0" r="14.8" fill="transparent"/></g>
+  <g class="pin" data-pin="dat"><circle class="pad-ring" cx="133.5" cy="62.0" r="9.8"/><circle class="pad-hole" cx="133.5" cy="62.0" r="5.4"/><circle class="pad-hit" cx="133.5" cy="62.0" r="14.8" fill="transparent"/></g>
+  <g class="pin" data-pin="rst"><circle class="pad-ring" cx="103.0" cy="62.0" r="9.8"/><circle class="pad-hole" cx="103.0" cy="62.0" r="5.4"/><circle class="pad-hit" cx="103.0" cy="62.0" r="14.8" fill="transparent"/></g>
+  <text class="pad-label pad-label-in" x="225.0" y="89.9" text-anchor="middle" style="font-size:11.2px">VCC</text>
+  <text class="pad-label pad-label-in" x="194.5" y="89.9" text-anchor="middle" style="font-size:11.2px">GND</text>
+  <text class="pad-label pad-label-in" x="164.0" y="89.9" text-anchor="middle" style="font-size:11.2px">CLK</text>
+  <text class="pad-label pad-label-in" x="133.5" y="89.9" text-anchor="middle" style="font-size:11.2px">DAT</text>
+  <text class="pad-label pad-label-in" x="103.0" y="89.9" text-anchor="middle" style="font-size:11.2px">RST</text>
+  
+  
+
+  <text class="edge-note" x="164" y="18" text-anchor="middle">↑ DS1302 时钟模块（带电池座） · x=0 端</text>
+  
+  
+  <text class="note" x="164" y="588" text-anchor="middle">俯视 · 元件面朝上 · 板框 43.3 × 22.9 mm</text>
+  <text class="note" x="164" y="604" text-anchor="middle">孔位/排针按机械数据：卖家标注实物图 + 正反面丝印（透视折算）</text>
+</svg>

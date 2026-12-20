@@ -1,0 +1,97 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "2×4 排针，丝印朝上、天线朝左；两排都从靠天线那端数起"
+  },
+  "board": {
+    "width_mm": 24.8,
+    "height_mm": 14.3,
+    "note": "两排各 4 针，排间距 11.76mm"
+  },
+  "verified": false,
+  "verified_note": "ESP-01S 的 8 针顺序各家一致（GND/GPIO2/GPIO0/RXD 与 TXD/CH_PD/RST/VCC），但排针方向有直针/弯针两种，插底板前看清楚朝向。",
+  "source_note": "引脚名依据 Ai-Thinker ESP-01S 规格书 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "gpio2",
+      "silkscreen": "GPIO2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "上电勿拉低"
+    },
+    {
+      "id": "gpio0",
+      "silkscreen": "GPIO0",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低=下载模式"
+    },
+    {
+      "id": "rxd",
+      "silkscreen": "RXD",
+      "functions": [
+        "uart"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "接主控 TX"
+    },
+    {
+      "id": "txd",
+      "silkscreen": "TXD",
+      "functions": [
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "接主控 RX"
+    },
+    {
+      "id": "ch_pd",
+      "silkscreen": "CH_PD",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "高=使能"
+    },
+    {
+      "id": "rst",
+      "silkscreen": "RST",
+      "functions": [
+        "reset"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "低有效"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "3.3V"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: connector-xh254-4p
+name: XH2.54 4P 带线插头
+aliases:
+  - XH2.54
+  - XH 4P
+  - JST XH 4P
+  - 电池平衡头
+  - 4 芯端子线
+category: connector
+subcategory: wire-to-board
+tags:
+  - '2.54'
+  - 带锁扣
+  - 带线
+  - 电池常用
+status: draft
+identity:
+  vendor: JST / 国产替代
+  chip: null
+  series: XH
+  note: 带防脱锁扣的方壳端子，插上会"咔"一声。电机、电池、编码器最常用它；锁扣朝上插反了插不进去，这是它比杜邦线可靠的地方。
+specs:
+  - key: pitch
+    label: 针距
+    value: 2.54
+    unit: mm
+    source: official
+    verified_at: null
+  - key: pins
+    label: 针数
+    value: 4
+    source: official
+    verified_at: null
+    note: 同系列 2–16P 都有，胶壳宽度随针数变
+  - key: current
+    label: 额定电流
+    value: 3
+    unit: A
+    source: official
+    verified_at: null
+    note: 整排合计的上限，单根针约 3A；走电机堵转电流要留余量
+  - key: voltage
+    label: 额定电压
+    value: 250
+    unit: V
+    source: official
+    verified_at: null
+  - key: awg
+    label: 配线线规
+    value: AWG 22–28
+    source: official
+    verified_at: null
+    note: 随附成品线多为 26AWG，能过 2A 左右
+  - key: temp
+    label: 工作温度
+    value: -25 ~ 85
+    unit: ℃
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: XH2.54 4P 公母对插（带锁扣）
+    logic_voltage: null
+    input_voltage:
+      - 0
+      - 250
+    note: 4 芯线序没有统一标准，卖家配色各不相同。接电池前一定先用万用表量线序，插反就是烧板子。
+  mechanical:
+    mount: none
+    header_pitch: 2.54
+    note: 胶壳靠锁扣固定，板端要焊 XH 座子；不焊座子的话只能飞线
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 22.5, width_mm: 12, corner_r_mm: 0.5, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 22.5
+  width: 12
+  height: 7.2
+  weight: 1.2
+  bbox_tolerance: 1.5
+  note: 这是"胶壳 + 12mm 示意线"的包围盒；胶壳本体约 12 × 7 × 6.5mm（含锁扣），按节距推算，未量实物。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: housing
+      at:
+        - 0
+        - 3
+        - 0
+      size:
+        - 7
+        - 6
+        - 12
+      color:
+        - 0.9
+        - 0.89
+        - 0.85
+      metallic: 0
+      roughness: 0.75
+    - shape: box
+      name: latch
+      at:
+        - -1
+        - 6.6
+        - 0
+      size:
+        - 4
+        - 1.2
+        - 3.6
+      color:
+        - 0.85
+        - 0.84
+        - 0.8
+      metallic: 0
+      roughness: 0.75
+    - shape: cyl
+      name: pin-1
+      at:
+        - -5.2
+        - 3
+        - -3.81
+      r: 0.25
+      h: 3.5
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-2
+      at:
+        - -5.2
+        - 3
+        - -1.27
+      r: 0.25
+      h: 3.5
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-3
+      at:
+        - -5.2
+        - 3
+        - 1.27
+      r: 0.25
+      h: 3.5
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-4
+      at:
+        - -5.2
+        - 3
+        - 3.81
+      r: 0.25
+      h: 3.5
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: box
+      name: wire-red
+      at:
+        - 9.5
+        - 3
+        - -3.81
+      size:
+        - 12
+        - 1.4
+        - 1.4
+      color:
+        - 0.6
+        - 0.12
+        - 0.1
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-black
+      at:
+        - 9.5
+        - 3
+        - -1.27
+      size:
+        - 12
+        - 1.4
+        - 1.4
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-yellow
+      at:
+        - 9.5
+        - 3
+        - 1.27
+      size:
+        - 12
+        - 1.4
+        - 1.4
+      color:
+        - 0.75
+        - 0.62
+        - 0.15
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-white
+      at:
+        - 9.5
+        - 3
+        - 3.81
+      size:
+        - 12
+        - 1.4
+        - 1.4
+      color:
+        - 0.85
+        - 0.85
+        - 0.85
+      metallic: 0
+      roughness: 0.8
+  note: 画的是带线公头一侧（插进板端座子的那头），线长截到 12mm 只是示意，真实成品 10–30cm。板端 XH 座子没建。
+stock:
+  qty: 0
+  location: 元件盒 J-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图（Solarbotics）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 公母一对平放，能看到胶壳方形轮廓和 4 个方孔
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（AliExpress 卖家）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 两个带线插头，锁扣凸起在壳顶，4 色线序是卖家自定义
+price_summary:
+  currency: CNY
+  range:
+    - 4
+    - 10
+  typical: 6
+  checked_at: null
+  note: 一包 10 根 20cm 双头线的经验价。单根散卖 ¥0.3–0.8，带板端座子另算。
+resources:
+  - type: reference
+    label: JST XH 系列官方规格（JST 官网）
+    url: https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+    accessed_at: 2026-12-16
+    note: 额定 3A / 250V、AWG 22–28 的出处
+  - type: reference
+    label: XH 与 PH 的区别（SparkFun / Adafruit 常见问答）
+    url: https://learn.sparkfun.com/tutorials/connector-basics
+    accessed_at: 2026-12-16
+    note: 2.54 与 2.0 两种间距为什么不能互插

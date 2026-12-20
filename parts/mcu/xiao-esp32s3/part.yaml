@@ -1,0 +1,198 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-xiao-esp32s3
+name: Seeed XIAO ESP32S3
+aliases: [XIAO S3, XIAO ESP32-S3, XIAO ESP32S3 Sense 主板]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, wifi, ble5, 超小, usb-c, 8MB PSRAM, 摄像头可选, 半孔]
+status: partial
+identity:
+  vendor: Seeed Studio 矽递
+  chip: ESP32-S3R8
+  series: ESP32-S3
+  note: S3 塞进 XIAO 尺寸，8MB Flash + 8MB PSRAM。Sense 版再加 OV2640 摄像头、数字麦克风和 SD 卡槽，做语音/视觉小东西首选；普通版没这些。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-S3R8
+    source: official
+    verified_at: null
+    note: 8MB Flash + 8MB PSRAM
+  - key: cores
+    label: 核心
+    value: 双核 Xtensa LX7
+    unit: 240MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: '512'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: psram
+    label: PSRAM
+    value: '8'
+    unit: MB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 2.4G + BLE 5
+    source: official
+    verified_at: null
+  - key: usb
+    label: USB
+    value: USB-C（原生 OTG）
+    source: official
+    verified_at: null
+  - key: gpio
+    label: GPIO
+    value: '11'
+    source: official
+    verified_at: null
+  - key: sleep
+    label: 深度睡眠
+    value: '14'
+    unit: µA
+    source: official
+    verified_at: null
+    note: 官方标称，Sense 版带摄像头会更高
+interfaces:
+  electrical:
+    connector: 14 个半孔焊盘 / 2.54 排针
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 35
+      wifi_tx_peak: 350
+    note: 5V 脚可灌 5V 供电并给锂电充电；原生 USB 能当 HID，做个键盘玩具很方便。
+  mechanical:
+    mount: castellated
+    note: 21×17.5×3.5mm（Sense 版因摄像头模组长出 3mm 左右）
+capabilities:
+  digital: [[D0–D10, 11 个]]
+  pwm: [[全部输出脚, LEDC 8 通道]]
+  analog: [[ADC1, D0–D3（GPIO1–4）]]
+  other: [[摄像头, Sense 版 OV2640（DVP）], [麦克风, Sense 版 PDM 数字麦], [SD 卡, Sense 版板载卡槽]]
+buses:
+  i2c:
+    sda: GPIO5
+    scl: GPIO6
+    voltage: 3.3
+    note: D4=SDA / D5=SCL
+  uart:
+    rx: GPIO44
+    tx: GPIO43
+    voltage: 3.3
+    note: D7=RX / D6=TX
+  spi:
+    sck: GPIO7
+    miso: GPIO8
+    mosi: GPIO9
+    cs: null
+    note: D8=SCK / D9=MISO / D10=MOSI
+builtin:
+  - type: led
+    pin: GPIO21
+    note: 板载用户 LED
+  - type: button-boot
+    pin: GPIO0
+    note: B 键 / BOOT
+  - type: button-reset
+    pin: null
+    note: R 键
+  - type: charger
+    pin: null
+    note: 锂电充电管理，BAT 焊盘
+breakout:
+  exposed_count: 14
+  exposed: [5V, GND, 3V3, D10, D9, D8, D7, D6, D5, D4, D3, D2, D1, D0]
+  note: 焊盘顺序与 XIAO C3 一致，但 D 编号对应的 GPIO 完全不同——换板子时别照抄代码里的引脚号。
+dimensions:
+  length: 21
+  width: 17.5
+  height: 3.5
+  weight: 2
+  bbox_tolerance: 2
+  note: 官方 21×17.5×3.5mm（普通版，不含排针）。模型包围盒是 22.48×17.78×4.46 —— 多出的 1.5mm 是 USB-C 口伸出板边的一截，高度差是带元件后的实测。
+mechanical:
+  grade: cad
+  source:
+    name: 厂商 STEP XIAO-ESP32S3 v2.step
+    url: "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip"
+    note: 板框、板厚从 STEP 三角化后量得（PCB 那片网格的包围盒）；14 个半孔由 scripts/import-step-holes.mjs 从 STEP 量得（两排各 7、间距 2.54、排距 15.24、距边 1.27、首孔距无 USB 端 2.79）
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 20.95, width_mm: 17.78, corner_r_mm: 1.0, corner_r_source: assumed }
+  thickness_mm: 1.25
+  thickness_source: drawing
+  mount_holes: []
+  mount_holes_source: confirmed_none
+  headers:
+    axis: y
+    rows: 2
+    count: 7
+    pitch_mm: 2.54
+    first_x_mm: 2.79
+    first_y_mm: 1.27
+    row_gap_mm: 15.24
+    drill_d_mm: 1.0
+    render_pins: false
+    pins_shown_by_default: false
+    pin_height_mm: 8.5
+    drill_source: estimated
+    # 厂商 STEP 朝向：USB 在 +X（x=0=无 USB 端），顶视时屏幕上方是无 USB 端。
+    # 因此旋转 180° 看：左侧（高 y）为 side b 的 D0→D6，右侧（低 y）为 side a 的 D7→5V，两列都要反向。
+    pin_order: { side_a_row: low, side_a_reversed: true, side_b_reversed: true, matched: "14/14" }
+    note: 14 个焊盘由 scripts/import-step-holes.mjs 从厂商 STEP 量出：两排各 7 孔、间距 2.54、排距 15.24、距板边 1.27，首孔距无 USB 端（x=0）2.79。孔径实测 0.75 是边缘半孔切口的拟合值，按常规 1.0 通孔录入。
+  caveat: "这块板没有安装孔：两侧是邮票半孔焊盘，板面四角无孔。厂商 STEP 的模型朝向为 USB 在 +X（x=0 是无 USB 端），与 C3 声明式几何相反；14 个半孔坐标按 STEP 量测（排距 15.24、间距 2.54、距边 1.27、首孔距无 USB 端 2.79），半孔切口拟合孔径 0.75 按常规 1.0 通孔录入。"
+model:
+  status: vendor
+  glb: model/part.glb
+  origin: bbox_center
+  # 这块板不走声明式几何：厂商给了 STEP，直接三角化后搬进来。
+  # 好处是开孔、USB-C 口、屏蔽罩、半孔缺口全是 CAD 切出来的，
+  # 不是拿盒子圆柱"大概摆"出来的。
+  source: vendor_step
+  vendor:
+    name: XIAO-ESP32S3 v2.step
+    file: model/vendor.step
+    url: "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip"
+    accessed_at: 2026-12-15
+    meshes: 37
+    triangles: 22004
+    note: occt-import-js（OpenCascade 的 WASM 版）三角化，颜色取自 STEP 自带材质；原件 1.3MB 存在 model/vendor.step，可下载回 CAD。
+  note: 外形与 XIAO C3 同一个模具，但这块是新版 v2 的 STEP；Sense 版（带摄像头）是另一次建模，库里暂未收。
+stock:
+  qty: 1
+  location: 元件盒 A-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：USB-C 在顶端，中间 seeed studio 丝印，两侧各 7 个焊盘
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面：丝印标了 D0–D10、BAT 正负与 USB/GND/3V3
+price_summary:
+  currency: CNY
+  range: [55, 95]
+  typical: 72
+  checked_at: null
+  note: 经验区间：普通版 ¥60–78；Sense 版（带摄像头/麦克风/卡槽）¥85–110。
+resources:
+  - type: doc
+    label: Seeed XIAO ESP32S3 官方 Wiki（含 Sense 版说明）
+    url: "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

@@ -1,0 +1,68 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "5 针在左端短边沿板宽排；图示从左→右 RST / DAT / CLK / GND / VCC（实物丝印自上而下 VCC→RST）"
+  },
+  "board": {
+    "width_mm": 22.9,
+    "height_mm": 43.3,
+    "note": "43.3×22.9；5 针在左端短边，四角 Ø3.0 孔"
+  },
+  "verified": true,
+  "verified_note": "43.3×22.9 标注图正反面丝印清楚，5 脚顺序一致。",
+  "source_note": "卖家实物图丝印 + 通用模块定义 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "3.3–5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "clk",
+      "silkscreen": "CLK",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "串行时钟"
+    },
+    {
+      "id": "dat",
+      "silkscreen": "DAT",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "双向数据"
+    },
+    {
+      "id": "rst",
+      "silkscreen": "RST",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "复位/片选"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

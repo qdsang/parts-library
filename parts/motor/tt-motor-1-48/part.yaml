@@ -1,0 +1,222 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: motor-tt-motor-1-48
+name: TT 电机（黄色减速电机 1:48）
+aliases:
+  - TT 马达
+  - 黄色减速电机
+  - 智能小车电机
+  - TT 电机 双轴
+category: motor
+subcategory: dc-geared
+tags:
+  - 3V域
+  - 6V
+  - 减速
+  - 双轴
+  - 小车常用
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: TT
+  note: 智能小车套件的标配。便宜、扭矩够、双轴可以直接装两个轮子；缺点是噪声大、没有编码器、减速箱虚位明显。
+specs:
+  - key: voltage
+    label: 工作电压
+    value: 3–6
+    unit: V
+    source: community
+    verified_at: null
+  - key: speed
+    label: 空载转速
+    value: 200
+    unit: rpm
+    source: community
+    verified_at: null
+    note: 6V 下；3V 时约 90rpm
+  - key: ratio
+    label: 减速比
+    value: '1:48'
+    source: community
+    verified_at: null
+  - key: torque
+    label: 堵转扭矩
+    value: '0.8'
+    unit: kg·cm
+    source: community
+    verified_at: null
+  - key: current
+    label: 堵转电流
+    value: 1200
+    unit: mA
+    source: estimated
+    verified_at: null
+    note: 两个电机同时堵转会拉垮 USB 供电，必须独立电池
+interfaces:
+  electrical:
+    connector: 2 片焊接端子（部分带 2.54 排线）
+    logic_voltage: 6
+    input_voltage:
+      - 3
+      - 6
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 120
+      peak: 1200
+    note: 两根线，换极性反转。必须过驱动芯片。两颗电机同时启动的瞬间电流很大，用 18650 或 4×AA 供电，别用 USB。
+  mechanical:
+    mount: screw
+    shaft_dia: 5.4
+    shaft_flat: true
+    mount_hole_dia: 3
+    hole_pitch: 11.3
+    note: 齿轮箱底面上 2 个 ø3 通孔，按 Cytron 图纸孔距约 11.25mm（很多卖家写 15mm，是量到了外缘）；双轴，两侧轴都是 5.4mm D 型，扁位 2.8mm
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 70, width_mm: 19, corner_r_mm: 2, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: unmeasured
+  mount_holes: []
+dimensions:
+  length: 70
+  width: 19
+  height: 22.4
+  weight: 30
+  bbox_tolerance: 2
+  note: 70 含出轴（图纸 70.00 / 箱体 62.20）；19 是箱体宽；22.4 是电机壳 ø22.4 的外径，箱体本身只有 20.38
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    # 尺寸取自 Cytron 的 TT 电机图纸：总长 70.00（含出轴）、箱体 62.20、
+    # 箱体高 20.38、宽 19、电机壳 ø22.4、出轴 ø5.40 扁位 2.80。
+    - shape: box
+      name: gearbox
+      at: [-5.9, 0, 0]
+      size: [48.2, 20.38, 19]
+      color: [0.86, 0.72, 0.18]
+      metallic: 0.15
+      roughness: 0.55
+    # 箱体顶面的合模台阶，实物有一条明显的凸起
+    - shape: box
+      name: gearbox-rib
+      at: [-7.5, 10.7, 0]
+      size: [40, 1, 13]
+      color: [0.8, 0.66, 0.14]
+      metallic: 0.12
+      roughness: 0.6
+    # 双轴：两侧各一个 ø8.7/ø3 的凸台 + ø5.4 扁轴
+    - shape: cyl
+      name: boss-rear
+      at: [-31, 0, 0]
+      r: 4.35
+      h: 2
+      axis: x
+      color: [0.82, 0.68, 0.16]
+      metallic: 0.2
+      roughness: 0.5
+    - shape: cyl
+      name: shaft-rear
+      at: [-33.5, 0, 0]
+      r: 2.7
+      h: 3
+      axis: x
+      color: [0.78, 0.79, 0.8]
+      metallic: 1
+      roughness: 0.3
+    # 电机壳（黑色/银色圆筒，ø22.4）与尾盖
+    # 电机壳是"扁罐"：高 22.4、宽 19，不是正圆
+    - shape: box
+      name: motor-can
+      at: [23.7, 0, 0]
+      size: [11, 22.4, 19]
+      color: [0.3, 0.32, 0.35]
+      metallic: 0.7
+      roughness: 0.5
+    - shape: box
+      name: motor-cap
+      at: [29.9, 0, 0]
+      size: [1.4, 21.6, 18.4]
+      color: [0.18, 0.19, 0.21]
+      metallic: 0.4
+      roughness: 0.7
+    - shape: cyl
+      name: shaft-front
+      at: [32.8, 0, 0]
+      r: 2.7
+      h: 4.4
+      axis: x
+      color: [0.78, 0.79, 0.8]
+      metallic: 1
+      roughness: 0.3
+    # 底面两个 ø3 通孔（孔距 11.25，按图纸），用深色小圆柱示意
+    - shape: cyl
+      name: mount-hole-a
+      at: [8.6, -9.9, 5.6]
+      r: 1.5
+      h: 1
+      color: [0.06, 0.06, 0.06]
+      metallic: 0
+      roughness: 1
+    - shape: cyl
+      name: mount-hole-b
+      at: [8.6, -9.9, -5.6]
+      r: 1.5
+      h: 1
+      color: [0.06, 0.06, 0.06]
+      metallic: 0
+      roughness: 1
+    # 尾部两个焊片端子
+    - shape: box
+      name: terminal-a
+      at: [-28.6, 10.4, 2.6]
+      size: [1.2, 1.6, 1.2]
+      color: [0.72, 0.6, 0.35]
+      metallic: 0.9
+      roughness: 0.35
+    - shape: box
+      name: terminal-b
+      at: [-28.6, 10.4, -2.6]
+      size: [1.2, 1.6, 1.2]
+      color: [0.72, 0.6, 0.35]
+      metallic: 0.9
+      roughness: 0.35
+  note: 按 Cytron 图纸（70.00 总长 / 62.20 箱体 / 20.38 箱高 / 19 箱宽 / ø22.4 电机壳 / ø5.4 双轴）拼装；安装孔位按 11.25mm 孔距示意，凸台和圆角做了简化。
+stock:
+  qty: 2
+  location: 元件盒 C-2
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 黄色减速箱 + 已压好杜邦头，红黑线极性一眼看出
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 单轴版本，双轴版输出轴两侧都出
+
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 9
+  typical: 5
+  checked_at: null
+  note: 单颗 ¥3–5；带轮子和电池盒的套件 ¥15 左右。
+resources:
+  - type: wiki
+    label: TT 电机规格（社区 wiki）
+    url: https://www.instructables.com/TT-Motor-Specifications/
+    accessed_at: '2026-12-15'

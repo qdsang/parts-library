@@ -1,0 +1,132 @@
+id: input-keypad-4x4-membrane
+name: 4×4 矩阵薄膜键盘（16 键）
+aliases: [4x4 矩阵键盘, 薄膜键盘, 16 键键盘, keypad 4x4]
+category: hmi
+subcategory: keypad
+tags: [16键, 薄膜, 8 线排线, 自粘背胶, 数字键盘]
+status: draft
+identity:
+  vendor: 多家通用
+  chip: null
+  series: null
+  note: 4 行 4 列扫描，8 根线就能读 16 个键；背面有胶，贴在面板上最省事。PLC 面板、密码锁、调参盒都用它。
+specs:
+  - key: layout
+    label: 按键排布
+    value: 4 行 × 4 列（0–9、*、#、A–D）
+    source: official
+    verified_at: null
+  - key: contact
+    label: 触点形式
+    value: 薄膜轻触，抖动 ≤5ms
+    source: official
+    verified_at: null
+  - key: rating
+    label: 额定
+    value: 35V / 100mA / 1W
+    source: official
+    verified_at: null
+  - key: pitch
+    label: 排线
+    value: 8 针 1.0mm 间距 FPC，长 87mm
+    source: community
+    verified_at: null
+  - key: size
+    label: 面板尺寸
+    value: 76.9×76.9
+    unit: mm
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 8 针 1.0mm FPC 排线（R1–R4 / C1–C4）
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0
+      peak: 1
+    note: 纯无源开关，不用供电；扫描时行线拉低、列线上拉，注意别让两列同时输出。
+  mechanical:
+    mount: adhesive
+    header_pitch: 1.0
+    pin_count: 8
+    note: 背面自带不干胶；面板开窗按 77×77mm
+capabilities: {}
+dimensions:
+  length: 76.9
+  width: 76.9
+  height: 3
+  weight: 18
+  bbox_tolerance: 1.5
+  note: 76.9×76.9mm 为薄膜本体，厚度含背胶约 3mm；排线不计入
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标 76.9 × 76.9 mm
+    note: 面板长宽取标注值；厚度与排线长度按同类件取值，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 76.9, width_mm: 76.9 }
+  thickness_mm: 1.2
+  thickness_source: assumed
+  mount_holes: []
+  mount_holes_source: confirmed_none
+  headers:
+    rows: 1
+    count: 8
+    pitch_mm: 1.0
+    first_x_mm: 10
+    first_y_mm: 76.9
+    drill_d_mm: 0.6
+    render_pins: true
+    pins_shown_by_default: false
+    single_side: a
+    note: 8 针 FPC 从一侧引出，间距 1.0mm；位置按图估
+    pin_order: { side_a_row: low, side_a_reversed: false, matched: "8/8" }
+  caveat: "薄膜键盘没有安装孔：整片是柔性薄膜加背胶，靠背胶粘在面板上；76.9×76.9 是按键区外形，另有一条 87mm 的排线。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 薄膜本体压成一块薄板，键位用凸起方块示意，排线画成一条薄片。
+  geometry:
+    - shape: pcb
+      name: membrane
+      color: [0.09, 0.09, 0.1]
+      metallic: 0.1
+      roughness: 0.8
+    - shape: box
+      name: keys
+      at: [0, 1.2, 0]
+      size: [66, 1.2, 66]
+      color: [0.16, 0.16, 0.18]
+      metallic: 0.05
+      roughness: 0.9
+    - shape: box
+      name: fpc
+      at: [0, 0.2, 26]
+      size: [8, 0.3, 14]
+      color: [0.85, 0.78, 0.55]
+      metallic: 0.1
+      roughness: 0.6
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 69/75/87mm，薄膜本体 76.9×76.9
+price_summary:
+  currency: CNY
+  range: [3, 8]
+  typical: 4.5
+  checked_at: null
+  note: 经验区间：单只 ¥3–6，硅胶按键版（带 16 颗实键）¥8–15。
+resources: []
+pinmap: pinmap.json

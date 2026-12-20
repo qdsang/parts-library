@@ -1,0 +1,36 @@
+{
+  "name": "parts-library",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DIY 零件库 — YAML 单源数据 + Vite/Vue 静态站",
+  "scripts": {
+    "dev": "node scripts/build-search.mjs && vite",
+    "build": "node scripts/build-search.mjs && vite build && node scripts/prerender.mjs && node scripts/build-ai-data.mjs",
+    "ai-data": "node scripts/build-ai-data.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "preview": "vite preview --port 4173",
+    "serve": "node scripts/serve.mjs",
+    "search": "node scripts/build-search.mjs",
+    "validate": "node scripts/build-search.mjs && node scripts/validate.mjs",
+    "check": "node scripts/build-search.mjs && node scripts/ssr-check.mjs",
+    "assets": "node scripts/build-assets.mjs",
+    "import:dxf": "node scripts/import-dxf.mjs",
+    "verify": "npm run validate && npm run check && npm run build",
+    "ship": "npm run assets && npm run verify"
+  },
+  "dependencies": {
+    "earcut": "^3.2.4",
+    "pinyin-pro": "^3.29.5",
+    "three": "^0.160.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/server-renderer": "^3.5.47",
+    "js-yaml": "^4.1.0",
+    "occt-import-js": "^0.0.23",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,195 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: motor-n20-6v-100rpm
+name: N20 减速电机 6V 100rpm
+aliases:
+  - N20 电机
+  - N20 减速电机
+  - 微型直流减速马达
+  - n20 马达
+category: motor
+subcategory: dc-geared
+tags:
+  - 6V
+  - 减速
+  - 大扭矩
+  - 小体积
+  - 需驱动
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: N20
+  note: 和 TT 电机比：N20 小一半、扭矩小、但能塞进很小的结构里。做微型机器人手臂、小车轮子常用它。
+specs:
+  - key: voltage
+    label: 额定电压
+    value: 6
+    unit: V
+    source: community
+    verified_at: null
+    note: 3V 也能转，只是转速和扭矩按比例降
+  - key: speed
+    label: 空载转速
+    value: 100
+    unit: rpm
+    source: community
+    verified_at: null
+    note: 减速比不同，同尺寸有 30–1000rpm 各种版本，买前看清
+  - key: ratio
+    label: 减速比
+    value: 1:100 左右
+    source: community
+    verified_at: null
+  - key: stall_current
+    label: 堵转电流
+    value: 700
+    unit: mA
+    source: estimated
+    verified_at: null
+    note: 堵转能到 0.7A 以上，直接接 MCU 的 GPIO 必烧
+  - key: idle_current
+    label: 空载电流
+    value: 40
+    unit: mA
+    source: estimated
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 脚 1.25mm 端子（部分批次是 2.0mm）
+    logic_voltage: 6
+    input_voltage:
+      - 3
+      - 6
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 40
+      peak: 700
+    note: 两根线直接接电机：换极性就反转，没有方向脚。必须过驱动（DRV8833 / TB6612 / L298N），不能直连 GPIO。PWM 调速要 20kHz 以上，不然会听到啸叫。
+  mechanical:
+    mount: screw
+    shaft_dia: 3
+    shaft_flat: true
+    mount_hole_dia: 2
+    hole_pitch: 12
+    note: 两颗 M2 螺丝从侧面固定；轴是 3mm D 型，配轮子要 D 型孔或联轴器
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 26, width_mm: 12, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: unmeasured
+  mount_holes: []
+dimensions:
+  length: 26
+  width: 12
+  height: 10
+  weight: 10
+  bbox_tolerance: 1.5
+  note: 长度含轴；轴长约 5mm
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: gearbox
+      at:
+        - -5
+        - 0
+        - 0
+      size:
+        - 16
+        - 10
+        - 12
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.85
+      roughness: 0.35
+    - shape: cyl
+      name: motor-can
+      at:
+        - 6
+        - 0
+        - 0
+      r: 4.9
+      h: 6
+      axis: x
+      color:
+        - 0.42
+        - 0.45
+        - 0.48
+      metallic: 0.8
+      roughness: 0.4
+      seg: 28
+    - shape: cyl
+      name: shaft
+      at:
+        - 11
+        - 0
+        - 0
+      r: 1.5
+      h: 4
+      axis: x
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 1
+      roughness: 0.25
+      seg: 28
+    - shape: box
+      name: terminal
+      at:
+        - -13.4
+        - 2
+        - 0
+      size:
+        - 0.8
+        - 3
+        - 6
+      color:
+        - 0.86
+        - 0.87
+        - 0.89
+      metallic: 0.1
+      roughness: 0.7
+  note: 按 12×10×26（含轴）的外形近似，减速箱和电机壳分别用盒体和圆柱表示。
+stock:
+  qty: 0
+  location: 元件盒 C-1
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 带线端子版，图上直接标了 1.5V 25rpm / 3V 50 / 5V 83 / 6V 100
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 白底单只，金属齿轮箱与出轴长度好判断
+
+price_summary:
+  currency: CNY
+  range:
+    - 4
+    - 12
+  typical: 6
+  checked_at: null
+  note: ¥4–6 是常见 6V 100rpm 版本；带编码器的要 ¥15 以上，别买错。
+resources:
+  - type: wiki
+    label: N20 电机规格与选型（社区汇总）
+    url: https://www.pololu.com/category/60/micro-metal-gearmotors
+    accessed_at: '2026-12-15'
+    note: Pololu 的 N20 系列页，减速比和扭矩表最全

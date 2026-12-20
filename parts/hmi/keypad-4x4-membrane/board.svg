@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 712" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="44.4" y="38" width="615.2" height="615.2" rx="8.0" fill="url(#pcbGrad)"/><rect x="44.4" y="38" width="615.2" height="615.2" rx="8.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  
+  <g class="pin" data-pin="r1"><circle class="pad-ring" cx="44.4" cy="118.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="118.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="118.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="r2"><circle class="pad-ring" cx="44.4" cy="126.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="126.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="126.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="r3"><circle class="pad-ring" cx="44.4" cy="134.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="134.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="134.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="r4"><circle class="pad-ring" cx="44.4" cy="142.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="142.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="142.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="c1"><circle class="pad-ring" cx="44.4" cy="150.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="150.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="150.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="c2"><circle class="pad-ring" cx="44.4" cy="158.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="158.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="158.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="c3"><circle class="pad-ring" cx="44.4" cy="166.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="166.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="166.0" r="8.2" fill="transparent"/></g>
+  <g class="pin" data-pin="c4"><circle class="pad-ring" cx="44.4" cy="174.0" r="3.2"/><circle class="pad-hole" cx="44.4" cy="174.0" r="1.8"/><circle class="pad-hit" cx="44.4" cy="174.0" r="8.2" fill="transparent"/></g>
+  
+  <text class="pad-label" x="32.4" y="117.0" text-anchor="end" style="font-size:9.2px">R1</text><text class="pad-gpio" x="32.4" y="128.0" text-anchor="end" style="font-size:8.4px">第 1 行</text>
+  <text class="pad-label" x="32.4" y="125.0" text-anchor="end" style="font-size:9.2px">R2</text><text class="pad-gpio" x="32.4" y="136.0" text-anchor="end" style="font-size:8.4px">第 2 行</text>
+  <text class="pad-label" x="32.4" y="133.0" text-anchor="end" style="font-size:9.2px">R3</text><text class="pad-gpio" x="32.4" y="144.0" text-anchor="end" style="font-size:8.4px">第 3 行</text>
+  <text class="pad-label" x="32.4" y="141.0" text-anchor="end" style="font-size:9.2px">R4</text><text class="pad-gpio" x="32.4" y="152.0" text-anchor="end" style="font-size:8.4px">第 4 行</text>
+  <text class="pad-label" x="32.4" y="149.0" text-anchor="end" style="font-size:9.2px">C1</text><text class="pad-gpio" x="32.4" y="160.0" text-anchor="end" style="font-size:8.4px">第 1 列</text>
+  <text class="pad-label" x="32.4" y="157.0" text-anchor="end" style="font-size:9.2px">C2</text><text class="pad-gpio" x="32.4" y="168.0" text-anchor="end" style="font-size:8.4px">第 2 列</text>
+  <text class="pad-label" x="32.4" y="165.0" text-anchor="end" style="font-size:9.2px">C3</text><text class="pad-gpio" x="32.4" y="176.0" text-anchor="end" style="font-size:8.4px">第 3 列</text>
+  <text class="pad-label" x="32.4" y="173.0" text-anchor="end" style="font-size:9.2px">C4</text><text class="pad-gpio" x="32.4" y="184.0" text-anchor="end" style="font-size:8.4px">第 4 列</text>
+  
+
+  <text class="edge-note" x="337" y="18" text-anchor="middle">↑ 4×4 矩阵薄膜键盘（16 键） · x=0 端</text>
+  
+  
+  <text class="note" x="337" y="684" text-anchor="middle">俯视 · 元件面朝上 · 板框 76.9 × 76.9 mm</text>
+  <text class="note" x="337" y="700" text-anchor="middle">孔位/排针按机械数据：卖家图标 76.9 × 76.9 mm</text>
+</svg>

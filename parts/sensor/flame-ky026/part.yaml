@@ -1,0 +1,184 @@
+id: sensor-flame-ky026
+name: 火焰传感器模块（KY-026）
+aliases: [KY-026, 火焰传感器, 红外火焰检测, 火源检测模块]
+category: sensor
+subcategory: flame
+tags: [760-1100nm, 60度, 数字输出, LM393]
+status: draft
+identity:
+  vendor: 多家通用
+  chip: KY-026（LM393 + 红外管）
+  series: null
+  note: 对 760–1100nm 的红外特别敏感，打火机一米内能触发。别对着太阳校准，会一直报有火。
+specs:
+  - key: wave
+    label: 检测波长
+    value: 760–1100
+    unit: nm
+    source: official
+    verified_at: null
+  - key: angle
+    label: 检测角度
+    value: 约 60
+    unit: °
+    source: official
+    verified_at: null
+  - key: supply
+    label: 供电
+    value: 3.3–5
+    unit: V
+    source: official
+    verified_at: null
+  - key: out
+    label: 输出
+    value: DO 数字输出（开关量）
+    source: official
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 32×14
+    unit: mm
+    source: community
+    verified_at: null
+
+interfaces:
+  electrical:
+    connector: 3 针排针（DO / GND / VCC；本批实物无 AO）
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: True
+    supply_current_ma:
+      idle: 2
+      peak: 15
+    note: DO 阈值用电位器调；以实物为准这是 3 针版，没有 AO 脚（4 针版才引模拟量）。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 3
+    note: 3 针 2.54 单排（DO/GND/VCC；按这批实物），板 32×14mm，接收管朝板长方向伸出
+capabilities: {}
+dimensions:
+  length: 32
+  width: 14
+  height: 12
+  weight: 3.5
+  bbox_tolerance: 1
+  note: 32×14mm；12 是接收管 + 电位器最高点
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 32
+    width_mm: 14
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 22.5
+      "y": 7
+      d: 3.2
+      label: M1
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 4.46
+    first_x_mm: 29.5
+    single_side: a
+    housing: false
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: true
+      matched: 3/3
+  caveat: KY-026 32×14（实拍为 3 针版）：3 针在右侧短边沿板宽排，从上到下 VCC/GND/DO，无 AO 脚；全板只有排针左侧 1 个 Ø3.2 安装孔（x≈22.5,y≈7），探头端无安装孔。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 小板 + 黑色接收管 + 蓝色电位器 + LM393。
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.05
+        - 0.08
+        - 0.35
+    - shape: cyl
+      name: sensor
+      at:
+        - -13
+        - 1.9
+        - 0
+      r: 2.2
+      h: 4
+      axis: 'y'
+      color:
+        - 0.06
+        - 0.06
+        - 0.07
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: pot
+      at:
+        - 2
+        - 3.2
+        - 0
+      size:
+        - 6
+        - 4
+        - 6
+      color:
+        - 0.2
+        - 0.35
+        - 0.75
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: ic
+      at:
+        - -4
+        - 1.4
+        - 0
+      size:
+        - 5
+        - 1.2
+        - 4
+      color:
+        - 0.09
+        - 0.09
+        - 0.1
+      metallic: 0.2
+      roughness: 0.6
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 32/14mm；实拍仅 3 针（VCC/GND/DO），排针旁 1 个安装孔，探头端无孔
+price_summary:
+  currency: CNY
+  range: [2, 5]
+  typical: 3
+  checked_at: null
+  note: 经验区间：单只 ¥2–4。
+resources: []
+pinmap: pinmap.json

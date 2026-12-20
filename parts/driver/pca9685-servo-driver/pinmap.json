@@ -1,0 +1,75 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 14,
+    "direction_note": "顶端 6 针控制口从左→右 V+ / VCC / SDA / SCL / OE / GND；左侧长边 4 组×4 路×3 排=48 个舵机脚孔（外侧排 GND、中排 +V、内排 PWM）；右侧中部 2 个电源端子孔"
+  },
+  "board": {
+    "width_mm": 25.4,
+    "height_mm": 62.5,
+    "orientation": "6 针控制口在顶端，4 组舵机口沿左侧长边，绿色电源端子在中右侧"
+  },
+  "verified": true,
+  "verified_note": "实物照可见：顶端 6 针控制口、4 组红黄黑三排舵机针（48 孔）、绿色 2 孔电源端子、4 个角孔。",
+  "source_note": "实物俯视照 + 常见蓝色 PCA9685 16 路舵机板版式 · 2026-12-20 复核",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "oe",
+      "silkscreen": "OE",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "低有效输出使能"
+    },
+    {
+      "id": "scl",
+      "silkscreen": "SCL",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "sda",
+      "silkscreen": "SDA",
+      "functions": [
+        "i2c"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "3.3/5V 逻辑"
+    },
+    {
+      "id": "vplus",
+      "silkscreen": "V+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "舵机 5–6V"
+    }
+  ]
+}

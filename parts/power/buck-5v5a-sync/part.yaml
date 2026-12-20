@@ -1,0 +1,184 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: power-buck-5v5a-sync
+name: 24V/12V 转 5V 5A 降压模块（同步整流）
+aliases: [5V 5A 降压模块, 车载降压, DC-DC 5V5A, 25W 降压]
+category: power
+subcategory: buck
+tags: [同步整流, 9-36V 输入, 5V 5A, 带 USB 输出, 车载]
+status: draft
+identity:
+  vendor: 多家
+  chip: 同步整流降压 IC（丝印随批次）
+  series: 25W 级
+  note: 从 12V/24V 电瓶直接取 5V 大电流——带 USB 快充口和 DC 座，做车载/机柜电源一步到位。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 9–36
+    unit: V
+    source: official
+    verified_at: null
+    note: 标 12V/24V 双档通用；过 32V 后输出能力下降
+  - key: vout
+    label: 输出电压
+    value: 5.2
+    unit: V
+    source: official
+    verified_at: null
+    note: 比 5V 略高一点，补线损；USB 口带识别 IC 可快充
+  - key: current
+    label: 输出电流
+    value: 5（9–24V 输入可到 6）
+    unit: A
+    source: official
+    verified_at: null
+    note: 9–24V 进 → 5.2V/6A/30W；24–32V 进 → 5.2V/5A/25W；32–36V 进 → 3.5A/18W
+  - key: power
+    label: 输出功率
+    value: 25
+    unit: W
+    source: official
+    verified_at: null
+  - key: eff
+    label: 效率
+    value: 约 93
+    unit: '%'
+    source: community
+    verified_at: null
+  - key: ports
+    label: 接口
+    value: 蓝端子输入 + DC 母座输入 + 蓝端子输出 + USB-A 输出
+    source: official
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 63×27×10
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2P 蓝端子（进/出）+ DC 5.5/2.1 母座 + USB-A
+    logic_voltage: 5
+    input_voltage: [9, 36]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 5
+      peak: 5000
+    note: 满载 5A 时电感会到 60℃ 以上，机柜里要留风道；输出端别短路，没有独立保险。
+  mechanical:
+    mount: hole
+    header_pitch: null
+    pin_count: 4
+    note: 板 63×27mm，四角 1 个 M3 孔；DC 座和 USB-A 都在板面，做壳要开对应口
+capabilities: {}
+dimensions:
+  length: 63
+  width: 27
+  height: 10
+  weight: 12
+  bbox_tolerance: 1.5
+  note: 带标注实物图为 63×27×10mm（高含 DC 座与电容）
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标尺寸 63 × 27 × 10 mm
+    note: 长宽高取标注值；板厚 1.6、四角孔按 M3 给，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 63, width_mm: 27 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 3, y: 3, d: 3.2 }
+    - { x: 60, y: 3, d: 3.2 }
+    - { x: 3, y: 24, d: 3.2 }
+    - { x: 60, y: 24, d: 3.2 }
+  caveat: "四角 M3 孔位按实物图比例估；DC 母座与 USB-A 的开口位置做壳前必须实测。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.1, 0.24, 0.58]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: term_in
+      at: [-23, 3, -7]
+      size: [10, 6, 10]
+      color: [0.12, 0.36, 0.72]
+      metallic: 0.15
+      roughness: 0.7
+    - shape: box
+      name: term_out
+      at: [23, 3, -7]
+      size: [10, 6, 10]
+      color: [0.12, 0.36, 0.72]
+      metallic: 0.15
+      roughness: 0.7
+    - shape: box
+      name: usb-a
+      at: [-16, 2.6, 8]
+      size: [13, 5, 5]
+      color: [0.6, 0.62, 0.66]
+      metallic: 0.95
+      roughness: 0.3
+    - shape: box
+      name: dc-jack
+      at: [12, 3, 8]
+      size: [11, 6, 5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.3
+      roughness: 0.6
+    - shape: box
+      name: ind
+      at: [-6, 3.4, -2]
+      size: [11, 6.8, 9]
+      color: [0.7, 0.71, 0.73]
+      metallic: 0.85
+      roughness: 0.35
+    - shape: cyl
+      name: cap1
+      at: [22, 3.4, 6]
+      r: 2.6
+      h: 6.8
+      axis: y
+      color: [0.1, 0.14, 0.24]
+      metallic: 0.5
+      roughness: 0.5
+  note: 蓝板 + 两个蓝色端子 + DC 母座 + USB-A + 灰电感与两颗电解电容。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 63×27×10mm，并列出 9–36V 输入与各电压段输出能力
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 63×27mm，可见 DC 母座、USB-A、两蓝端子与电感
+price_summary:
+  currency: CNY
+  range: [4, 12]
+  typical: 6
+  checked_at: null
+  note: 经验区间：单只 ¥5–8，带外壳/线材 ¥10–12。裸 45×30 绿板版约 ¥4。
+resources:
+  - type: note
+    label: 同款 24V/12V→5V 5A 规格与输出能力表
+    url: "https://www.sunsky-online.com/p/TGYQ0027/DC-24V-12V-to-5V-5A-Step-down-Power-Converter-USB-Charging-Voltage-Reduction-Module.htm"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

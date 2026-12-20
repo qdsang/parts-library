@@ -1,0 +1,270 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: power-buck-lm2596
+name: LM2596 可调降压模块（3A）
+aliases:
+  - 降压模块
+  - buck 模块
+  - LM2596
+  - 可调电源模块
+  - DC-DC 降压
+category: power
+subcategory: buck-converter
+tags:
+  - 降压
+  - 可调
+  - 3A
+  - 电位器
+status: draft
+identity:
+  vendor: 多家
+  chip: LM2596S
+  series: null
+  note: 只能降压（输出必须比输入低 1.5V 以上），要升压用 MT3608。板上电位器是单圈多圈混用，调的时候慢一点，顺时针升压。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 4.5–40
+    unit: V
+    source: official
+    verified_at: null
+    note: LM2596 芯片本身耐到 40V，但模块上的电解电容多为 50V 耐压，留余量别贴着上限用
+  - key: vout
+    label: 输出电压
+    value: 1.23–37
+    unit: V
+    source: official
+    verified_at: null
+    note: 手动电位器调节，没有数字显示；带电压表版本是另一种板
+  - key: current
+    label: 输出电流
+    value: 2（连续，峰值 3）
+    unit: A
+    source: community
+    verified_at: null
+    note: 超过 2A 必须加散热片，芯片会明显发热
+  - key: efficiency
+    label: 效率
+    value: 约 80–90
+    unit: '%'
+    source: estimated
+    verified_at: null
+    note: 压差越大效率越低
+  - key: freq
+    label: 开关频率
+    value: 150
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: size
+    label: 外形
+    value: 43 × 21 × 14
+    source: estimated
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 位螺钉端子 ×2（IN+/IN-、OUT+/OUT-）
+    logic_voltage: 3.3
+    input_voltage:
+      - 4.5
+      - 40
+    five_v_tolerant: true
+    supply_current_ma:
+      typical: 2000
+    note: 输入端电容大，上电瞬间有冲击电流；给 ESP32 供电时输出端并 100µF 以上电容更稳。输入输出共地（非隔离）。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    note: 四角 M3 孔，可固定在底板上
+capabilities:
+  adjustable: true
+  isolation: false
+dimensions:
+  length: 43
+  width: 21
+  height: 14
+  weight: 12
+  bbox_tolerance: 5
+mechanical:
+  grade: approximate
+  source:
+    name: 零件档案里的长宽高（卖家页 / 资料标注）
+    note: 只做外形，长宽直接取 dimensions；板厚、圆角按这类模块的常见值给，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 43, width_mm: 21, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: unmeasured
+  mount_holes: []
+  pin_holes_source: not_applicable
+  caveat: "四角 Ø3 安装孔：前缘两个在实物照上清楚，后缘两个被蓝色接线端子挡住，孔心坐标没量，记为未采集。接线用的是 KF301 螺钉端子，不是排针，所以没有排针孔。外形 43×21、板厚 1.6 是资料/推定值。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: pcb
+      at:
+        - 0
+        - 0
+        - 0
+      size:
+        - 43
+        - 1.6
+        - 21
+      color:
+        - 0.12
+        - 0.2
+        - 0.42
+      metallic: 0.1
+      roughness: 0.6
+    - shape: box
+      name: term-in
+      at:
+        - -17
+        - 5
+        - 0
+      size:
+        - 8
+        - 8
+        - 9
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: term-out
+      at:
+        - 17
+        - 5
+        - 0
+      size:
+        - 8
+        - 8
+        - 9
+      color:
+        - 0.16
+        - 0.32
+        - 0.72
+      metallic: 0
+      roughness: 0.55
+    - shape: box
+      name: inductor
+      at:
+        - 3
+        - 4.8
+        - -4
+      size:
+        - 10
+        - 7
+        - 10
+      color:
+        - 0.72
+        - 0.5
+        - 0.18
+      metallic: 0.6
+      roughness: 0.4
+    - shape: cyl
+      name: cap-a
+      at:
+        - -7
+        - 6.4
+        - 5
+      r: 3.5
+      h: 10
+      axis: 'y'
+      color:
+        - 0.15
+        - 0.16
+        - 0.2
+      metallic: 0.5
+      roughness: 0.45
+      seg: 20
+    - shape: cyl
+      name: cap-b
+      at:
+        - 9
+        - 6.4
+        - 5
+      r: 3.5
+      h: 10
+      axis: 'y'
+      color:
+        - 0.15
+        - 0.16
+        - 0.2
+      metallic: 0.5
+      roughness: 0.45
+      seg: 20
+    - shape: box
+      name: pot
+      at:
+        - 1
+        - 3.4
+        - -6.5
+      size:
+        - 7
+        - 5
+        - 6
+      color:
+        - 0.2
+        - 0.36
+        - 0.78
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: chip
+      at:
+        - -11
+        - 2.6
+        - -5
+      size:
+        - 9
+        - 2.2
+        - 6
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0.3
+      roughness: 0.5
+  note: PCB + 两端端子 + 环形电感 + 两只电解电容 + 蓝色电位器 + 芯片。
+stock:
+  qty: 2
+  location: 元件盒 E-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 蓝色板正面：IN-/OUT- 丝印、两只 220µF 电容、电感与蓝色电位器
+  - view: side
+    file: 02-side.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 另一批次竖放，两端端子与电位器的相对位置更清楚
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 10
+  typical: 5
+  checked_at: null
+  note: 光板 ¥3–5；带 LED 电压表或数显的 ¥8–12。注意别买到固定输出（不可调）的那种。
+resources:
+  - type: datasheet
+    label: TI LM2596 官方数据手册
+    url: https://www.ti.com/lit/ds/symlink/lm2596.pdf
+    accessed_at: 2026-12-15
+    note: 输入 4.5–40V、输出 1.23–37V、3A、150kHz 都在这里；模块只是它的典型应用电路
+  - type: product
+    label: TI LM2596 产品页（SIMPLE SWITCHER 系列）
+    url: https://www.ti.com/product/LM2596
+    accessed_at: 2026-12-15

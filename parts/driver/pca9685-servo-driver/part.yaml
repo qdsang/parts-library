@@ -1,0 +1,192 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: driver-pca9685-servo-driver
+name: PCA9685 16 路舵机驱动板
+aliases: [PCA9685, 16 路舵机板, 舵机扩展板, 16 通道 PWM]
+category: driver
+subcategory: servo-driver
+tags: [I2C, 16 路, 12 位, 舵机, 级联]
+status: draft
+identity:
+  vendor: NXP（芯片）/ 多家载板
+  chip: PCA9685
+  series: PCA9685
+  note: 一颗芯片顶 16 路 PWM，主控只占 SDA/SCL 两根线；做多足机器人、云台、机械臂时不用再为引脚数发愁。
+specs:
+  - key: channels
+    label: 通道
+    value: 16 路 PWM
+    source: official
+    verified_at: null
+  - key: resolution
+    label: 分辨率
+    value: 12
+    unit: bit
+    source: official
+    verified_at: null
+    note: 4096 级，60Hz 下约 4µs 一档
+  - key: freq
+    label: PWM 频率
+    value: 40–1000
+    unit: Hz
+    source: official
+    verified_at: null
+    note: 舵机填 50Hz；调 LED 可以往上拉到 1kHz
+  - key: logic_v
+    label: 逻辑电压
+    value: 2.3–5.5
+    unit: V
+    source: official
+    verified_at: null
+    note: 3.3V 主控直接接，不用电平转换
+  - key: servo_v
+    label: 舵机电源 V+
+    value: 5–6
+    unit: V
+    source: community
+    verified_at: null
+    note: V+ 是独立输入，别拿主控 5V 直接喂 16 个舵机
+  - key: i2c_addr
+    label: I2C 地址
+    value: 0x40–0x7F
+    source: official
+    verified_at: null
+    note: 6 个地址焊盘，最多同总线挂 62 块（992 路）
+  - key: current
+    label: 单通道电流
+    value: '25'
+    unit: mA
+    source: official
+    verified_at: null
+    note: 这是芯片管脚能力，舵机信号只取极小电流；舵机功率走 V+ 和 GND
+interfaces:
+  electrical:
+    connector: 6P 控制排针（2.54）+ 4 组 3P 舵机口 + 2P 绿色端子
+    logic_voltage: 3.3
+    input_voltage: [5, 6]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 10
+      peak: 10000
+    note: 舵机电源从绿色端子进，和主控共地；16 个 SG90 同时动峰值能到 10A 级，电源要留余量。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 22
+    note: 板 62.5×25.4mm，四角各 1 个 M2 安装孔；舵机口一排 3 针 ×4 组
+capabilities:
+  pwm: true
+buses: [i2c]
+dimensions:
+  length: 62.5
+  width: 25.4
+  height: 12
+  weight: 12
+  bbox_tolerance: 1.5
+  note: 长宽按常见蓝板量（含排针不算高度）；高度取电解电容顶到板面
+mechanical:
+  grade: surveyed
+  source:
+    name: 实物俯视照（62.5×25.4mm 常见蓝板版式，透视折算）
+    note: 外形 62.5×25.4 为常见蓝板标注；四角安装孔、6 针控制口、4 组×4 路×3 排 48 个舵机脚孔、2 孔绿色电源端子均按实物照比例折算（photo，非卡尺直读），装夹具前卡尺复核
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 62.5, width_mm: 25.4, corner_r_mm: 2, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - { x: 3.5, y: 3.5, d: 2.2, label: M1, pos_source: photo }
+    - { x: 59, y: 3.5, d: 2.2, label: M2, pos_source: photo }
+    - { x: 3.5, y: 21.9, d: 2.2, label: M3, pos_source: photo }
+    - { x: 59, y: 21.9, d: 2.2, label: M4, pos_source: photo }
+  headers:
+    rows: 1
+    count: 6
+    pitch_mm: 2.54
+    along: z
+    first_x_mm: 2.2
+    first_z_mm: 6.35
+    single_side: a
+    housing: false
+    drill_d_mm: 1.0
+    drill_source: photo
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false, matched: 6/6 }
+    extra_groups:
+      - { id: servo1, rows: 3, count: 4, pitch_mm: 2.54, row_gap_mm: 2.54, along: x, first_x_mm: 7.0, first_y_mm: 19.86, drill_d_mm: 1.0, housing: false, source: photo }
+      - { id: servo2, rows: 3, count: 4, pitch_mm: 2.54, row_gap_mm: 2.54, along: x, first_x_mm: 19.0, first_y_mm: 19.86, drill_d_mm: 1.0, housing: false, source: photo }
+      - { id: servo3, rows: 3, count: 4, pitch_mm: 2.54, row_gap_mm: 2.54, along: x, first_x_mm: 35.0, first_y_mm: 19.86, drill_d_mm: 1.0, housing: false, source: photo }
+      - { id: servo4, rows: 3, count: 4, pitch_mm: 2.54, row_gap_mm: 2.54, along: x, first_x_mm: 47.0, first_y_mm: 19.86, drill_d_mm: 1.0, housing: false, source: photo }
+      - { id: power, rows: 1, count: 2, pitch_mm: 3.5, along: x, first_x_mm: 26.85, first_y_mm: 3.2, drill_d_mm: 1.5, housing: false, source: photo }
+  caveat: "62.5×25.4 蓝板，按控制口在顶端的竖向摆放：顶端 x≈2.2 一排 6 个控制口脚孔（从右→左 GND/OE/SCL/SDA/VCC/V+，图中从左→右为 V+/VCC/SDA/SCL/OE/GND，2.54 节距）；左侧沿板长 4 组舵机口，每组 4 路×3 排=12 孔（共 48 孔，2.54 节距；靠左外沿一排 GND、中间 +V、靠内一排 PWM）；右沿中部 2 个绿色电源端子孔（3.5 节距，x≈26.85/30.35）；四角 4 个 Ø2.2 安装孔。孔位由实物照折算，±1mm。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.13, 0.3, 0.6]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: chip
+      at: [-18, 1.7, -2]
+      size: [9, 1.1, 4.4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: cyl
+      name: cap
+      at: [12, 1.6, -4]
+      r: 4
+      h: 11
+      axis: y
+      color: [0.07, 0.07, 0.08]
+      metallic: 0.3
+      roughness: 0.45
+    - shape: box
+      name: term
+      at: [20, 1.6, -3]
+      size: [10, 8, 6]
+      color: [0.25, 0.62, 0.32]
+      metallic: 0.1
+      roughness: 0.6
+  note: 蓝色 16 路舵机板 + 芯片 + 电解电容 + 绿色电源端子；所有排针/端子塑壳都不画，只保留 54 个通孔（6 控制 + 48 舵机 + 2 电源）和 4 个安装孔，顶视可逐孔核对。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视正视：两端排针、四组红黄黑舵机口、绿色电源端子与大电解电容（原图带店铺 logo，故降为第二张）
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：可见丝印 VCC/OE/SCL/SDA/GND 与 I2C 地址焊盘
+price_summary:
+  currency: CNY
+  range: [7, 15]
+  typical: 10
+  checked_at: null
+  note: 经验区间：光板 ¥7–10，带舵机口焊好 ¥10–15。
+resources:
+  - type: datasheet
+    label: NXP PCA9685 数据手册
+    url: "https://www.nxp.com/products/power-management/lighting-driver-and-controller-ics/led-controllers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-controller:PCA9685"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: Adafruit PCA9685 舵机板教程（接线 + 库）
+    url: "https://learn.adafruit.com/16-channel-pwm-servo-driver"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

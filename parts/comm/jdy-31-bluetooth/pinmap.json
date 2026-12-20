@@ -1,0 +1,77 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "单排 6 针在一端，丝印朝上、天线朝另一端"
+  },
+  "board": {
+    "width_mm": 37.4,
+    "height_mm": 15.7,
+    "note": "6 针贴一端，天线占另一端约 8mm"
+  },
+  "verified": false,
+  "verified_note": "背面丝印顺序 STATE/RXD/TXD/GND/VCC/EN 是这批板通用的；有的批次把 STATE 与 EN 调换，AT 模式进不去时先查这两脚。",
+  "source_note": "引脚名依据实物背面丝印与集电 JDY-31 资料 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "state",
+      "silkscreen": "STATE",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "连接指示/配对脚"
+    },
+    {
+      "id": "rxd",
+      "silkscreen": "RXD",
+      "functions": [
+        "uart"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "接主控 TX"
+    },
+    {
+      "id": "txd",
+      "silkscreen": "TXD",
+      "functions": [
+        "uart"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "接主控 RX"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "3.6–6V"
+    },
+    {
+      "id": "en",
+      "silkscreen": "EN",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "高=AT 模式"
+    }
+  ]
+}

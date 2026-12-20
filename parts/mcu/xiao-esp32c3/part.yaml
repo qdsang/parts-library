@@ -1,0 +1,244 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-xiao-esp32c3
+name: Seeed XIAO ESP32C3
+aliases: [XIAO C3, XIAO ESP32-C3, Seeed 小板上 C3, XIAO ESP32C3]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, wifi, ble5, 超小, usb-c, 电池管理, 半孔]
+status: partial
+identity:
+  vendor: Seeed Studio 矽递
+  chip: ESP32-C3
+  series: ESP32-C3
+  note: 21×17.5mm，拇指大。带锂电池充电（BAT 焊盘）和深度睡眠 44µA 级别的低功耗，做可穿戴、小型传感器节点很顺手。代价是只有 11 个 IO。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-C3
+    source: official
+    verified_at: null
+    note: 封装内 4MB Flash
+  - key: cores
+    label: 核心
+    value: 单核 RISC-V
+    unit: 160MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: '400'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 2.4G + BLE 5
+    source: official
+    verified_at: null
+  - key: usb
+    label: USB
+    value: USB-C（原生 USB-Serial/JTAG）
+    source: official
+    verified_at: null
+  - key: gpio
+    label: GPIO
+    value: '11'
+    source: official
+    verified_at: null
+    note: 14 个焊盘里扣掉 5V/GND/3V3
+  - key: sleep
+    label: 深度睡眠
+    value: '44'
+    unit: µA
+    source: official
+    verified_at: null
+    note: 官方标称，实测受外围影响
+interfaces:
+  electrical:
+    connector: 14 个半孔焊盘 / 2.54 排针
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 25
+      wifi_tx_peak: 300
+    note: 5V 脚可直接灌 USB 5V 给板子和电池充电；BAT 焊盘接 3.7V 锂电，带充电管理。
+  mechanical:
+    mount: castellated
+    note: 21×17.5×3.5mm，半孔可贴板焊；两面都有焊盘，插面包板要自己焊针
+capabilities:
+  digital: [[D0–D10, 11 个]]
+  pwm: [[全部输出脚, LEDC 6 通道]]
+  analog: [[ADC1, D0–D3（GPIO2–5）]]
+buses:
+  i2c:
+    sda: GPIO6
+    scl: GPIO7
+    voltage: 3.3
+    note: D4=SDA / D5=SCL
+  uart:
+    rx: GPIO20
+    tx: GPIO21
+    voltage: 3.3
+    note: D7=RX / D6=TX
+  spi:
+    sck: GPIO8
+    miso: GPIO9
+    mosi: GPIO10
+    cs: null
+    note: D8=SCK / D9=MISO / D10=MOSI
+builtin:
+  - type: led
+    pin: GPIO10
+    note: 板载单色 LED（部分批次接 D10）
+  - type: button-boot
+    pin: GPIO9
+    note: B 键 / BOOT
+  - type: button-reset
+    pin: null
+    note: R 键
+  - type: charger
+    pin: null
+    note: 锂电充电管理，BAT 焊盘
+breakout:
+  exposed_count: 14
+  exposed: [5V, GND, 3V3, D10, D9, D8, D7, D6, D5, D4, D3, D2, D1, D0]
+  note: 一侧是电源+D10…D7，另一侧是 D6…D0。板背面丝印标了 USB/GND/3V3 与 D 编号，插线前看一眼背面最快。
+dimensions:
+  length: 21
+  width: 17.5
+  height: 3.5
+  weight: 2
+  bbox_tolerance: 1
+  note: 官方 21×17.5×3.5mm（不含排针）
+mechanical:
+  grade: surveyed
+  source:
+    name: 厂商 DXF XIAO-ESP32C3-DXF.zip（PCB 顶层 top.dxf）
+    url: "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO-ESP32C3-DXF.zip"
+    note: 板框由厂商 DXF 那条 94 点闭合环量得（20.95×17.78，圆角 R1.24 由环上弧推）；14 个半孔按同系列 XIAO S3 厂商 STEP 量测值套用（2.54 栅格、排距 15.24、距边 1.27、距 USB 端 2.92）
+    checked_at: 2026-12-20
+  outline: { shape: rounded_rect, length_mm: 20.95, width_mm: 17.78, corner_r_mm: 1.24, corner_r_source: derived }
+  thickness_mm: 1.25
+  thickness_source: derived
+  mount_holes: []
+  mount_holes_source: confirmed_none
+  headers:
+    axis: y
+    rows: 2
+    count: 7
+    pitch_mm: 2.54
+    first_x_mm: 2.92
+    first_y_mm: 1.27
+    row_gap_mm: 15.24
+    drill_d_mm: 1.0
+    render_pins: false
+    pins_shown_by_default: false
+    pin_height_mm: 8.5
+    drill_source: estimated
+    # 本板声明式几何把 USB-C 放在 -X 端（x=0=USB 端）；顶视 USB 朝上时左列 5V→D7、右列 D6→D0
+    pin_order: { side_a_row: high, side_a_reversed: false, side_b_reversed: false, matched: "14/14" }
+    headers_source: derived
+  caveat: "这块板没有安装孔：两侧是邮票半孔焊盘，板面四角无孔。板框 20.95×17.78 由厂商 DXF 直读（圆角 R1.24）；板厚 1.25 与 14 个半孔孔位按同系列 XIAO ESP32S3 厂商 STEP 实测值套用（2.54 栅格、排距 15.24、距边 1.27、首孔距 USB 端 2.92、孔径按 1.0 通孔记）。Seeed 未给 C3 的 STEP 直链，实物打样前建议复量一次。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    # shape: pcb → 由 mechanical 层生成（外框 + 14 个焊盘孔 + 铜环），尺寸取自 outline/thickness
+    - shape: pcb
+      name: pcb
+      at: [0, 0, 0]
+      size: [20.95, 1.25, 17.78]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: module
+      at: [1.5, 1.1, 0]
+      size: [9, 1, 9]
+      color: [0.55, 0.56, 0.58]
+      metallic: 0.7
+      roughness: 0.4
+    - shape: box
+      name: usb-c
+      at: [-8.8, 1.4, 0]
+      size: [4.4, 2.6, 7.6]
+      color: [0.16, 0.165, 0.18]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: usb-mouth
+      at: [-11.05, 1.4, 0]
+      size: [0.4, 1.3, 6]
+      color: [0.05, 0.05, 0.06]
+      metallic: 0
+      roughness: 0.9
+    - shape: box
+      name: btn-r
+      at: [3, 1.1, 6.6]
+      size: [3, 1, 3]
+      color: [0.15, 0.16, 0.17]
+      metallic: 0.2
+      roughness: 0.7
+    - shape: box
+      name: btn-b
+      at: [3, 1.1, -6.6]
+      size: [3, 1, 3]
+      color: [0.15, 0.16, 0.17]
+      metallic: 0.2
+      roughness: 0.7
+    - shape: box
+      name: bat-pad
+      at: [6, 0.7, 0]
+      size: [3, 0.4, 2]
+      color: [0.8, 0.65, 0.32]
+      metallic: 0.9
+      roughness: 0.35
+    - shape: box
+      name: pad-a
+      at: [0, 0.2, 8.3]
+      size: [18.5, 0.5, 1.3]
+      color: [0.8, 0.65, 0.32]
+      metallic: 0.9
+      roughness: 0.35
+    - shape: box
+      name: pad-b
+      at: [0, 0.2, -8.3]
+      size: [18.5, 0.5, 1.3]
+      color: [0.8, 0.65, 0.32]
+      metallic: 0.9
+      roughness: 0.35
+  note: 黑色小板 + 中间模组 + 顶端 USB-C + 两个按键 + 两侧金色焊盘，按 21×17.5 近似。
+stock:
+  qty: 3
+  location: 元件盒 A-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：USB-C 在顶端，中间 seeed studio 丝印，两侧各 7 个焊盘
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面：丝印直接标了 USB/GND/3V3 与 D0–D10、BAT 正负
+price_summary:
+  currency: CNY
+  range: [22, 42]
+  typical: 30
+  checked_at: null
+  note: 经验区间：官方 ¥30–38；克隆 ¥22–26（没充电管理或 Flash 缩水）。
+resources:
+  - type: doc
+    label: Seeed XIAO ESP32C3 官方 Wiki（引脚与电池说明）
+    url: "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

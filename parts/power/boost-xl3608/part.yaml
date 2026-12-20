@@ -1,0 +1,149 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: power-boost-xl3608
+name: XL3608 迷你升压模块（5/9/12V 可选）
+aliases: [XL3608, 2A 升压板, 5V 9V 12V 升压模块, mini 升压板]
+category: power
+subcategory: boost
+tags: [升压, 2.5-11.5V 输入, 5V 9V 12V, 2A, 焊盘选档]
+status: draft
+identity:
+  vendor: 芯龙（XLSEMI）/ 多家载板
+  chip: XL3608
+  series: XL3608
+  note: 名字里就有三档：5V / 9V / 12V，用焊锡短接背面焊盘挑一档，剩下 ADJ 脚还能微调。5V 升 12V 给电磁阀、给风扇都够。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 2.5–11.5
+    unit: V
+    source: official
+    verified_at: null
+  - key: vout
+    label: 输出电压
+    value: 5 / 9 / 12（焊盘选档）+ ADJ 可调
+    unit: V
+    source: official
+    verified_at: null
+    note: 出厂默认 5V 档；改档要动背面短接焊盘，改完先用万用表量
+  - key: current
+    label: 输出电流
+    value: 2
+    unit: A
+    source: official
+    verified_at: null
+    note: 标称 2A，实测过 1.5A 就开始烫；升 12V 时输入侧电流更大
+  - key: freq
+    label: 开关频率
+    value: 400
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 24×13×4
+    unit: mm
+    source: community
+    verified_at: null
+    note: 也有标 25×14 的版本，差在板边留白；装机按 25×14 留位更保险
+interfaces:
+  electrical:
+    connector: 4 个焊盘（VIN / GND / VOUT / GND）
+    logic_voltage: 3.3
+    input_voltage: [2.5, 11.5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 3
+      peak: 2000
+    note: 输入别超过 11.5V，超了芯片直接挂；两档之间是焊盘，不是跳线帽。
+  mechanical:
+    mount: pad
+    header_pitch: null
+    pin_count: 4
+    note: 4R7 电感是最高点，约 4mm；四角焊盘孔
+capabilities: {}
+dimensions:
+  length: 24
+  width: 13
+  height: 4
+  weight: 1.9
+  bbox_tolerance: 1.2
+  note: 24×13×4mm、1.9g 来自卖家标注；另有 25×14 版本
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标注 24 × 13 × 4 mm / 1.9g
+    note: 长宽高取标注值；板厚 1.0、四角焊盘孔按 M2 给，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 24, width_mm: 13 }
+  thickness_mm: 1
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 2, y: 2, d: 2 }
+    - { x: 21.8, y: 2, d: 2 }
+    - { x: 2, y: 11, d: 2 }
+    - { x: 21.8, y: 11, d: 2 }
+  caveat: "背面是选档焊盘（5V/9V/12V/ADJ），做壳要留背面开窗；电感高度 4mm 是最高点。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.09, 0.09, 0.1]
+      metallic: 0.3
+      roughness: 0.55
+    - shape: box
+      name: ind
+      at: [3.5, 2, 0]
+      size: [5, 3.4, 5]
+      color: [0.42, 0.43, 0.45]
+      metallic: 0.55
+      roughness: 0.45
+    - shape: box
+      name: ic
+      at: [-4, 0.9, 3.4]
+      size: [3, 1, 2.4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: box
+      name: diode
+      at: [2, 1.2, -3.6]
+      size: [3.2, 1.2, 1.8]
+      color: [0.12, 0.12, 0.13]
+      metallic: 0.3
+      roughness: 0.5
+  note: 黑板 + 4R7 灰色贴片电感 + XL3608 + 肖特基 + 四角焊盘，丝印 VIN/VOUT/GND/ADJ/5V/9V/12V。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 标 24×13×4mm / 1.9g，正面 4R7 电感与 5V/9V/12V/ADJ 丝印
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 25×14mm 标注版本，四角焊盘与 VIN/VOUT 位置更清楚
+price_summary:
+  currency: CNY
+  range: [0.7, 2]
+  typical: 1.4
+  checked_at: null
+  note: 经验区间：单只 ¥0.7–1.5（1688 报 ¥1.35–1.5），零售 ¥2 左右。
+resources:
+  - type: datasheet
+    label: XL3608 数据手册（芯龙）
+    url: "https://www.xlsemi.com/datasheet/XL3608%20datasheet.pdf"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

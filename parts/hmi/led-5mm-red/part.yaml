@@ -1,0 +1,187 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: hmi-led-5mm-red
+name: 5mm 红色 LED
+aliases:
+  - LED
+  - 红色 LED
+  - 5mm 发光二极管
+  - 直插 LED
+  - led 灯珠
+category: hmi
+subcategory: indicator
+tags:
+  - 2V
+  - 直插
+  - 2 脚
+  - 有极性
+  - 必须限流
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: 5mm 直插
+  note: 最基础的指示灯。红色 Vf 约 1.8–2.2V，蓝色/白色是 3.0–3.4V，限流电阻要按颜色重算。
+specs:
+  - key: vf
+    label: 正向压降
+    value: 1.8–2.2
+    unit: V
+    source: official
+    verified_at: null
+    note: 红色最低，蓝白最高
+  - key: if
+    label: 额定电流
+    value: 20
+    unit: mA
+    source: official
+    verified_at: null
+    note: 5mA 就已经很亮，20mA 是上限
+  - key: angle
+    label: 发光角度
+    value: 30
+    unit: °
+    source: community
+    verified_at: null
+  - key: polarity
+    label: 极性
+    value: 长脚 = 正极（阳极）
+    source: official
+    verified_at: null
+    note: 看灯内部：小金属片是正极，大碗是负极
+interfaces:
+  electrical:
+    connector: 2 脚直插（间距 2.54）
+    logic_voltage: 3.3
+    input_voltage:
+      - 1.8
+      - 2.2
+    five_v_tolerant: true
+    supply_current_ma:
+      peak: 20
+    note: 必须串限流电阻：3.3V 供电、红色 LED 用 100Ω 约 13mA；5V 用 220Ω 约 13mA。不串电阻直接接会瞬间烧掉或拉垮 IO。
+  mechanical:
+    mount: none
+    note: 5mm 圆头，面板开孔 5mm 直接卡进去
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 5, width_mm: 5, corner_r_mm: 2.5, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 5
+  width: 5
+  height: 8.6
+  weight: 0.3
+  bbox_tolerance: 0.5
+  note: 高度含引脚
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: cyl
+      name: body
+      at:
+        - 0
+        - 1
+        - 0
+      r: 2.5
+      h: 4.4
+      axis: 'y'
+      color:
+        - 0.75
+        - 0.12
+        - 0.12
+      metallic: 0.05
+      roughness: 0.25
+      seg: 28
+    - shape: cyl
+      name: dome
+      at:
+        - 0
+        - 3.9
+        - 0
+      r: 2.4
+      h: 1.4
+      axis: 'y'
+      color:
+        - 0.82
+        - 0.16
+        - 0.16
+      metallic: 0.05
+      roughness: 0.2
+      seg: 28
+    - shape: box
+      name: leg-p
+      at:
+        - 1.27
+        - -2.6
+        - 0
+      size:
+        - 0.5
+        - 2.8
+        - 0.5
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.3
+    - shape: box
+      name: leg-n
+      at:
+        - -1.27
+        - -3.1
+        - 0
+      size:
+        - 0.5
+        - 1.8
+        - 0.5
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.3
+  note: 红色圆柱 + 半球顶 + 一长一短两根脚（长脚正极）。
+stock:
+  qty: 0
+  location: 元件盒 F-3
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 红发红 5mm，长脚（A）/短脚（K）差异清晰
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 整包散装，透明封装内的支架形状看得到
+
+price_summary:
+  currency: CNY
+  range:
+    - 0.05
+    - 0.3
+  typical: 0.1
+  checked_at: null
+  note: 按包买，100 颗 ¥5 左右。
+resources:
+  - type: reference
+    label: analogWrite() 参考（PWM 调亮度 / 限流计算）
+    url: https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/
+    accessed_at: 2026-12-15
+    note: 红灯典型压降 1.8–2.2V，串 220Ω–1kΩ 再上 3.3/5V
+
+pinmap: pinmap.json

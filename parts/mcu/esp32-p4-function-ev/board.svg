@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 688" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <polygon class="pcb" points="714.0,630.0 730.0,614.0 730.0,54.0 714.0,38.0 42.0,38.0 26.0,54.0 26.0,450.0 42.0,466.0 54.0,466.0 70.0,482.0 70.0,614.0 86.0,630.0" fill="url(#pcbGrad)"/><polygon points="714.0,630.0 730.0,614.0 730.0,54.0 714.0,38.0 42.0,38.0 26.0,54.0 26.0,450.0 42.0,466.0 54.0,466.0 70.0,482.0 70.0,614.0 86.0,630.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  <g class="mount-hole" data-mount-hole="M1"><circle cx="701.8" cy="601.8" r="15.0" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.1"/><circle cx="701.8" cy="601.8" r="12.8" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M2"><circle cx="237.7" cy="601.8" r="15.0" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.1"/><circle cx="237.7" cy="601.8" r="12.8" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M3"><circle cx="701.8" cy="209.8" r="15.0" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.1"/><circle cx="701.8" cy="209.8" r="12.8" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M4"><circle cx="237.7" cy="209.8" r="15.0" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="1.1"/><circle cx="237.7" cy="209.8" r="12.8" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="pin" data-pin="5v"><circle class="pad-ring" cx="662.7" cy="612.1" r="6.6"/><circle class="pad-hole" cx="662.7" cy="612.1" r="3.6"/><circle class="pad-hit" cx="662.7" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="5v-2"><circle class="pad-ring" cx="642.4" cy="612.1" r="6.6"/><circle class="pad-hole" cx="642.4" cy="612.1" r="3.6"/><circle class="pad-hit" cx="642.4" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="622.1" cy="612.1" r="6.6"/><circle class="pad-hole" cx="622.1" cy="612.1" r="3.6"/><circle class="pad-hit" cx="622.1" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio37"><circle class="pad-ring" cx="601.8" cy="612.1" r="6.6"/><circle class="pad-hole" cx="601.8" cy="612.1" r="3.6"/><circle class="pad-hit" cx="601.8" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio38"><circle class="pad-ring" cx="581.4" cy="612.1" r="6.6"/><circle class="pad-hole" cx="581.4" cy="612.1" r="3.6"/><circle class="pad-hit" cx="581.4" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio22"><circle class="pad-ring" cx="561.1" cy="612.1" r="6.6"/><circle class="pad-hole" cx="561.1" cy="612.1" r="3.6"/><circle class="pad-hit" cx="561.1" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-2"><circle class="pad-ring" cx="540.8" cy="612.1" r="6.6"/><circle class="pad-hole" cx="540.8" cy="612.1" r="3.6"/><circle class="pad-hit" cx="540.8" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio5"><circle class="pad-ring" cx="520.5" cy="612.1" r="6.6"/><circle class="pad-hole" cx="520.5" cy="612.1" r="3.6"/><circle class="pad-hit" cx="520.5" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio4"><circle class="pad-ring" cx="500.2" cy="612.1" r="6.6"/><circle class="pad-hole" cx="500.2" cy="612.1" r="3.6"/><circle class="pad-hit" cx="500.2" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-3"><circle class="pad-ring" cx="479.8" cy="612.1" r="6.6"/><circle class="pad-hole" cx="479.8" cy="612.1" r="3.6"/><circle class="pad-hit" cx="479.8" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio1"><circle class="pad-ring" cx="459.5" cy="612.1" r="6.6"/><circle class="pad-hole" cx="459.5" cy="612.1" r="3.6"/><circle class="pad-hit" cx="459.5" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio36"><circle class="pad-ring" cx="439.2" cy="612.1" r="6.6"/><circle class="pad-hole" cx="439.2" cy="612.1" r="3.6"/><circle class="pad-hit" cx="439.2" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio32"><circle class="pad-ring" cx="418.9" cy="612.1" r="6.6"/><circle class="pad-hole" cx="418.9" cy="612.1" r="3.6"/><circle class="pad-hit" cx="418.9" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="nc-28"><circle class="pad-ring" cx="398.6" cy="612.1" r="6.6"/><circle class="pad-hole" cx="398.6" cy="612.1" r="3.6"/><circle class="pad-hit" cx="398.6" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-4"><circle class="pad-ring" cx="378.2" cy="612.1" r="6.6"/><circle class="pad-hole" cx="378.2" cy="612.1" r="3.6"/><circle class="pad-hit" cx="378.2" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio54"><circle class="pad-ring" cx="357.9" cy="612.1" r="6.6"/><circle class="pad-hole" cx="357.9" cy="612.1" r="3.6"/><circle class="pad-hit" cx="357.9" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-5"><circle class="pad-ring" cx="337.6" cy="612.1" r="6.6"/><circle class="pad-hole" cx="337.6" cy="612.1" r="3.6"/><circle class="pad-hit" cx="337.6" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio46"><circle class="pad-ring" cx="317.3" cy="612.1" r="6.6"/><circle class="pad-hole" cx="317.3" cy="612.1" r="3.6"/><circle class="pad-hit" cx="317.3" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio27"><circle class="pad-ring" cx="297.0" cy="612.1" r="6.6"/><circle class="pad-hole" cx="297.0" cy="612.1" r="3.6"/><circle class="pad-hit" cx="297.0" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio45"><circle class="pad-ring" cx="276.6" cy="612.1" r="6.6"/><circle class="pad-hole" cx="276.6" cy="612.1" r="3.6"/><circle class="pad-hit" cx="276.6" cy="612.1" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="3v3"><circle class="pad-ring" cx="662.7" cy="591.8" r="6.6"/><circle class="pad-hole" cx="662.7" cy="591.8" r="3.6"/><circle class="pad-hit" cx="662.7" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio7"><circle class="pad-ring" cx="642.4" cy="591.8" r="6.6"/><circle class="pad-hole" cx="642.4" cy="591.8" r="3.6"/><circle class="pad-hit" cx="642.4" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio8"><circle class="pad-ring" cx="622.1" cy="591.8" r="6.6"/><circle class="pad-hole" cx="622.1" cy="591.8" r="3.6"/><circle class="pad-hit" cx="622.1" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio23"><circle class="pad-ring" cx="601.8" cy="591.8" r="6.6"/><circle class="pad-hole" cx="601.8" cy="591.8" r="3.6"/><circle class="pad-hit" cx="601.8" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-6"><circle class="pad-ring" cx="581.4" cy="591.8" r="6.6"/><circle class="pad-hole" cx="581.4" cy="591.8" r="3.6"/><circle class="pad-hit" cx="581.4" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio21"><circle class="pad-ring" cx="561.1" cy="591.8" r="6.6"/><circle class="pad-hole" cx="561.1" cy="591.8" r="3.6"/><circle class="pad-hit" cx="561.1" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio20"><circle class="pad-ring" cx="540.8" cy="591.8" r="6.6"/><circle class="pad-hole" cx="540.8" cy="591.8" r="3.6"/><circle class="pad-hit" cx="540.8" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio6"><circle class="pad-ring" cx="520.5" cy="591.8" r="6.6"/><circle class="pad-hole" cx="520.5" cy="591.8" r="3.6"/><circle class="pad-hit" cx="520.5" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="3v3-2"><circle class="pad-ring" cx="500.2" cy="591.8" r="6.6"/><circle class="pad-hole" cx="500.2" cy="591.8" r="3.6"/><circle class="pad-hit" cx="500.2" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio3"><circle class="pad-ring" cx="479.8" cy="591.8" r="6.6"/><circle class="pad-hole" cx="479.8" cy="591.8" r="3.6"/><circle class="pad-hit" cx="479.8" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio2"><circle class="pad-ring" cx="459.5" cy="591.8" r="6.6"/><circle class="pad-hole" cx="459.5" cy="591.8" r="3.6"/><circle class="pad-hit" cx="459.5" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio0"><circle class="pad-ring" cx="439.2" cy="591.8" r="6.6"/><circle class="pad-hole" cx="439.2" cy="591.8" r="3.6"/><circle class="pad-hit" cx="439.2" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-7"><circle class="pad-ring" cx="418.9" cy="591.8" r="6.6"/><circle class="pad-hole" cx="418.9" cy="591.8" r="3.6"/><circle class="pad-hit" cx="418.9" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="nc-27"><circle class="pad-ring" cx="398.6" cy="591.8" r="6.6"/><circle class="pad-hole" cx="398.6" cy="591.8" r="3.6"/><circle class="pad-hit" cx="398.6" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio33"><circle class="pad-ring" cx="378.2" cy="591.8" r="6.6"/><circle class="pad-hole" cx="378.2" cy="591.8" r="3.6"/><circle class="pad-hit" cx="378.2" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio26"><circle class="pad-ring" cx="357.9" cy="591.8" r="6.6"/><circle class="pad-hole" cx="357.9" cy="591.8" r="3.6"/><circle class="pad-hit" cx="357.9" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio48"><circle class="pad-ring" cx="337.6" cy="591.8" r="6.6"/><circle class="pad-hole" cx="337.6" cy="591.8" r="3.6"/><circle class="pad-hit" cx="337.6" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio53"><circle class="pad-ring" cx="317.3" cy="591.8" r="6.6"/><circle class="pad-hole" cx="317.3" cy="591.8" r="3.6"/><circle class="pad-hit" cx="317.3" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gpio47"><circle class="pad-ring" cx="297.0" cy="591.8" r="6.6"/><circle class="pad-hole" cx="297.0" cy="591.8" r="3.6"/><circle class="pad-hit" cx="297.0" cy="591.8" r="11.6" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-8"><circle class="pad-ring" cx="276.6" cy="591.8" r="6.6"/><circle class="pad-hole" cx="276.6" cy="591.8" r="3.6"/><circle class="pad-hit" cx="276.6" cy="591.8" r="11.6" fill="transparent"/></g>
+  <text class="pad-label pad-label-in" x="662.7" y="587.5" text-anchor="middle" style="font-size:9.2px">5V</text>
+  <text class="pad-label pad-label-in" x="642.4" y="587.5" text-anchor="middle" style="font-size:9.2px">5V</text>
+  <text class="pad-label pad-label-in" x="622.1" y="587.5" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="601.8" y="587.5" text-anchor="middle" style="font-size:9.2px">37</text>
+  <text class="pad-label pad-label-in" x="581.4" y="587.5" text-anchor="middle" style="font-size:9.2px">38</text>
+  <text class="pad-label pad-label-in" x="561.1" y="587.5" text-anchor="middle" style="font-size:9.2px">22</text>
+  <text class="pad-label pad-label-in" x="540.8" y="587.5" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="520.5" y="587.5" text-anchor="middle" style="font-size:9.2px">5</text><text class="pad-gpio pad-gpio-in" x="520.5" y="575.5" text-anchor="middle" style="font-size:8.4px">GPIO5</text>
+  <text class="pad-label pad-label-in" x="500.2" y="587.5" text-anchor="middle" style="font-size:9.2px">4</text><text class="pad-gpio pad-gpio-in" x="500.2" y="575.5" text-anchor="middle" style="font-size:8.4px">GPIO4</text>
+  <text class="pad-label pad-label-in" x="479.8" y="587.5" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="459.5" y="587.5" text-anchor="middle" style="font-size:9.2px">NC(1)</text><text class="pad-gpio pad-gpio-in" x="459.5" y="575.5" text-anchor="middle" style="font-size:8.4px">GPIO1</text>
+  <text class="pad-label pad-label-in" x="439.2" y="587.5" text-anchor="middle" style="font-size:9.2px">36</text>
+  <text class="pad-label pad-label-in" x="418.9" y="587.5" text-anchor="middle" style="font-size:9.2px">32</text>
+  <text class="pad-label pad-label-in" x="398.6" y="587.5" text-anchor="middle" style="font-size:9.2px">NC</text><text class="pad-gpio pad-gpio-in" x="398.6" y="575.5" text-anchor="middle" style="font-size:8.4px">未连接</text>
+  <text class="pad-label pad-label-in" x="378.2" y="587.5" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="357.9" y="587.5" text-anchor="middle" style="font-size:9.2px">54</text>
+  <text class="pad-label pad-label-in" x="337.6" y="587.5" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="317.3" y="587.5" text-anchor="middle" style="font-size:9.2px">46</text>
+  <text class="pad-label pad-label-in" x="297.0" y="587.5" text-anchor="middle" style="font-size:9.2px">27</text>
+  <text class="pad-label pad-label-in" x="276.6" y="587.5" text-anchor="middle" style="font-size:9.2px">NC(45)</text>
+  <text class="pad-label pad-label-in" x="662.7" y="567.2" text-anchor="middle" style="font-size:9.2px">3V3</text>
+  <text class="pad-label pad-label-in" x="642.4" y="567.2" text-anchor="middle" style="font-size:9.2px">7</text><text class="pad-gpio pad-gpio-in" x="642.4" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO7</text>
+  <text class="pad-label pad-label-in" x="622.1" y="567.2" text-anchor="middle" style="font-size:9.2px">8</text><text class="pad-gpio pad-gpio-in" x="622.1" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO8</text>
+  <text class="pad-label pad-label-in" x="601.8" y="567.2" text-anchor="middle" style="font-size:9.2px">23</text>
+  <text class="pad-label pad-label-in" x="581.4" y="567.2" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="561.1" y="567.2" text-anchor="middle" style="font-size:9.2px">21</text>
+  <text class="pad-label pad-label-in" x="540.8" y="567.2" text-anchor="middle" style="font-size:9.2px">20</text>
+  <text class="pad-label pad-label-in" x="520.5" y="567.2" text-anchor="middle" style="font-size:9.2px">6</text><text class="pad-gpio pad-gpio-in" x="520.5" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO6</text>
+  <text class="pad-label pad-label-in" x="500.2" y="567.2" text-anchor="middle" style="font-size:9.2px">3V3</text>
+  <text class="pad-label pad-label-in" x="479.8" y="567.2" text-anchor="middle" style="font-size:9.2px">3</text><text class="pad-gpio pad-gpio-in" x="479.8" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO3</text>
+  <text class="pad-label pad-label-in" x="459.5" y="567.2" text-anchor="middle" style="font-size:9.2px">2</text><text class="pad-gpio pad-gpio-in" x="459.5" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO2</text>
+  <text class="pad-label pad-label-in" x="439.2" y="567.2" text-anchor="middle" style="font-size:9.2px">NC(0)</text><text class="pad-gpio pad-gpio-in" x="439.2" y="555.2" text-anchor="middle" style="font-size:8.4px">GPIO0</text>
+  <text class="pad-label pad-label-in" x="418.9" y="567.2" text-anchor="middle" style="font-size:9.2px">GND</text>
+  <text class="pad-label pad-label-in" x="398.6" y="567.2" text-anchor="middle" style="font-size:9.2px">NC</text><text class="pad-gpio pad-gpio-in" x="398.6" y="555.2" text-anchor="middle" style="font-size:8.4px">未连接</text>
+  <text class="pad-label pad-label-in" x="378.2" y="567.2" text-anchor="middle" style="font-size:9.2px">33</text>
+  <text class="pad-label pad-label-in" x="357.9" y="567.2" text-anchor="middle" style="font-size:9.2px">26</text>
+  <text class="pad-label pad-label-in" x="337.6" y="567.2" text-anchor="middle" style="font-size:9.2px">48</text>
+  <text class="pad-label pad-label-in" x="317.3" y="567.2" text-anchor="middle" style="font-size:9.2px">53</text>
+  <text class="pad-label pad-label-in" x="297.0" y="567.2" text-anchor="middle" style="font-size:9.2px">47</text>
+  <text class="pad-label pad-label-in" x="276.6" y="567.2" text-anchor="middle" style="font-size:9.2px">GND</text>
+  
+  
+
+  <text class="edge-note" x="378" y="18" text-anchor="middle">↑ USB-C / USB-A 端（x=0）</text>
+  <text class="edge-note" x="378" y="648.0" text-anchor="middle">↓ 2×20 排针 J1 端</text>
+  
+  <text class="note" x="378" y="660" text-anchor="middle">俯视 · 元件面朝上 · 板框 74 × 88 mm</text>
+  <text class="note" x="378" y="676" text-anchor="middle">孔位/排针按机械数据：乐鑫官方 ESP32-P4-Function-EV-Board v1.5.2 尺寸图 PDF + 用户指南 J1 表 + v1.4 DXF</text>
+</svg>

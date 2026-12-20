@@ -1,0 +1,255 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-esp32-p4-function-ev
+name: ESP32-P4-Function-EV-Board
+aliases: [ESP32-P4 EV 板, P4 功能评估板, ESP32-P4-Function-EV]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, 多媒体, mipi, 以太网, 无wifi, 评估板, H.264]
+status: draft
+identity:
+  vendor: Espressif 乐鑫
+  chip: ESP32-P4
+  series: ESP32-P4
+  note: P4 本身不带无线，板载一颗 ESP32-C6-MINI-1 通过 SDIO 给整板提供 WiFi 6 / BLE。板子是大尺寸多媒体评估板：MIPI-DSI 屏接口、MIPI-CSI 摄像头、以太网 PHY、音频 codec，可以把 7 寸屏直接架上去。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-P4
+    source: official
+    verified_at: null
+    note: 双核 RISC-V HP + 单核 LP
+  - key: cores
+    label: 核心
+    value: 双核 RISC-V
+    unit: 400MHz
+    source: official
+    verified_at: null
+  - key: psram
+    label: PSRAM
+    value: 最大 32
+    unit: MB
+    source: official
+    verified_at: null
+    note: 板上实配看版本，常见 16MB
+  - key: wifi
+    label: 无线
+    value: 板载 C6 模组提供 WiFi 6 + BLE 5
+    source: official
+    verified_at: null
+    note: P4 芯片自身无射频，靠 SDIO 挂在 C6 上
+  - key: video
+    label: 视频
+    value: H.264 编码器 + JPEG
+    source: official
+    verified_at: null
+    note: 官方例程可做 1080p30 编码
+  - key: eth
+    label: 以太网
+    value: 10/100M（IP101GR PHY）
+    source: official
+    verified_at: null
+  - key: usb
+    label: USB
+    value: USB 2.0 HS + FS + Serial/JTAG + Type-A
+    source: official
+    verified_at: null
+    note: 板上共 3 个 Type-C + 1 个 Type-A
+interfaces:
+  electrical:
+    connector: 2×20 排针 J1（2.54mm，v1.5.2 引出脚表见 pinmap）
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 180
+      peak: 900
+    note: 带屏和摄像头时峰值电流接近 1A，别用劣质 USB-C 线供电；板上 OFF/ON 拨杆是总电源开关。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3.2
+    note: "板上 4 个 M3 安装孔（尺寸图外环 Ø5.2），坐标已按官方尺寸图录入 mechanical.mount_holes"
+mechanical:
+  grade: surveyed
+  source:
+    name: 乐鑫官方 ESP32-P4-Function-EV-Board v1.5.2 尺寸图 PDF + 用户指南 J1 表 + v1.4 DXF
+    url: "https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-dimensions.pdf"
+    note: 板框是官方 DXF 闭合多边形（与 82.50/74.00/88.00/53.50 尺寸一致）；J1 2×20 排针孔、4 个安装孔按官方尺寸图 PDF 量取；为统一「USB-C 朝上（x=0）」，已把板框/孔位/元件整体从横向 88×74 转成竖向 74×88（x'=旧 y，y'=旧 x，与实拍旋转 180° 后一致）
+    checked_at: 2026-12-20
+  outline:
+    shape: polygon
+    length_mm: 74.00
+    width_mm: 88.00
+    # 原点在板左下角、Y 朝上。为统一 USB-C 朝上，把原 88×74 板框按 (x',y')=(旧 y,旧 x) 转成 74×88；
+    # 2mm 倒角仍是 45° 斜边而不是圆角——圆角矩形会把这块板画错 120mm²
+    points:
+      - [74, 2]
+      - [72, 0]
+      - [2, 0]
+      - [0, 2]
+      - [0, 86]
+      - [2, 88]
+      - [51.5, 88]
+      - [53.5, 86]
+      - [53.5, 84.5]
+      - [55.5, 82.5]
+      - [72, 82.5]
+      - [74, 80.5]
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: drawing
+  mount_holes:
+    - { x: 70.48, y: 3.53, d: 3.2, label: M1, pos_source: drawing }
+    - { x: 70.48, y: 61.54, d: 3.2, label: M2, pos_source: drawing }
+    - { x: 21.48, y: 3.53, d: 3.2, label: M3, pos_source: drawing }
+    - { x: 21.48, y: 61.54, d: 3.2, label: M4, pos_source: drawing }
+  headers:
+    along: z
+    rows: 2
+    count: 20
+    pitch_mm: 2.54
+    first_z_mm: 8.41
+    row_gap_mm: 2.54
+    group_offset_mm: 33.49
+    drill_d_mm: 1
+    drill_source: drawing
+    source: drawing
+    render_pins: true
+    pins_shown_by_default: false
+    note: USB-C 端为 x=0（板顶）；J1 位于 x≈69.22/71.76（靠板底），沿板宽方向排 20 脚、跨 48.26mm，首脚距板右 8.41；偶脚为靠底一排在 x=71.76，奇脚为靠内一排 x=69.22
+    pin_order: { side_a_row: high, side_a_reversed: false, side_b_reversed: false, matched: "40/40" }
+  caveat: "板框为 CAD 级并按 USB-C 朝上统一转成 74×88；J1 孔与 4 个安装孔位置按官方尺寸图 200dpi 图面量取后随板框一起旋转（安装孔外环 Ø5.2，按 M3 过孔 Ø3.2 记；J1 首孔距板右 8.41、两排 x=69.22/71.76）。板厚 1.6 为推定；J1 脚表按 v1.5.2（已移除 IO24/25）。"
+pinmap: pinmap.json
+dimensions:
+  length: 74
+  width: 88
+  height: 15.1
+  weight: 95
+  bbox_tolerance: 1
+  note: 74.00×88.00（按 USB-C 朝上统一朝向后的长×宽；原始横向标称 88.00×74.00）是厂商尺寸图与 PCB 布局图双重确认的板框；高度由板上最高的 RJ45 决定（板 1.6 + 座 13.5），裸板本身只有 1.6，J1 排针另算 8.5
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      at: [0, 0, 0]
+      color: [0.055, 0.06, 0.075]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: header-j1a
+      at: [34.76, 1.6, -11.46]
+      size: [2.4, 2.4, 50.8]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.85
+    - shape: box
+      name: header-j1b
+      at: [32.22, 1.6, -11.46]
+      size: [2.4, 2.4, 50.8]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.85
+    - shape: box
+      name: ant1-module
+      at: [22, 2.4, 26]
+      size: [16.6, 3.1, 13.2]
+      color: [0.72, 0.73, 0.75]
+      metallic: 0.85
+      roughness: 0.35
+    - shape: box
+      name: ant2-pcb
+      at: [24, 1.85, 35]
+      size: [15, 0.5, 9]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.2
+      roughness: 0.7
+    - shape: box
+      name: p4-chip
+      at: [7, 1.2, -14]
+      size: [12, 1.2, 12]
+      color: [0.07, 0.07, 0.08]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: mipi-dsi
+      at: [16, 1.6, -42]
+      size: [22, 3, 4]
+      color: [0.8, 0.65, 0.32]
+      metallic: 0.9
+      roughness: 0.4
+    - shape: box
+      name: mipi-csi
+      at: [-12, 1.6, -42]
+      size: [18, 3, 4]
+      color: [0.8, 0.65, 0.32]
+      metallic: 0.9
+      roughness: 0.4
+    - shape: box
+      name: usb-c-otg
+      at: [-31, 2.2, -24]
+      size: [7.4, 3.2, 8.9]
+      color: [0.16, 0.165, 0.18]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: usb-c-uart
+      at: [-31, 2.2, 4]
+      size: [7.4, 3.2, 8.9]
+      color: [0.16, 0.165, 0.18]
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: power-in
+      at: [-31, 2.2, -12]
+      size: [7.4, 3.2, 8.9]
+      color: [0.72, 0.73, 0.75]
+      metallic: 0.95
+      roughness: 0.3
+    - shape: box
+      name: rj45
+      at: [-24, 7.5, 28]
+      size: [16, 13.5, 21]
+      color: [0.72, 0.73, 0.75]
+      metallic: 0.9
+      roughness: 0.35
+    - shape: box
+      name: power-switch
+      at: [4, 1.8, -8]
+      size: [5, 1.6, 8]
+      color: [0.2, 0.2, 0.21]
+      metallic: 0.3
+      roughness: 0.6
+  note: 板框是 CAD 精确的多边形（按 USB-C 朝上统一后 74×88，倒角结构随板框一起旋转），元件位置按尺寸图与布局图的比例摆并随板框整体重排（USB-C/USB-A 在板顶），只保证"大概在那个位置"，别拿元件去量工装。J1 排针按图上两排的走向画了两条塑胶条，孔位没录入。
+stock:
+  qty: 0
+  location: 未入库
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：USB-C 与 USB-A 在顶端、底部 2×20 排针、左侧 C6 模组与 RJ45（已统一 USB 朝上）
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角：左侧 MIPI-DSI / MIPI-CSI 两个排线座与 4 个铜柱孔
+price_summary:
+  currency: CNY
+  range: [420, 780]
+  typical: 620
+  checked_at: null
+  note: 经验区间：单板 ¥420–520；带 7 寸触摸屏 + 摄像头 + 亚克力件的套件 ¥650–780。
+resources:
+  - type: doc
+    label: ESP32-P4-Function-EV-Board 用户指南（含 J1 引脚表与原理图）
+    url: "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html"
+    accessed_at: 2026-12-15

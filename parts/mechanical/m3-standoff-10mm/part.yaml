@@ -1,0 +1,139 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mechanical-m3-standoff-10mm
+name: M3 六角铜柱 10mm
+aliases:
+  - 铜柱
+  - M3 铜柱
+  - 隔离柱
+  - 六角柱
+  - standoff
+category: mechanical
+subcategory: fastener
+tags:
+  - M3
+  - 固定
+  - 铜
+  - 10mm
+  - 易耗
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: M3
+  note: 把两块板隔开固定的标准件。买的时候注意是"单通"（两端都是内螺纹）还是"双通"（一端外螺纹），配螺丝的方式不同。
+specs:
+  - key: thread
+    label: 螺纹
+    value: M3（内螺纹 ×2）
+    source: official
+    verified_at: null
+  - key: length
+    label: 柱长
+    value: 10
+    unit: mm
+    source: measured
+    verified_at: null
+    note: 最常用的规格，5mm 和 15mm 也常备
+  - key: across
+    label: 对边距
+    value: 5.5
+    unit: mm
+    source: official
+    verified_at: null
+  - key: material
+    label: 材质
+    value: 黄铜镀镍
+    source: community
+    verified_at: null
+  - key: screw
+    label: 配套螺丝
+    value: M3 × 6 或 M3 × 8
+    source: community
+    verified_at: null
+    note: 螺丝穿过 3mm 厚的板后,至少要吃到 3–4mm 螺纹
+interfaces:
+  electrical:
+    connector: null
+    logic_voltage: 0
+    input_voltage:
+      - 0
+      - 0
+    note: 金属件，会导电。板子背面有裸露焊点时记得加绝缘垫片。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 3
+    hole_pitch: null
+    note: 两端 M3 内螺纹，配 M3 螺丝使用
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 5.5, width_mm: 5.5, corner_r_mm: 2.75, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 5.5
+  width: 5.5
+  height: 10
+  weight: 2
+  bbox_tolerance: 0.8
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: cyl
+      name: body
+      at:
+        - 0
+        - 0
+        - 0
+      r: 2.75
+      h: 10
+      axis: 'y'
+      color:
+        - 0.72
+        - 0.62
+        - 0.38
+      metallic: 0.9
+      roughness: 0.35
+      seg: 28
+  note: 模型用圆柱近似六角柱（六角需要单独旋转相位，先不做）。
+stock:
+  qty: 20
+  location: 元件盒 I-2
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: M3*10+6 单头铜柱两只，螺纹段与柱体分明
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 多规格并排，10mm 柱高在序列里的位置好对照
+
+price_summary:
+  currency: CNY
+  range:
+    - 0.2
+    - 0.6
+  typical: 0.3
+  checked_at: null
+  note: 按包买：100 颗 ¥20–30，含螺丝的套装更划算。
+resources:
+  - type: vendor
+    label: M3*10+6 六角铜柱商品规格页
+    url: https://m.suning.com/product/0010353489/000000012430992330.html
+    accessed_at: 2026-12-15
+    note: 标称值就来自这类页面；同一"10mm"可能指柱高也可能指总长，看图纸确认
+

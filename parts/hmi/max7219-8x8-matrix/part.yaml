@@ -1,0 +1,134 @@
+id: hmi-max7219-8x8-matrix
+name: MAX7219 8×8 点阵模块
+aliases: [MAX7219, 8x8 点阵, LED 点阵模块, 点阵屏]
+category: hmi
+subcategory: led-matrix
+tags: [8x8, MAX7219, 级联, 5V, SPI]
+status: draft
+identity:
+  vendor: 多家通用
+  chip: MAX7219
+  series: null
+  note: 一块 32mm 见方的小屏，5 根线就能画图案；侧面有 IN/OUT 排针，几块一串就是滚动字幕。
+specs:
+  - key: matrix
+    label: 点阵
+    value: 8×8 共阴，3mm LED
+    source: official
+    verified_at: null
+  - key: supply
+    label: 供电
+    value: 5
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 电流
+    value: 330（全亮上限）
+    unit: mA
+    source: community
+    verified_at: null
+  - key: cascade
+    label: 级联
+    value: 支持多块串接（DOUT → 下一块 DIN）
+    source: official
+    verified_at: null
+  - key: size
+    label: 模块尺寸
+    value: 32×32×13
+    unit: mm
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 5 针排针 ×2（IN / OUT）
+    logic_voltage: 5
+    input_voltage: [5, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 5
+      peak: 330
+    note: 3.3V 逻辑也能推，但 5V 供电时 DIN 高电平要够；串电阻可调亮度。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 5
+    note: 5 针 2.54 排在底边，IN 在左、OUT 在右
+capabilities: {}
+dimensions:
+  length: 32
+  width: 32
+  height: 13
+  weight: 12.1
+  bbox_tolerance: 1
+  note: 32×32mm 是点阵块，含底板与排针高 13mm；12.1g 来自卖家标注
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标 32 × 32 × 13 mm / 12.1g
+    note: 长宽高取标注值；排针位置按实物图比例估
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 32, width_mm: 32 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  headers:
+    rows: 1
+    count: 5
+    pitch_mm: 2.54
+    first_x_mm: 6
+    first_y_mm: 1.2
+    drill_d_mm: 1.0
+    render_pins: true
+    pins_shown_by_default: false
+    single_side: a
+    note: IN 侧 5 针在底边，OUT 侧另 5 针同排，建模只画 IN 这一组
+    pin_order: { side_a_row: low, side_a_reversed: false, matched: "5/5" }
+  mount_holes_source: unmeasured
+  mount_holes: []
+  caveat: "安装孔还没定：这块 32×32 的点阵板实物照只有 200×200，四角看不清孔，屏又占满板面。这类模块常见四角各一个 Ø2～3 孔、孔心贴边 2mm 左右，但没实物就不填坐标——上工装前请量一下四角。外形 32×32×13 为卖家标注值。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 底板 + 8×8 点阵块；点阵面用深色块示意。
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.06, 0.12, 0.3]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: box
+      name: matrix
+      at: [0, 4.5, 0]
+      size: [32, 8, 32]
+      color: [0.07, 0.07, 0.08]
+      metallic: 0.1
+      roughness: 0.85
+    - shape: box
+      name: ledface
+      at: [0, 8.6, 0]
+      size: [30, 0.4, 30]
+      color: [0.18, 0.02, 0.02]
+      metallic: 0.1
+      roughness: 0.6
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 32/32/13mm 与 12.1g
+price_summary:
+  currency: CNY
+  range: [6, 12]
+  typical: 8
+  checked_at: null
+  note: 经验区间：单块 ¥6–10，4 块级联套件 ¥15–25。
+resources: []
+pinmap: pinmap.json

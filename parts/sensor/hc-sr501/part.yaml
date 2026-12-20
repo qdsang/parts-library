@@ -1,0 +1,248 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-hc-sr501
+name: HC-SR501 人体红外感应模块（PIR）
+aliases: [HC-SR501, PIR 模块, 人体感应, 热释电模块]
+category: sensor
+subcategory: motion
+tags: [5V, 数字, 人体感应, 7m, 可调延时]
+status: draft
+identity:
+  vendor: 多家
+  chip: BISS0001 + LHI778 探头
+  series: HC-SR
+  note: "只判断\"有人动\"，不能测距离和人数。装的时候避开热源和阳光直射，否则会一直触发。"
+specs:
+  - key: voltage
+    label: 工作电压
+    value: 4.5–20
+    unit: V
+    source: community
+    verified_at: null
+  - key: range
+    label: 感应距离
+    value: ≤7
+    unit: m
+    source: community
+    verified_at: null
+    note: 实际受环境温度影响，夏天明显变短
+  - key: angle
+    label: 感应角度
+    value: '110'
+    unit: °
+    source: community
+    verified_at: null
+  - key: delay
+    label: 输出延时
+    value: 5–300
+    unit: s
+    source: community
+    verified_at: null
+    note: 板上蓝色电位器调节，顺时针变长
+  - key: trigger
+    label: 触发方式
+    value: 可重复 / 不可重复（跳帽）
+    source: community
+    verified_at: null
+  - key: out
+    label: 输出电平
+    value: 3.3V 高电平
+    source: community
+    verified_at: null
+    note: 多数板输出 3.3V，5V 主控读没问题；个别批次输出接近 5V，接 3.3V 主控前量一下
+interfaces:
+  electrical:
+    connector: 3 脚排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [4.5, 20]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0.05
+      peak: 1.5
+    note: 上电有 30–60 秒初始化时间，这段时间会乱触发，属正常。
+  mechanical:
+    mount: screw
+    mount_hole_dia: 2.5
+    note: 板 32×24mm，四角 Ø2.5 孔；排针与电位器在背面两条长边，半球罩朝外
+capabilities: {}
+dimensions:
+  length: 32
+  width: 24
+  height: 25
+  weight: 6
+  bbox_tolerance: 2
+  note: 高度含半球罩；板本身厚 1.6mm
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rounded_rect
+    length_mm: 32
+    width_mm: 24
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 2.5
+      "y": 2.5
+      d: 2.5
+      label: M1
+      pos_source: photo
+    - x: 29.5
+      "y": 2.5
+      d: 2.5
+      label: M2
+      pos_source: photo
+    - x: 29.5
+      "y": 21.5
+      d: 2.5
+      label: M3
+      pos_source: photo
+    - x: 2.5
+      "y": 21.5
+      d: 2.5
+      label: M4
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    first_y_mm: 21.5
+    first_x_mm: 13.46
+    single_side: b
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_b_reversed: false
+      matched: 3/3
+  caveat: HC-SR501 32×24：排针在背面的一条长边中部（不是短边），3 针沿长边排，从背面看 VCC/OUT/GND；两个电位器在对面长边；四角 4 个 Ø2.5 孔（距边 2.5mm）。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.08
+        - 0.35
+        - 0.2
+      metallic: 0.2
+      roughness: 0.6
+    - shape: cyl
+      name: dome
+      at:
+        - 0
+        - 10.8
+        - 0
+      r: 11.5
+      h: 20
+      color:
+        - 0.94
+        - 0.95
+        - 0.96
+      metallic: 0.05
+      roughness: 0.35
+    - shape: cyl
+      name: lens
+      at:
+        - 0
+        - 21.6
+        - 0
+      r: 6
+      h: 2.4
+      color:
+        - 0.88
+        - 0.9
+        - 0.92
+      metallic: 0
+      roughness: 0.25
+    - shape: box
+      name: pot-delay
+      at:
+        - -5
+        - 2
+        - -8.5
+      size:
+        - 5
+        - 3
+        - 5
+      color:
+        - 0.16
+        - 0.16
+        - 0.18
+      metallic: 0.5
+      roughness: 0.5
+    - shape: box
+      name: pot-range
+      at:
+        - 5
+        - 2
+        - -8.5
+      size:
+        - 5
+        - 3
+        - 5
+      color:
+        - 0.16
+        - 0.16
+        - 0.18
+      metallic: 0.5
+      roughness: 0.5
+    - shape: box
+      name: header
+      at:
+        - -13.6
+        - 1.6
+        - 0
+      size:
+        - 2.5
+        - 8
+        - 7.6
+      color:
+        - 0.08
+        - 0.08
+        - 0.09
+      metallic: 0.15
+      roughness: 0.8
+  note: 绿色板 + 白色半球菲涅尔罩 + 两个调节电位器 + 3 针排针，按 32×24×25 近似。
+stock:
+  qty: 2
+  location: 元件盒 E-2
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：白色半球菲涅尔透镜，板 32×24mm
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 背面：两个蓝色电位器 + 3 针 VCC/OUT/GND，跳帽选触发方式
+price_summary:
+  currency: CNY
+  range: [2, 6]
+  typical: 3
+  checked_at: null
+  note: 经验区间：单只 ¥2–3，带线束的约 ¥5。
+resources:
+  - type: tutorial
+    label: Last Minute Engineers：PIR 传感器接线与调参
+    url: "https://lastminuteengineers.com/pir-sensor-arduino-tutorial/"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

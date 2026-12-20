@@ -1,0 +1,169 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: comm-jdy-31-bluetooth
+name: JDY-31 蓝牙串口模块
+aliases: [JDY-31, 蓝牙 3.0 模块, SPP 透传, HC-05 替代, 蓝牙串口]
+category: comm
+subcategory: bluetooth
+tags: [蓝牙 3.0, SPP, 从机, 串口透传, 兼容 HC-05]
+status: draft
+identity:
+  vendor: 深圳集电（JDY）
+  chip: JDY-31
+  series: JDY-31
+  note: HC-05 的便宜替代，只有从机模式。手机上配个蓝牙串口 App 就能遥控小车，不用写 App。
+specs:
+  - key: bt
+    label: 蓝牙版本
+    value: 3.0 + EDR（SPP）
+    source: official
+    verified_at: null
+    note: 经典蓝牙，iOS 上要 MFI 认证的 App 才能连；安卓随便连
+  - key: role
+    label: 角色
+    value: 从机（Slave）
+    source: official
+    verified_at: null
+    note: 不能主动搜别人，只能被手机／主机连
+  - key: supply
+    label: 供电
+    value: 3.6–6
+    unit: V
+    source: official
+    verified_at: null
+    note: 板载 LDO，3.7V 锂电和 5V 都能直接喂
+  - key: baud
+    label: 默认波特率
+    value: '9600'
+    source: official
+    verified_at: null
+    note: AT 模式也是 9600 8N1
+  - key: at
+    label: AT 指令
+    value: AT 模式需 EN 拉高后上电
+    source: official
+    verified_at: null
+  - key: range
+    label: 空旷距离
+    value: 约 10–20
+    unit: m
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 6P 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [3.6, 6]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 8
+      peak: 40
+    note: 逻辑电平 3.3V；5V 主控的 TX 串 1kΩ 再进 RXD 更稳。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 6
+    note: 板 37.4×15.7mm；一端 6 针，另一端板载 PCB 天线
+capabilities:
+  digital: true
+buses: [uart]
+dimensions:
+  length: 37.4
+  width: 15.7
+  height: 3
+  weight: 3
+  bbox_tolerance: 0.8
+  note: 卖家图标注 37.4×15.7mm（含天线，不含排针）
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标注 37.4 × 15.7 mm
+    note: 长宽取卖家标注，板厚 1.6、6 针按 2.54 推出
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 37.4, width_mm: 15.7 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 1
+    count: 6
+    pitch_mm: 2.54
+    first_x_mm: 3
+    first_y_mm: 4
+    row_gap_mm: 8
+    single_side: a
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "这块板没有安装孔：板面（除排针和天线区）完整可见，四角无孔，固定靠排针。外形 37.4×15.7 为卖家标注值。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.13, 0.3, 0.6]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: header
+      at: [-11.8, 2.25, 0]
+      size: [12.7, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: antenna
+      at: [13.6, 1.4, 0]
+      size: [8.6, 0.5, 13]
+      color: [0.78, 0.62, 0.28]
+      metallic: 0.9
+      roughness: 0.25
+    - shape: box
+      name: chip
+      at: [-1, 1.5, 0]
+      size: [4.4, 0.9, 4.4]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+  note: 蓝板 + 一端 6 针 + 另一端金色 PCB 天线 + 主控芯片。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带尺寸标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 37.4×15.7mm；一端 6 针、另一端金色蛇形天线
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正反面对照，背面丝印 STATE/RXD/TXD/GND/VCC/EN 与 3.6-6V 供电说明
+price_summary:
+  currency: CNY
+  range: [4, 10]
+  typical: 5.6
+  checked_at: null
+  note: 经验区间：单模块 ¥4–7，焊好排针 ¥8–10。HC-05 原版要 ¥15 以上。
+resources:
+  - type: datasheet
+    label: JDY-31 规格与 AT 指令集（集电官方资料）
+    url: "https://www.jdylab.com/"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: Arduino 与 JDY-31 蓝牙串口通信
+    url: "https://randomnerdtutorials.com/arduino-bluetooth-hc-05/"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

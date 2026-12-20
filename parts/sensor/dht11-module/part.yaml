@@ -1,0 +1,253 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-dht11-module
+name: DHT11 温湿度模块
+aliases:
+  - DHT11
+  - 温湿度传感器
+  - dht11 模块
+  - 温湿度模块
+category: sensor
+subcategory: temp-humidity
+tags:
+  - 3.3V/5V
+  - 单总线
+  - 数字
+  - 慢
+  - 便宜
+status: draft
+identity:
+  vendor: Aosong / 多家
+  chip: DHT11
+  series: DHT
+  note: 读数慢（1Hz）、精度差（±2℃ / ±5%RH），但便宜到可以随便放几个。要准就换 DHT22 或 SHT30。
+specs:
+  - key: range_t
+    label: 温度范围
+    value: 0–50
+    unit: ℃
+    source: official
+    verified_at: null
+  - key: acc_t
+    label: 温度精度
+    value: ±2
+    unit: ℃
+    source: official
+    verified_at: null
+  - key: range_h
+    label: 湿度范围
+    value: 20–90
+    unit: '%RH'
+    source: official
+    verified_at: null
+  - key: acc_h
+    label: 湿度精度
+    value: ±5
+    unit: '%RH'
+    source: official
+    verified_at: null
+  - key: rate
+    label: 采样间隔
+    value: 1
+    unit: Hz
+    source: official
+    verified_at: null
+    note: 手册要求至少 1 秒一次，读太快会返回 NaN
+  - key: bus
+    label: 接口
+    value: 单总线（1-wire 私有协议）
+    source: official
+    verified_at: null
+    note: 不是标准 1-Wire，时序敏感，长线容易失败
+interfaces:
+  electrical:
+    connector: 3 脚排针（2.54）
+    logic_voltage: 3.3
+    input_voltage:
+      - 3.3
+      - 5.5
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0.5
+      peak: 2.5
+    note: 模块版自带 10k 上拉，裸传感器需要自己加上拉电阻。数据脚 3.3V 和 5V 都能用。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 3
+    note: 模块 28×12mm，传感器本体高 5.5mm
+capabilities: {}
+dimensions:
+  length: 28
+  width: 12
+  height: 8
+  weight: 2
+  bbox_tolerance: 1.5
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rounded_rect
+    length_mm: 28
+    width_mm: 12
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 21.7
+      "y": 6
+      d: 3
+      label: M1
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 3
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 3.46
+    first_x_mm: 26.5
+    single_side: a
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 3/3
+  caveat: 28×12 板；3 针排针在右侧短边沿板宽排（首针距边 3.46mm），从上到下 VCC/DATA/GND；左侧 1 个 Ø3.0 安装孔，孔心 x≈21.7、宽向居中。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.13
+        - 0.24
+        - 0.42
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: sensor
+      at:
+        - -5
+        - 4.35
+        - 0
+      size:
+        - 13
+        - 5.5
+        - 11
+      color:
+        - 0.86
+        - 0.87
+        - 0.89
+      metallic: 0.1
+      roughness: 0.7
+    - shape: box
+      name: grill
+      at:
+        - -5
+        - 7.1
+        - 0
+      size:
+        - 9
+        - 0.2
+        - 7
+      color:
+        - 0.07
+        - 0.08
+        - 0.09
+      metallic: 0
+      roughness: 0.9
+    - shape: box
+      name: pad-1
+      at:
+        - 7
+        - 0.9
+        - -4
+      size:
+        - 1.8
+        - 1.9
+        - 1.8
+      color:
+        - 0.8
+        - 0.65
+        - 0.32
+      metallic: 0.95
+      roughness: 0.3
+    - shape: box
+      name: pad-2
+      at:
+        - 9.54
+        - 0.9
+        - -4
+      size:
+        - 1.8
+        - 1.9
+        - 1.8
+      color:
+        - 0.8
+        - 0.65
+        - 0.32
+      metallic: 0.95
+      roughness: 0.3
+    - shape: box
+      name: pad-3
+      at:
+        - 12.08
+        - 0.9
+        - -4
+      size:
+        - 1.8
+        - 1.9
+        - 1.8
+      color:
+        - 0.8
+        - 0.65
+        - 0.32
+      metallic: 0.95
+      roughness: 0.3
+  note: 白色格栅壳体 + 蓝色模块板，按 28×12×8 近似。
+stock:
+  qty: 0
+  location: 元件盒 E-1
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 蓝色网格外壳 + 板载 VCC/DATA/GND 丝印与电源指示灯
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角视图，看针脚长度与开孔位置
+
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 8
+  typical: 5
+  checked_at: null
+  note: 经验区间：按常见电商散买价估，没有逐店采样。
+resources:
+  - type: datasheet
+    label: DHT11 数据手册（PDF）
+    url: https://www.mouser.com/datasheet/2/758/DHT11-Technical-Data-Sheet-Translated-Version-1143054.pdf
+    accessed_at: '2026-12-15'
+pinmap: pinmap.json

@@ -1,0 +1,142 @@
+{
+  "layout": {
+    "type": "dual",
+    "horizontal": true,
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "两排各 6 针，沿长边相对；从板子同一端数起"
+  },
+  "board": {
+    "width_mm": 18.4,
+    "height_mm": 16,
+    "note": "两排排针沿长边，间距 16mm"
+  },
+  "verified": false,
+  "verified_note": "同一颗芯片的模块有黑/红两版，两版引脚顺序不同（黑版 IN 在上、红版 OUT 在上）。这里按黑版常见布局排，接线务必看板上丝印。",
+  "source_note": "引脚名称依据 TI DRV8833 与商品图背面丝印 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "in1",
+      "silkscreen": "IN1",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 路"
+    },
+    {
+      "id": "in2",
+      "silkscreen": "IN2",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "A 路"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "3.3/5V"
+    },
+    {
+      "id": "gnd-1",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "in3",
+      "silkscreen": "IN3",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B 路"
+    },
+    {
+      "id": "in4",
+      "silkscreen": "IN4",
+      "functions": [
+        "pwm",
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "B 路"
+    },
+    {
+      "id": "out1",
+      "silkscreen": "OUT1",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A+"
+    },
+    {
+      "id": "out2",
+      "silkscreen": "OUT2",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "A−"
+    },
+    {
+      "id": "out3",
+      "silkscreen": "OUT3",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "B−"
+    },
+    {
+      "id": "out4",
+      "silkscreen": "OUT4",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium",
+      "sub": "B+"
+    },
+    {
+      "id": "vint",
+      "silkscreen": "VINT",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "2.7–10.8V"
+    },
+    {
+      "id": "slp",
+      "silkscreen": "SLP",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "low",
+      "sub": "使能"
+    }
+  ]
+}

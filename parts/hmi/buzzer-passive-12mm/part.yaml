@@ -1,0 +1,193 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: hmi-buzzer-passive-12mm
+name: 无源蜂鸣器 12mm
+aliases:
+  - 无源蜂鸣器
+  - 蜂鸣器
+  - buzzer
+  - 12mm 蜂鸣器
+  - 无源 buzzer
+category: hmi
+subcategory: audio
+tags:
+  - 3.3V/5V
+  - PWM
+  - 发声
+  - 需方波
+  - 2 脚
+status: draft
+identity:
+  vendor: 多家
+  chip: null
+  series: null
+  note: 无源 = 内部没有振荡电路，必须自己给方波才会响。有源蜂鸣器给电就响，但音调固定。
+specs:
+  - key: type
+    label: 类型
+    value: 无源（外部驱动）
+    source: official
+    verified_at: null
+    note: 这两者外观几乎一样，买错了会以为坏了：无源直接接电源只有"哒"一声
+  - key: freq
+    label: 谐振频率
+    value: 2.0–4.0
+    unit: kHz
+    source: official
+    verified_at: null
+    note: 在谐振频率附近最响，常用 2.7kHz
+  - key: voltage
+    label: 工作电压
+    value: 3–5
+    unit: V
+    source: official
+    verified_at: null
+  - key: spl
+    label: 声压
+    value: 85
+    unit: dB
+    source: official
+    verified_at: null
+    note: 10cm 处
+  - key: current
+    label: 工作电流
+    value: 30
+    unit: mA
+    source: official
+    verified_at: null
+    note: 超过单个 GPIO 的安全值，建议加三极管
+interfaces:
+  electrical:
+    connector: 2 脚（间距约 6.5mm）
+    logic_voltage: 3.3
+    input_voltage:
+      - 3
+      - 5
+    five_v_tolerant: true
+    supply_current_ma:
+      peak: 30
+    note: 长脚接正、短脚接负极（外壳上有 + 号）。用 PWM 给方波，频率决定音调、占空比 50% 最响。电流 30mA，直连 GPIO 勉强能用但不建议，加个 S8050 更稳。
+  mechanical:
+    mount: adhesive
+    note: 圆柱体，一般靠双面胶或热熔胶固定；没有安装孔
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 12, width_mm: 12, corner_r_mm: 6, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 12
+  width: 12
+  height: 9.5
+  weight: 2
+  bbox_tolerance: 1
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: cyl
+      name: body
+      at:
+        - 0
+        - 0
+        - 0
+      r: 6
+      h: 9.5
+      axis: 'y'
+      color:
+        - 0.13
+        - 0.14
+        - 0.15
+      metallic: 0.1
+      roughness: 0.55
+      seg: 28
+    - shape: cyl
+      name: hole
+      at:
+        - 0
+        - 4.7
+        - 0
+      r: 2
+      h: 0.4
+      axis: 'y'
+      color:
+        - 0.03
+        - 0.03
+        - 0.04
+      metallic: 0
+      roughness: 0.9
+      seg: 28
+    - shape: box
+      name: pin-p
+      at:
+        - 3.25
+        - -4.7
+        - 0
+      size:
+        - 0.6
+        - 0.6
+        - 0.6
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.3
+    - shape: box
+      name: pin-n
+      at:
+        - -3.25
+        - -4.7
+        - 0
+      size:
+        - 0.6
+        - 0.6
+        - 0.6
+      color:
+        - 0.62
+        - 0.64
+        - 0.66
+      metallic: 0.9
+      roughness: 0.3
+  note: 黑色圆柱 + 顶部发声孔 + 两根引脚，按 12×9.5 近似。
+stock:
+  qty: 0
+  location: 元件盒 F-2
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 两只并排，顶部 + 号与背面引脚位置都能看，辨别极性用
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 多角度散拍，针脚间距目测约 6.5mm
+
+price_summary:
+  currency: CNY
+  range:
+    - 0.5
+    - 3
+  typical: 1
+  checked_at: null
+  note: 经验区间：按常见电商散买价估，没有逐店采样。
+resources:
+  - type: reference
+    label: Arduino tone() 用法（发方波就靠它）
+    url: https://www.arduino.cc/reference/en/language/functions/advanced-io/tone/
+    accessed_at: 2026-12-15
+    note: 无源蜂鸣器必须自己给方波，tone() 直接输出对应频率
+
+pinmap: pinmap.json

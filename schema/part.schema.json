@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://partslib.local/schema/part.schema.json",
+  "title": "DIY 零件库 · 零件定义",
+  "type": "object",
+  "required": ["id", "name", "category", "status", "specs", "interfaces", "dimensions"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "全局唯一，小写连字符。约定：<分类缩写>-<品牌或系列>-<型号>"
+    },
+    "name": { "type": "string", "description": "主名称，人读用" },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "别名、俗称、淘宝检索词。搜索要能命中这些"
+    },
+    "category": {
+      "enum": ["mcu", "motor", "driver", "sensor", "hmi", "comm", "power", "memory", "connector", "mechanical"]
+    },
+    "subcategory": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "status": {
+      "enum": ["draft", "partial", "verified", "deprecated"],
+      "description": "draft=刚录入未核；partial=部分字段已核；verified=关键字段全部实测；deprecated=停产/弃用"
+    },
+
+    "identity": {
+      "type": "object",
+      "properties": {
+        "vendor": { "type": "string" },
+        "chip": { "type": "string", "description": "核心芯片型号" },
+        "series": { "type": "string" },
+        "variant_of": { "type": "string", "description": "若为某零件的变体，填父件 id" }
+      }
+    },
+
+    "specs": {
+      "type": "array",
+      "description": "每个参数必须带来源和核验时间，这是本库的立库原则",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "value", "source"],
+        "properties": {
+          "key": { "type": "string" },
+          "label": { "type": "string" },
+          "value": {},
+          "unit": { "type": "string" },
+          "source": {
+            "enum": ["official", "measured", "community", "estimated"],
+            "description": "official=厂商文档；measured=我自己量的；community=论坛/第三方；estimated=推算"
+          },
+          "verified_at": { "type": ["string", "null"], "format": "date" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "interfaces": {
+      "type": "object",
+      "required": ["electrical", "mechanical"],
+      "properties": {
+        "electrical": {
+          "type": "object",
+          "required": ["logic_voltage"],
+          "properties": {
+            "connector": { "type": "string" },
+            "logic_voltage": { "type": "number", "description": "IO 电平，单位 V" },
+            "input_voltage": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[最小, 最大]"
+            },
+            "supply_current_ma": { "type": "object" },
+            "five_v_tolerant": {
+              "type": "boolean",
+              "description": "输入脚能否直接承受 5V。false 时跨接 5V 器件必须电平转换"
+            },
+            "note": { "type": "string" }
+          }
+        },
+        "mechanical": {
+          "type": "object",
+          "properties": {
+            "mount": { "enum": ["header", "screw", "adhesive", "shaft", "none"] },
+            "header_pitch": { "type": "number", "description": "排针间距 mm" },
+            "pin_count": { "type": "integer" },
+            "mount_hole_dia": { "type": "number" },
+            "hole_pitch": { "type": "number" },
+            "shaft_dia": { "type": "number" },
+            "shaft_flat": { "type": "boolean" },
+            "connector": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "capabilities": {
+      "type": "object",
+      "description": "能力矩阵：每种能力有哪些脚可用。二元组格式 [显示名, 实际值]",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+
+    "buses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "sda": { "type": ["string", "null"] },
+          "scl": { "type": ["string", "null"] },
+          "mosi": { "type": ["string", "null"] },
+          "miso": { "type": ["string", "null"] },
+          "sck": { "type": ["string", "null"] },
+          "cs": { "type": ["string", "null"] },
+          "rx": { "type": ["string", "null"] },
+          "tx": { "type": ["string", "null"] },
+          "voltage": { "type": "number" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "builtin": {
+      "type": "array",
+      "description": "板载器件，如 LED、按键、传感器",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "pin": { "type": ["string", "null"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "breakout": {
+      "type": "object",
+      "description": "板级实际引出的脚。芯片有能力但没引出的，必须记在这里，否则会得出错误结论",
+      "properties": {
+        "exposed_count": { "type": "integer" },
+        "exposed": { "type": "array", "items": { "type": "string" } },
+        "reserved": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "被板载器件占用、引出来也不能随便用的脚"
+        },
+        "note": { "type": "string" }
+      }
+    },
+
+    "dimensions": {
+      "type": "object",
+      "required": ["length", "width", "height"],
+      "properties": {
+        "length": { "type": "number", "description": "mm，最长边" },
+        "width": { "type": "number" },
+        "height": { "type": "number", "description": "mm，含最高元件" },
+        "weight": { "type": "number", "description": "g" },
+        "bbox_tolerance": { "type": "number", "description": "mm，校验模型包围盒时允许的误差" }
+      }
+    },
+
+    "model": {
+      "type": "object",
+      "properties": {
+        "status": { "enum": ["stub", "draft", "final", "missing"] },
+        "step": { "type": ["string", "null"] },
+        "glb": { "type": ["string", "null"] },
+        "thumb": { "type": ["string", "null"] },
+        "origin": {
+          "enum": ["bbox_center", "mount_face", "pin1", "custom"],
+          "description": "原点约定。同一装配里所有零件必须一致"
+        },
+        "note": { "type": "string" }
+      }
+    },
+
+    "stock": {
+      "type": "object",
+      "properties": {
+        "qty": { "type": "integer" },
+        "location": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "purchased_at": { "type": ["string", "null"] }
+      }
+    },
+
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "label", "url"],
+        "properties": {
+          "type": { "enum": ["datasheet", "pinout", "wiki", "video", "forum", "store"] },
+          "label": { "type": "string" },
+          "url": { "type": "string" },
+          "accessed_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+
+    "pinmap": { "type": "string", "description": "相对本目录的 pinmap 文件名" }
+  }
+}

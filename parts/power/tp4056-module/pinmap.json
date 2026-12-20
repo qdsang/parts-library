@@ -1,0 +1,76 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "焊盘位置为示意，实际以板面丝印为准"
+  },
+  "board": {
+    "width_mm": 26,
+    "height_mm": 17,
+    "orientation": "TP4056"
+  },
+  "verified": false,
+  "verified_note": "焊盘排布按常见版本示意，不同批次的焊盘位置有差异。",
+  "source_note": "引脚功能依据 TP4056 数据手册与常见模块丝印 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "in-p",
+      "silkscreen": "IN+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "5V 输入"
+    },
+    {
+      "id": "in-n",
+      "silkscreen": "IN-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "b-p",
+      "silkscreen": "B+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "接电池"
+    },
+    {
+      "id": "b-n",
+      "silkscreen": "B-",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "接电池"
+    },
+    {
+      "id": "out-p",
+      "silkscreen": "OUT+",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "sub": "给负载"
+    },
+    {
+      "id": "out-n",
+      "silkscreen": "OUT-",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    }
+  ]
+}

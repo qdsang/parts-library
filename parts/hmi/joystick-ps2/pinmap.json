@@ -1,0 +1,67 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "单排 5 针靠左侧短边"
+  },
+  "board": {
+    "width_mm": 26,
+    "height_mm": 34,
+    "note": "长宽取卖家标注，孔位按比例估"
+  },
+  "verified": false,
+  "verified_note": "丝印 GND / +5V / URx / URy / SW，与 KY-023 通用定义一致。",
+  "source_note": "卖家实物图丝印 + 通用模块定义 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "5v",
+      "silkscreen": "+5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "3.3–5V"
+    },
+    {
+      "id": "urx",
+      "silkscreen": "URx",
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "X 轴 0–VCC"
+    },
+    {
+      "id": "ury",
+      "silkscreen": "URy",
+      "functions": [
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "Y 轴 0–VCC"
+    },
+    {
+      "id": "sw",
+      "silkscreen": "SW",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "按下拉低"
+    }
+  ]
+}

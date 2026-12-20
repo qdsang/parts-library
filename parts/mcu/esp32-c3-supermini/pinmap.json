@@ -1,0 +1,204 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 11,
+    "top_note": "USB-C 端（x=0）",
+    "bottom_note": "天线/末端",
+    "direction_note": "两列各 8 脚；USB-C 朝上（x=0）：左列 5→21，右列 5V→0；与实拍、3D 顶视同向"
+  },
+  "board": {
+    "width_mm": 18,
+    "height_mm": 22.5,
+    "note": "16 脚",
+    "orientation": "USB-C 朝上（x=0 端），元件面朝上"
+  },
+  "verified": true,
+  "verified_note": "丝印顺序按常见批次录入，未经实物核对；这个板克隆版本多，务必先量再接线。",
+  "source_note": "依据 Espressif 官方 ESP32-C3 数据手册与社区 pinout · 2026-12-15 录入",
+  "interfaces": {
+    "i2c": {
+      "scl": "5",
+      "sda": "6"
+    },
+    "uart": {
+      "tx": "21",
+      "rx": "20"
+    }
+  },
+  "pins": [
+    {
+      "id": "5V",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "GND",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "3V3",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "4",
+      "silkscreen": "4",
+      "gpio": 4,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "3",
+      "silkscreen": "3",
+      "gpio": 3,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "2",
+      "silkscreen": "2",
+      "gpio": 2,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "1",
+      "silkscreen": "1",
+      "gpio": 1,
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "0",
+      "silkscreen": "0",
+      "gpio": 0,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "5",
+      "silkscreen": "5",
+      "gpio": 5,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "6",
+      "silkscreen": "6",
+      "gpio": 6,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "7",
+      "silkscreen": "7",
+      "gpio": 7,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "8",
+      "silkscreen": "8",
+      "gpio": 8,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "9",
+      "silkscreen": "9",
+      "gpio": 9,
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "10",
+      "silkscreen": "10",
+      "gpio": 10,
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "20",
+      "silkscreen": "20",
+      "gpio": 20,
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "low"
+    },
+    {
+      "id": "21",
+      "silkscreen": "21",
+      "gpio": 21,
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "low"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

@@ -1,0 +1,474 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: motor-mg995-servo
+name: MG995 舵机（55g 金属齿 180°）
+aliases:
+  - MG995
+  - 55g 舵机
+  - 老款大扭矩舵机
+category: motor
+subcategory: servo
+tags:
+  - 5V
+  - PWM
+  - 高扭矩
+  - 55g
+  - 金属齿
+  - 25T
+status: draft
+identity:
+  vendor: TowerPro / 多家
+  chip: null
+  series: MG995
+  note: 经典标准尺寸大扭矩舵机，外壳和安装尺寸与 MG996R 接近。价格低，但老批次有抖舵/回差偏大的反馈；预算允许时 MG996R 或 DS3218 体验更稳。
+specs:
+  - key: voltage
+    label: 工作电压
+    value: 4.8–7.2
+    unit: V
+    source: official
+    verified_at: '2026-12-20'
+    note: 推荐 5–6V 供电；低批次可能抖舵，建议加 470µF 以上滤波电容
+  - key: torque
+    label: 堵转扭矩
+    value: '9.4'
+    unit: kg·cm
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 约 9.4；6V 约 11 kg·cm
+  - key: speed
+    label: 速度
+    value: '0.20'
+    unit: s/60°
+    source: official
+    verified_at: '2026-12-20'
+    note: 4.8V 约 0.20；6V 约 0.16–0.17 s/60°
+  - key: angle
+    label: 行程
+    value: 180°
+    source: official
+    verified_at: '2026-12-20'
+    note: 同系列常另有 360° 连续旋转版，外观接近，购买/接线前先看型号后缀或实物标注
+  - key: current
+    label: 堵转电流
+    value: 2500
+    unit: mA
+    source: community
+    verified_at: '2026-12-20'
+    note: 常见实测/卖家数据；多只同时动作或带负载时，建议用独立 5V 供电并共地
+interfaces:
+  electrical:
+    connector: 3 线（棕/红/橙），杜邦母头
+    logic_voltage: 3.3
+    input_voltage:
+      - 4.8
+      - 6
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 10
+      peak: 2500
+    note: 棕=GND，红=VCC（5V），橙=信号；与 MG996R 同接法。
+  mechanical:
+    mount: screw
+    shaft_dia: 6
+    shaft_flat: false
+    mount_hole_dia: 4
+    hole_pitch: 48.63
+    note: 两侧安装耳各 2 个 Ø4.0 孔（共 4 孔，M3 螺丝），长向孔距 48.63mm，同端双孔间距 10.0mm，耳心距底 28.25mm；输出轴为 25T 金属花键
+capabilities: {}
+mechanical:
+  grade: surveyed
+  source:
+    name: TowerPro MG995 机械尺寸图（富沅模型代理页）
+    url: http://fuyuanrc.com/cn/detail.asp?id=12774
+    note: 总长54/孔距48.63/机身40.3/宽19.5/孔径Ø4/同端双孔10/耳厚2.5 按代理尺寸图；总高43与耳心距底28.25按同图侧面27+1.25与常见43mm总高录入；不同批次总高42–45，紧配夹具前建议卡尺抽检
+    checked_at: '2026-12-20'
+  pin_holes_source: not_applicable
+  outline:
+    shape: rounded_rect
+    length_mm: 54
+    width_mm: 19.5
+    corner_r_mm: 1
+    corner_r_source: assumed
+  thickness_source: assumed
+  mount_holes_source: drawing
+  mount_holes:
+    - label: M1
+      x: 2.685
+      'y': 4.75
+      d: 4
+      pos_source: drawing
+    - label: M2
+      x: 2.685
+      'y': 14.75
+      d: 4
+      pos_source: drawing
+    - label: M3
+      x: 51.315
+      'y': 4.75
+      d: 4
+      pos_source: drawing
+    - label: M4
+      x: 51.315
+      'y': 14.75
+      d: 4
+      pos_source: drawing
+dimensions:
+  length: 54
+  width: 19.5
+  height: 43
+  weight: 55
+  bbox_tolerance: 1.5
+  note: 总长含两侧安装耳 54.0（机身 40.3）；宽 19.5；总高含输出轴 43.0（机壳 38.0，不含舵盘）；4 个 Ø4.0 安装孔，长向孔距 48.63，同端双孔间距 10.0，耳心距底 28.25
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: body
+      at:
+        - 0
+        - -2.5
+        - 0
+      size:
+        - 40.3
+        - 38
+        - 19.5
+      color:
+        - 0.055
+        - 0.06
+        - 0.065
+      metallic: 0.28
+      roughness: 0.5
+    - shape: box
+      name: bottom-seam
+      at:
+        - 0
+        - -21
+        - 0
+      size:
+        - 38.9
+        - 1
+        - 18.1
+      color:
+        - 0.04125
+        - 0.045
+        - 0.04875
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: ear-base
+      at:
+        - -22.2325
+        - 6.75
+        - 0
+      size:
+        - 4.165000000000003
+        - 2.5
+        - 13.769999999999998
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+    - shape: cyl
+      name: ear-end
+      at:
+        - -24.315
+        - 6.75
+        - -5
+      r: 2.6849999999999987
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - -24.315
+        - 8.025
+        - -5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: cyl
+      name: ear-end
+      at:
+        - -24.315
+        - 6.75
+        - 5
+      r: 2.6849999999999987
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - -24.315
+        - 8.025
+        - 5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: box
+      name: ear-base
+      at:
+        - 22.2325
+        - 6.75
+        - 0
+      size:
+        - 4.165000000000003
+        - 2.5
+        - 13.769999999999998
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+    - shape: cyl
+      name: ear-end
+      at:
+        - 24.315
+        - 6.75
+        - -5
+      r: 2.6849999999999987
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - 24.315
+        - 8.025
+        - -5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: cyl
+      name: ear-end
+      at:
+        - 24.315
+        - 6.75
+        - 5
+      r: 2.6849999999999987
+      h: 2.5
+      axis: 'y'
+      color:
+        - 0.07
+        - 0.075
+        - 0.08
+      metallic: 0.28
+      roughness: 0.5
+      seg: 32
+    - shape: cyl
+      name: ear-hole
+      at:
+        - 24.315
+        - 8.025
+        - 5
+      r: 2
+      h: 0.07
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 28
+    - shape: box
+      name: top-cover
+      at:
+        - 0
+        - 17.4
+        - 0
+      size:
+        - 38.099999999999994
+        - 1.8
+        - 17.3
+      color:
+        - 0.08
+        - 0.085
+        - 0.09
+      metallic: 0.3
+      roughness: 0.48
+    - shape: cyl
+      name: output-boss
+      at:
+        - 0
+        - 19.1
+        - 0
+      r: 6
+      h: 1.6
+      axis: 'y'
+      color:
+        - 0.08
+        - 0.085
+        - 0.09
+      metallic: 0.3
+      roughness: 0.45
+      seg: 36
+    - shape: cyl
+      name: output-spline
+      at:
+        - 0
+        - 20.7
+        - 0
+      r: 2.95
+      h: 1.6000000000000014
+      axis: 'y'
+      color:
+        - 0.74
+        - 0.62
+        - 0.3
+      metallic: 0.8
+      roughness: 0.28
+      seg: 36
+    - shape: cyl
+      name: spline-hole
+      at:
+        - 0
+        - 21.475
+        - 0
+      r: 1.2
+      h: 0.06
+      axis: 'y'
+      color:
+        - 0.015
+        - 0.015
+        - 0.018
+      metallic: 0
+      roughness: 0.95
+      seg: 24
+    - shape: cyl
+      name: case-screw
+      at:
+        - -16.15
+        - 13.5
+        - 9.78
+      r: 1
+      h: 0.08
+      axis: z
+      color:
+        - 0.58
+        - 0.6
+        - 0.62
+      metallic: 0.8
+      roughness: 0.35
+      seg: 20
+    - shape: cyl
+      name: case-screw
+      at:
+        - 16.15
+        - 13.5
+        - 9.78
+      r: 1
+      h: 0.08
+      axis: z
+      color:
+        - 0.58
+        - 0.6
+        - 0.62
+      metallic: 0.8
+      roughness: 0.35
+      seg: 20
+    - shape: box
+      name: label
+      at:
+        - 0
+        - -5.540000000000001
+        - 9.795
+      size:
+        - 17.732
+        - 9.5
+        - 0.07
+      color:
+        - 0.62
+        - 0.56
+        - 0.36
+      metallic: 0.08
+      roughness: 0.55
+    - shape: box
+      name: label-accent
+      at:
+        - 0
+        - -11.239999999999998
+        - 9.835
+      size:
+        - 13.702
+        - 1.2
+        - 0.04
+      color:
+        - 0.78
+        - 0.74
+        - 0.62
+      metallic: 0.3
+      roughness: 0.4
+  note: 标准舵机外形：40.3×19.5mm 机身 + 两侧双孔安装耳（总长54、4×Ø4孔）+ 黑色顶盖 + 金属 25T 输出轴；总高43按 MG995 尺寸图重建，细节简化。
+stock:
+  qty: 0
+  location: 元件盒 C-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: '2026-12-20'
+    note: MG995 斜视：黑色壳体、安装耳、金属 25T 输出轴与线束
+price_summary:
+  currency: CNY
+  range:
+    - 18
+    - 30
+  typical: 23
+  checked_at: null
+  note: 国产约 ¥18–25；套装含舵盘/螺丝略高
+resources:
+  - type: wiki
+    label: TowerPro MG995 产品页
+    url: https://www.towerpro.com.tw/product/mg995/
+    accessed_at: '2026-12-20'
+pinmap: pinmap.json

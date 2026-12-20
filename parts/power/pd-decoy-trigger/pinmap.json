@@ -1,0 +1,37 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "不是排针件：VCC/GND 是 2 个焊盘，在 Type-C 对侧"
+  },
+  "board": {
+    "width_mm": 30,
+    "height_mm": 20,
+    "note": "Type-C 在右侧，输出焊盘在左侧"
+  },
+  "verified": false,
+  "verified_note": "焊盘位置按带标注的实物图比例估；S1/S2/S3 拨码的电压对照各批次可能不同，务必看板背丝印表。",
+  "source_note": "引脚名依据实物丝印与卖家说明 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low",
+      "sub": "诱骗后输出"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    }
+  ]
+}

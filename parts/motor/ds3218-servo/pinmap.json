@@ -1,0 +1,47 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "线序常见：红 VCC / 棕或黑 GND / 橙或白 信号（以实物为准）"
+  },
+  "board": {
+    "width_mm": 54.5,
+    "height_mm": 45.5,
+    "orientation": "输出轴朝上"
+  },
+  "verified": true,
+  "source_note": "线色依据 DSSERVO DS3218 常见批次资料与实物图 · 2026-12-20 录入，2026-12-20 随机械图复核；不同批次线序有差异",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "棕/黑",
+      "sub": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "红",
+      "sub": "6V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "sig",
+      "silkscreen": "橙/白",
+      "sub": "PWM",
+      "functions": [
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high"
+    }
+  ]
+}

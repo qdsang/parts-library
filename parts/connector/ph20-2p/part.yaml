@@ -1,0 +1,222 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: connector-ph20-2p
+name: PH2.0 2P 带线插头
+aliases:
+  - PH2.0
+  - PH 2P
+  - JST PH 2P
+  - 2.0 端子线
+  - 小电池头
+category: connector
+subcategory: wire-to-board
+tags:
+  - '2.0'
+  - 带锁扣
+  - 带线
+  - 小体积
+status: draft
+identity:
+  vendor: JST / 国产替代
+  chip: null
+  series: PH
+  note: XH 的小一号，间距 2.0mm。3.7V 锂电、小舵机、风扇常用它；和 XH 长得像但插不进去，硬塞会把针顶弯。
+specs:
+  - key: pitch
+    label: 针距
+    value: 2.0
+    unit: mm
+    source: official
+    verified_at: null
+  - key: pins
+    label: 针数
+    value: 2
+    source: official
+    verified_at: null
+    note: 同系列 2–16P
+  - key: current
+    label: 额定电流
+    value: 2
+    unit: A
+    source: official
+    verified_at: null
+    note: 比 XH 小一档，走 1S 锂电够用，别拿来带电机
+  - key: voltage
+    label: 额定电压
+    value: 100
+    unit: V
+    source: official
+    verified_at: null
+  - key: awg
+    label: 配线线规
+    value: AWG 24–30
+    source: official
+    verified_at: null
+    note: 成品线多为 26AWG
+  - key: temp
+    label: 工作温度
+    value: -25 ~ 85
+    unit: ℃
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: PH2.0 2P 公母对插（带锁扣）
+    logic_voltage: null
+    input_voltage:
+      - 0
+      - 100
+    note: 2 芯没有防反接，红正黑负是习惯不是标准。插电池前量一下，反接直接烧板。
+  mechanical:
+    mount: none
+    header_pitch: 2.0
+    note: 板端要焊 PH 座子（直插或卧贴），胶壳靠侧边锁扣固定
+capabilities: {}
+mechanical:
+  grade: approximate
+  pin_holes_source: not_applicable
+  outline: { shape: rounded_rect, length_mm: 20, width_mm: 7.4, corner_r_mm: 0.5, corner_r_source: assumed }
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+dimensions:
+  length: 20
+  width: 7.4
+  height: 4.8
+  weight: 0.8
+  bbox_tolerance: 1.2
+  note: 含 12mm 示意线；胶壳本体约 7.4 × 6 × 4.5mm，按节距推算，未量实物。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: housing
+      at:
+        - 0
+        - 2.4
+        - 0
+      size:
+        - 6
+        - 4.8
+        - 7.4
+      color:
+        - 0.9
+        - 0.89
+        - 0.85
+      metallic: 0
+      roughness: 0.75
+    - shape: box
+      name: latch
+      at:
+        - -0.6
+        - 5.2
+        - 0
+      size:
+        - 3.4
+        - 1
+        - 3
+      color:
+        - 0.85
+        - 0.84
+        - 0.8
+      metallic: 0
+      roughness: 0.75
+    - shape: cyl
+      name: pin-1
+      at:
+        - -4.6
+        - 2.4
+        - -1
+      r: 0.2
+      h: 3.2
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: cyl
+      name: pin-2
+      at:
+        - -4.6
+        - 2.4
+        - 1
+      r: 0.2
+      h: 3.2
+      axis: x
+      color:
+        - 0.78
+        - 0.68
+        - 0.4
+      metallic: 1
+      roughness: 0.3
+      seg: 10
+    - shape: box
+      name: wire-red
+      at:
+        - 9
+        - 2.4
+        - -1
+      size:
+        - 12
+        - 1.1
+        - 1.1
+      color:
+        - 0.62
+        - 0.12
+        - 0.1
+      metallic: 0
+      roughness: 0.8
+    - shape: box
+      name: wire-black
+      at:
+        - 9
+        - 2.4
+        - 1
+      size:
+        - 12
+        - 1.1
+        - 1.1
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0
+      roughness: 0.8
+  note: 带线公头一侧，线截到 12mm 只是示意。板端座子没建。
+stock:
+  qty: 0
+  location: 元件盒 J-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图（阿里巴巴）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 公母对插与拆开两种状态对照，能看出锁扣在壳侧
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（阿里巴巴）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 板端卧式座子与胶壳，2.0mm 间距的针明显比 XH 细
+price_summary:
+  currency: CNY
+  range:
+    - 3
+    - 8
+  typical: 5
+  checked_at: null
+  note: 一包 10 根 20cm 双头线的经验价。单根 ¥0.2–0.6。
+resources:
+  - type: reference
+    label: JST PH 系列官方规格（JST 官网）
+    url: https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+    accessed_at: 2026-12-16
+    note: 额定 2A / 100V、AWG 24–30 的出处

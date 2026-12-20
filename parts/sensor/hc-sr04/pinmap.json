@@ -1,0 +1,59 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "4 针沿右侧长边中部单排（与正面照转 90° 后一致）；图示从上→下 VCC / TRIG / ECHO / GND"
+  },
+  "board": {
+    "width_mm": 45,
+    "height_mm": 20,
+    "orientation": "HC-SR04",
+    "note": "45×20；超声头朝上，4 针在下沿，四角 Ø1.5 孔"
+  },
+  "verified": true,
+  "source_note": "引脚顺序依据 HC-SR04 数据手册 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "5V"
+    },
+    {
+      "id": "trig",
+      "silkscreen": "TRIG",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "触发"
+    },
+    {
+      "id": "echo",
+      "silkscreen": "ECHO",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "5V 输出"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    }
+  ],
+  "verified_note": "HC-SR04 标准丝印，正反面实物照一致。",
+  "verified_at": "2026-12-20"
+}

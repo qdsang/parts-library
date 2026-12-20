@@ -1,0 +1,380 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "direction_note": "两列各 16 脚（含末端 NC）；图中 USB 端朝上（x=0）：左列 J3 为 NC→GND，右列 J1 为 NC→3V3；与实拍、3D 顶视同向",
+    "top_note": "USB-C 端（x=0）",
+    "bottom_note": "天线/模组端"
+  },
+  "board": {
+    "width_mm": 25.4,
+    "height_mm": 51.8,
+    "orientation": "双 USB-C 朝上（x=0 端），模组朝下"
+  },
+  "verified": true,
+  "verified_note": "顺序按乐鑫官方 v1.2 引脚表录入；官方表在「第 11/12 脚」处跨页，这两脚按 pin layout 图补为 GPIO9 与 5V，接线前对一下丝印。",
+  "source_note": "Espressif 官方 ESP32-C6-DevKitC-1 v1.2 Header Block + Pin Layout · 2026-12-15 录入",
+  "interfaces": {
+    "i2c": {
+      "scl": "7",
+      "sda": "6"
+    },
+    "uart": {
+      "tx": "tx",
+      "rx": "rx"
+    }
+  },
+  "pins": [
+    {
+      "id": "3v3-1",
+      "silkscreen": "3V3",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "rst",
+      "silkscreen": "RST",
+      "functions": [
+        "reset"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "4",
+      "silkscreen": "4",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog",
+        "strap"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 4
+    },
+    {
+      "id": "5",
+      "silkscreen": "5",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog",
+        "strap"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 5
+    },
+    {
+      "id": "6",
+      "silkscreen": "6",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 6
+    },
+    {
+      "id": "7",
+      "silkscreen": "7",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 7
+    },
+    {
+      "id": "0",
+      "silkscreen": "0",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 0
+    },
+    {
+      "id": "1",
+      "silkscreen": "1",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 1
+    },
+    {
+      "id": "8",
+      "silkscreen": "8",
+      "functions": [
+        "digital",
+        "pwm",
+        "strap",
+        "rgb"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 8
+    },
+    {
+      "id": "10",
+      "silkscreen": "10",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 10
+    },
+    {
+      "id": "11",
+      "silkscreen": "11",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 11
+    },
+    {
+      "id": "2",
+      "silkscreen": "2",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 2
+    },
+    {
+      "id": "3",
+      "silkscreen": "3",
+      "functions": [
+        "digital",
+        "pwm",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "gpio": 3
+    },
+    {
+      "id": "5v-1",
+      "silkscreen": "5V",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd-1",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "gnd-2",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "tx",
+      "silkscreen": "TX",
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 16
+    },
+    {
+      "id": "rx",
+      "silkscreen": "RX",
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 17
+    },
+    {
+      "id": "15",
+      "silkscreen": "15",
+      "functions": [
+        "digital",
+        "pwm",
+        "strap"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 15
+    },
+    {
+      "id": "23",
+      "silkscreen": "23",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 23
+    },
+    {
+      "id": "22",
+      "silkscreen": "22",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 22
+    },
+    {
+      "id": "21",
+      "silkscreen": "21",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 21
+    },
+    {
+      "id": "20",
+      "silkscreen": "20",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 20
+    },
+    {
+      "id": "19",
+      "silkscreen": "19",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 19
+    },
+    {
+      "id": "18",
+      "silkscreen": "18",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 18
+    },
+    {
+      "id": "9",
+      "silkscreen": "9",
+      "functions": [
+        "digital",
+        "pwm",
+        "strap"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 9
+    },
+    {
+      "id": "gnd-3",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "label": "GND",
+      "note": "接地"
+    },
+    {
+      "id": "13",
+      "silkscreen": "13",
+      "functions": [
+        "digital",
+        "pwm",
+        "usb"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 13
+    },
+    {
+      "id": "12",
+      "silkscreen": "12",
+      "functions": [
+        "digital",
+        "pwm",
+        "usb"
+      ],
+      "side": "b",
+      "confidence": "high",
+      "gpio": 12
+    },
+    {
+      "id": "gnd-4",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "nc-1",
+      "silkscreen": "NC",
+      "side": "a",
+      "functions": [],
+      "confidence": "high",
+      "note": "空脚（No connection）"
+    },
+    {
+      "id": "nc-2",
+      "silkscreen": "NC",
+      "side": "b",
+      "functions": [],
+      "confidence": "high",
+      "note": "空脚（No connection）"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

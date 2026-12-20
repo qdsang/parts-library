@@ -1,0 +1,210 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-esp32-c6-devkitc-1
+name: ESP32-C6-DevKitC-1
+aliases: [C6 DevKitC-1, ESP32-C6 开发板, WiFi6 开发板]
+category: mcu
+subcategory: dev-board
+tags: [3.3V域, wifi6, ble5, zigbee, thread, matter, 双usb-c, RISC-V]
+status: partial
+identity:
+  vendor: Espressif 乐鑫
+  chip: ESP32-C6-WROOM-1
+  series: ESP32-C6
+  note: 带 802.15.4 的那颗（Zigbee/Thread/Matter 全支持），而且有 WiFi 6。两个 USB-C：一个接板载桥，一个是芯片原生 USB。想自己搭 Matter 网关，这块比 C3 合适。
+specs:
+  - key: mcu
+    label: 主控
+    value: ESP32-C6-WROOM-1
+    source: official
+    verified_at: null
+    note: 模组内 8MB Flash（N8 版）
+  - key: cores
+    label: 核心
+    value: 单核 RISC-V
+    unit: 160MHz
+    source: official
+    verified_at: null
+    note: 另有低功耗 LP 核
+  - key: sram
+    label: 片内 SRAM
+    value: '512'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: rom
+    label: ROM
+    value: '320'
+    unit: KB
+    source: official
+    verified_at: null
+  - key: wifi
+    label: 无线
+    value: WiFi 6 (802.11ax) 2.4G + BLE 5 + 802.15.4
+    source: official
+    verified_at: null
+    note: 802.15.4 意味着 Zigbee 3.0 / Thread 1.3 / Matter 都能跑
+  - key: usb
+    label: USB
+    value: 2 × USB-C（UART + 原生）
+    source: official
+    verified_at: null
+  - key: gpio
+    label: GPIO
+    value: '30'
+    source: official
+    verified_at: null
+    note: 含 LP GPIO
+  - key: adc
+    label: ADC
+    value: 7 × 12bit
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 2 × 15 排针（2.54）
+    logic_voltage: 3.3
+    input_voltage: [5, 5]
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 35
+      wifi_tx_peak: 340
+    note: 有 J5 跳帽可串电流表量模组电流；拔掉跳帽模组就断供，正常用要装回。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 32
+    note: 板 51.8×25.4mm，排针 2×16 @2.54、排距 22.86（官方用户指南 J1/J3 各 16 脚，含末端 NC）
+capabilities:
+  digital: [[全部引出脚, GPIO0–23 中的可用部分]]
+  pwm: [[全部输出脚, LEDC 6 通道]]
+  analog: [[ADC1, GPIO0–6]]
+  other: [[802.15.4, Zigbee / Thread / Matter], [SDIO, GPIO18–23 可做 SDIO 从机]]
+buses:
+  i2c:
+    sda: GPIO6
+    scl: GPIO7
+    voltage: 3.3
+    note: LP_I2C 默认脚，也可任意映射
+  uart:
+    rx: GPIO17
+    tx: GPIO16
+    voltage: 3.3
+    note: UART0 接板载桥
+  spi:
+    sck: GPIO6
+    miso: GPIO7
+    mosi: null
+    cs: null
+    note: FSPI 与 LP_I2C 复用同两脚，别同时开
+builtin:
+  - type: rgb-led
+    pin: GPIO8
+    note: WS2812 一颗
+  - type: button-boot
+    pin: GPIO9
+    note: BOOT 键
+  - type: button-reset
+    pin: null
+    note: RST 键
+breakout:
+  exposed_count: 32
+  exposed: ['3V3', 'RST', '4', '5', '6', '7', '0', '1', '8', '10', '11', '2', '3', '5V', 'GND', 'GND', 'TX', 'RX', '15', '23', '22', '21', '20', '19', '18', '9', 'GND', '13', '12', 'GND', 'NC', 'NC']
+  reserved:
+    - pin: GPIO7 等
+      reason: 部分脚与 Flash/PSRAM 复用，扩展版另算
+  note: 丝印是裸数字（0、4、15…），和 S3 板一致；两列都有 5V 与 GND 各一。
+dimensions:
+  length: 51.8
+  width: 25.4
+  height: 4.96
+  weight: 9
+  bbox_tolerance: 0.6
+  note: 板框来自 c6.dxf；高度 4.96 = 板 1.6 + 模组 3.1 + 屏蔽罩 0.25，裸板口径不含排针（排针高另算 8.5）
+mechanical:
+  # 板框来自乐鑫 c6.dxf（去重后 25.40×51.80，面积与外接矩形一致）；
+  # 排针孔位来自乐鑫官方《ESP32-C6-DevKitC-1 尺寸图 v1.2》PDF 的图注：
+  #   25.40 / 51.80 / 22.86（排距）/ 18.00（模组宽）/ 2.54（脚距）/ 1.27（模组半孔）/ 12.125（USB 端到末针）
+  # DXF 里一个 2.54 排针通孔都没画（图上 1.27 间距、0.98×1.58 的是模组半孔），所以孔位是从尺寸图推的
+  grade: surveyed
+  source: { name: 乐鑫 ESP32-C6-DevKitC-1 尺寸图 v1.2 + 用户指南 J1/J3 引脚表 + c6.dxf, checked_at: 2026-12-20, note: 板框出 DXF；32 个排针孔（每侧 16 含 NC）出尺寸图 PDF v1.2；引脚名逐脚按官方用户指南录入 }
+  outline: { shape: rounded_rect, length_mm: 51.8, width_mm: 25.4, corner_r_mm: 0.5, corner_r_source: derived }
+  thickness_mm: 1.6
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  headers:
+    rows: 2
+    count: 16
+    pitch_mm: 2.54
+    row_gap_mm: 22.86
+    first_x_mm: 12.125
+    drill_d_mm: 1.0
+    drill_source: assumed
+    pin_height_mm: 8.5
+    render_pins: true
+    pins_shown_by_default: false
+    source: drawing
+    pin_order:
+      side_a_row: low
+      side_a_reversed: true
+      side_b_reversed: true
+      matched: "32/32"
+  note: 板框与孔位都有出处：板框 51.8×25.4 来自 c6.dxf，排针 2×16 @2.54、排距 22.86、首针距 USB 端 12.125 来自官方尺寸图（v1.2 图面每侧 16 个焊盘，含末端 NC）；钻孔 ø1.0 为推定值。引脚名已按官方用户指南 J1/J3 表逐脚核对（含 NC 空脚），图中 USB 端朝上时右列 J1 倒序、左列 J3 倒序。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  # 板框走 mechanical（shape: pcb 按它挖孔）。这块板的图纸没画排针通孔，
+  # 所以板子是实心的；模组、USB、按键的位置按图纸焊盘反推，属示意。
+  geometry:
+    - { shape: pcb, name: pcb, at: [0, 0, 0], color: [0.055, 0.06, 0.075], metallic: 0.2, roughness: 0.6 }
+    - { shape: box, name: module, at: [12.75, 2.35, 0], size: [25.5, 3.1, 18], color: [0.72, 0.73, 0.75], metallic: 0.8, roughness: 0.35 }
+    - { shape: box, name: module-shield, at: [8.5, 4.03, 0], size: [15, 0.25, 13], color: [0.86, 0.87, 0.88], metallic: 0.6, roughness: 0.4 }
+    - { shape: box, name: usb-uart, at: [-21.4, 2.2, 5.7], size: [8.6, 3.2, 7.4], color: [0.16, 0.165, 0.18], metallic: 0.3, roughness: 0.5 }
+    - { shape: box, name: usb-uart-mouth, at: [-25.4, 2.2, 5.7], size: [0.6, 1.6, 6.2], color: [0.05, 0.05, 0.06], metallic: 0, roughness: 0.9 }
+    - { shape: box, name: usb-otg, at: [-21.4, 2.2, -5.7], size: [8.6, 3.2, 7.4], color: [0.16, 0.165, 0.18], metallic: 0.3, roughness: 0.5 }
+    - { shape: box, name: usb-otg-mouth, at: [-25.4, 2.2, -5.7], size: [0.6, 1.6, 6.2], color: [0.05, 0.05, 0.06], metallic: 0, roughness: 0.9 }
+    - { shape: box, name: btn-boot, at: [-16.3, 1.35, 8.9], size: [3.6, 1.1, 3.6], color: [0.14, 0.15, 0.16], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: btn-reset, at: [-16.3, 1.35, -8.7], size: [3.6, 1.1, 3.6], color: [0.14, 0.15, 0.16], metallic: 0.2, roughness: 0.7 }
+    - { shape: box, name: led-rgb, at: [2, 1.25, -6.5], size: [2.4, 0.9, 2.4], color: [0.9, 0.9, 0.92], metallic: 0.1, roughness: 0.2 }
+  note: 板框与 30 个排针孔来自 mechanical（板框读 c6.dxf、孔位按官方尺寸图 v1.2 落）；模组、USB、按键位置是从 DXF 焊盘反推的示意值，尺寸取元件标称。
+
+stock:
+  qty: 1
+  location: 元件盒 A-1
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正面：双 USB-C 在顶端、模组在底端（已统一 USB 朝上），丝印 5V GND 9 10 19 20 21 22 23 15 RX TX 3 2 0 可对照
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 斜角：双 USB-C 与 J5 跳帽位置
+price_summary:
+  currency: CNY
+  range: [45, 85]
+  typical: 60
+  checked_at: null
+  note: 经验区间：N8 版 ¥55–70；N16R8 版 ¥75–85。比 C3 贵，贵在 WiFi6 与 802.15.4。
+resources:
+  - type: doc
+    label: ESP32-C6-DevKitC-1 用户指南（含 J1/J3 引脚表）
+    url: "https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+    accessed_at: 2026-12-15
+  - type: drawing
+    label: ESP32-C6-DevKitC-1 尺寸图 v1.2（PDF，尺寸标注出自这里）
+    url: "https://espressif-docs.readthedocs-hosted.com/projects/esp-dev-kits/en/latest/_static/esp32-c6-devkitc-1/schematics/esp32-c6-devkitc-1-dimensions_v1.2.pdf"
+    accessed_at: 2026-12-15
+  - type: drawing
+    label: ESP32-C6-DevKitC-1 PCB 布局图 v1.2（PDF，可看到 2.54 排针焊盘）
+    url: "https://cdn-shop.adafruit.com/product-files/5672/5672_esp32-c6-devkitc-1-pcb-layout.pdf"
+    accessed_at: 2026-12-15
+pinmap: pinmap.json

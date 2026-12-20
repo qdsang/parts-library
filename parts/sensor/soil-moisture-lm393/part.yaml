@@ -1,0 +1,214 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-soil-moisture-lm393
+name: 土壤湿度检测模块
+aliases: [土壤湿度模块, 土壤水分传感器, LM393 土壤, 湿度检测板]
+category: sensor
+subcategory: moisture
+tags: [LM393, 模拟+数字双输出, 电位器调阈值, 农业, 双板]
+status: draft
+identity:
+  vendor: 多家
+  chip: LM393
+  series: 土壤湿度
+  note: 两块板一套：插进土里的叉形探头 + 带 LM393 比较器的转接板。模拟口读湿度，数字口到阈值就翻转，浇花、育苗箱最常用。
+specs:
+  - key: supply
+    label: 供电
+    value: 3.3–5
+    unit: V
+    source: official
+    verified_at: null
+  - key: out
+    label: 输出
+    value: AO 模拟 + DO 数字（阈值可调）
+    source: official
+    verified_at: null
+    note: DO 上有电位器调触发点，拧到灯亮的位置就是阈值
+  - key: current
+    label: 工作电流
+    value: '5'
+    unit: mA
+    source: community
+    verified_at: null
+  - key: probe
+    label: 探头
+    value: 叉形镀镍，约 60×20mm
+    source: community
+    verified_at: null
+    note: 电阻式，长期插土会电解腐蚀，两三年换一次；讲究的用电容式
+interfaces:
+  electrical:
+    connector: 4P 排针（2.54）+ 2P 探头接口
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 5
+      peak: 8
+    note: AO 输出的是分压电压，干土接近 VCC、湿土往下掉；接 3.3V 主控的 ADC 时用 3.3V 供电，别用 5V，否则超量程。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 4
+    note: 比较器板 32×14mm，探头另算；两板用 2 根杜邦线连
+capabilities:
+  analog: true
+  digital: true
+dimensions:
+  length: 32
+  width: 14
+  height: 8
+  weight: 5
+  bbox_tolerance: 1.5
+  note: 比较器板常见外形（含蓝色电位器高度）；探头板 60×20mm 不在这个框内
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 32
+    width_mm: 14
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 8.5
+      "y": 7
+      d: 3.2
+      label: M1
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 4
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 3.19
+    first_x_mm: 2.5
+    single_side: a
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 4/4
+  caveat: HW-103 比较器板 32×14：4 针在左端短边沿板宽排（从正面看左→右 VCC/GND/DO/AO；丝印被排针遮挡，插线前核对）；右端另有 2 针探头接口（3D 示意块）；仅 1 个 Ø3.2 大孔在排针旁 x≈8.5、宽向居中（远端小圆是过孔/测试点，不是安装孔）。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color:
+        - 0.13
+        - 0.3
+        - 0.6
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: header
+      at:
+        - -11
+        - 2.25
+        - 0
+      size:
+        - 7.6
+        - 2.5
+        - 2.5
+      color:
+        - 0.08
+        - 0.08
+        - 0.09
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: term
+      at:
+        - 12.8
+        - 2.25
+        - 0
+      size:
+        - 3
+        - 2.5
+        - 7.6
+      color:
+        - 0.08
+        - 0.08
+        - 0.09
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: pot
+      at:
+        - 2.5
+        - 3.4
+        - 0
+      size:
+        - 8
+        - 8
+        - 8
+      color:
+        - 0.16
+        - 0.42
+        - 0.85
+      metallic: 0.15
+      roughness: 0.55
+    - shape: box
+      name: ic
+      at:
+        - -4
+        - 1.5
+        - -3
+      size:
+        - 4
+        - 0.9
+        - 4
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0.25
+      roughness: 0.5
+  note: 蓝板 + 一端 4 针 + 另一端 2 针探头口 + 中间蓝色电位器 + LM393。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 斜视：蓝色电位器居中，一端 4 针（VCC/GND/DO/AO），另一端 2 针接探头
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 标注了 LM393 与调阈值电位器的位置
+price_summary:
+  currency: CNY
+  range: [1.5, 5]
+  typical: 2.5
+  checked_at: null
+  note: 经验区间：模块+探头套装 ¥1.5–3.5，带线焊好 ¥4–5。
+resources:
+  - type: datasheet
+    label: TI LM393 数据手册
+    url: "https://www.ti.com/product/LM393"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: Arduino 土壤湿度传感器接线与标定（模拟值换算）
+    url: "https://arduinointro.com/articles/projects/arduino-soil-moisture-sensor-project-code-setup-and-tips-for-beginners"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

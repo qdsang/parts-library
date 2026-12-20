@@ -1,0 +1,170 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: comm-txs0108e-level-shifter
+name: TXS0108E 8 路电平转换模块
+aliases: [TXS0108E, 电平转换模块, 8 路电平转换, 3.3V 转 5V, HW-221]
+category: comm
+subcategory: level-shifter
+tags: [8 路, 双向, 1.8-5V, 自动方向, 全双工]
+status: draft
+identity:
+  vendor: TI（芯片）/ 多家载板
+  chip: TXS0108E
+  series: TXS0108E
+  note: 3.3V 的 ESP32 和 5V 的传感器／LCD／老模块之间架桥。自动判方向，不用额外 DIR 脚，比 BSS138 那种分立方案快得多。
+specs:
+  - key: channels
+    label: 通道
+    value: 8 路双向
+    source: official
+    verified_at: null
+  - key: va
+    label: A 侧电压 VA
+    value: 1.2–3.6
+    unit: V
+    source: official
+    verified_at: null
+  - key: vb
+    label: B 侧电压 VB
+    value: 1.65–5.5
+    unit: V
+    source: official
+    verified_at: null
+    note: VA 必须 ≤ VB，别反接
+  - key: rate
+    label: 最高速率
+    value: '60'
+    unit: Mbps
+    source: official
+    verified_at: null
+    note: 推挽 60Mbps、开漏 2Mbps（I2C 走的就是开漏）
+  - key: current
+    label: 单路驱动
+    value: '20'
+    unit: mA
+    source: official
+    verified_at: null
+  - key: oe
+    label: OE
+    value: 高有效使能
+    source: official
+    verified_at: null
+    note: 拉低进高阻；不接会飘，建议直接接 VA 或 IO 控
+interfaces:
+  electrical:
+    connector: 2×10 排针（2.54，两侧对排）
+    logic_voltage: 3.3
+    input_voltage: [1.8, 5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 0.02
+      peak: 10
+    note: 两侧各自供电，A 侧接 3.3V、B 侧接 5V，两侧地必须共。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 20
+    note: 板 26×16mm，四角两个定位孔；排针默认不焊
+capabilities:
+  digital: true
+buses: [i2c, spi, uart]
+dimensions:
+  length: 26
+  width: 16
+  height: 3.5
+  weight: 3
+  bbox_tolerance: 1
+  note: 常见 HW-221 蓝板外形；不同批次长度可能 25–27mm
+mechanical:
+  grade: approximate
+  source:
+    name: 常见 HW-221 蓝板外形（实物图比例）
+    note: 长宽按这批板的通用版式给，板厚 1.6、孔位按 2.54 推算
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 26, width_mm: 16 }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 3.5, y: 13.0, d: 3.0, label: M1, pos_source: derived }
+    - { x: 22.5, y: 3.0, d: 3.0, label: M2, pos_source: derived }
+  headers:
+    rows: 2
+    count: 10
+    pitch_mm: 2.54
+    first_x_mm: 2.5
+    row_gap_mm: 13.4
+    drill_d_mm: 1.0
+    drill_source: assumed
+    source: derived
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order: { side_a_row: low, side_a_reversed: false }
+  caveat: "安装孔只有两个、对角布置（左上 + 右下），Ø3.0，孔心距边约 3.5mm —— 实物照是斜视的，孔心只能算到 ±0.5mm；两列共 20 个圆盘是排针孔，不是安装孔。外形 26×16 为资料值，板厚按 1.6 推定。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.13, 0.3, 0.6]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: header
+      at: [0, 2.25, 6.7]
+      size: [25.4, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: header
+      at: [0, 2.25, -6.7]
+      size: [25.4, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: chip
+      at: [-0.6, 1.5, 0]
+      size: [4.4, 0.9, 5]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+  note: 蓝板 + 两侧各 10 针 + TSSOP-20 芯片。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正面俯视：丝印 VA/A1…A8/OE 与 VB/B1…B8/GND，芯片居中
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 附赠两排 10 针排针，默认不焊
+price_summary:
+  currency: CNY
+  range: [3, 8]
+  typical: 4.5
+  checked_at: null
+  note: 经验区间：裸板 ¥3–5，焊好排针 ¥6–8。
+resources:
+  - type: datasheet
+    label: TI TXS0108E 数据手册
+    url: "https://www.ti.com/product/TXS0108E"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: Adafruit 8 通道双向电平转换说明（原理与注意点）
+    url: "https://learn.adafruit.com/adafruit-8-channel-bi-directional-logic-level-converter"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

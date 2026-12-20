@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 616" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="49.0" y="38" width="320.0" height="520.0" rx="20.0" fill="url(#pcbGrad)"/><rect x="49.0" y="38" width="320.0" height="520.0" rx="20.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  <g class="mount-hole" data-mount-hole="M1"><circle cx="109.0" cy="108.0" r="35.6" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="2.8"/><circle cx="109.0" cy="108.0" r="30.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="mount-hole" data-mount-hole="M2"><circle cx="309.0" cy="488.0" r="35.6" fill="rgba(201,162,39,.30)" stroke="#c9a227" stroke-width="2.8"/><circle cx="309.0" cy="488.0" r="30.0" fill="#0b120e" stroke="#7d6415" stroke-width=".8"/></g>
+  <g class="pin" data-pin="a-va"><circle class="pad-ring" cx="343.0" cy="88.0" r="16.4"/><circle class="pad-hole" cx="343.0" cy="88.0" r="9.0"/><circle class="pad-hit" cx="343.0" cy="88.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a1"><circle class="pad-ring" cx="343.0" cy="138.8" r="16.4"/><circle class="pad-hole" cx="343.0" cy="138.8" r="9.0"/><circle class="pad-hit" cx="343.0" cy="138.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a2"><circle class="pad-ring" cx="343.0" cy="189.6" r="16.4"/><circle class="pad-hole" cx="343.0" cy="189.6" r="9.0"/><circle class="pad-hit" cx="343.0" cy="189.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a3"><circle class="pad-ring" cx="343.0" cy="240.4" r="16.4"/><circle class="pad-hole" cx="343.0" cy="240.4" r="9.0"/><circle class="pad-hit" cx="343.0" cy="240.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a4"><circle class="pad-ring" cx="343.0" cy="291.2" r="16.4"/><circle class="pad-hole" cx="343.0" cy="291.2" r="9.0"/><circle class="pad-hit" cx="343.0" cy="291.2" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a5"><circle class="pad-ring" cx="343.0" cy="342.0" r="16.4"/><circle class="pad-hole" cx="343.0" cy="342.0" r="9.0"/><circle class="pad-hit" cx="343.0" cy="342.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a6"><circle class="pad-ring" cx="343.0" cy="392.8" r="16.4"/><circle class="pad-hole" cx="343.0" cy="392.8" r="9.0"/><circle class="pad-hit" cx="343.0" cy="392.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a7"><circle class="pad-ring" cx="343.0" cy="443.6" r="16.4"/><circle class="pad-hole" cx="343.0" cy="443.6" r="9.0"/><circle class="pad-hit" cx="343.0" cy="443.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-a8"><circle class="pad-ring" cx="343.0" cy="494.4" r="16.4"/><circle class="pad-hole" cx="343.0" cy="494.4" r="9.0"/><circle class="pad-hit" cx="343.0" cy="494.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="a-oe"><circle class="pad-ring" cx="343.0" cy="545.2" r="16.4"/><circle class="pad-hole" cx="343.0" cy="545.2" r="9.0"/><circle class="pad-hit" cx="343.0" cy="545.2" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-vb"><circle class="pad-ring" cx="75.0" cy="88.0" r="16.4"/><circle class="pad-hole" cx="75.0" cy="88.0" r="9.0"/><circle class="pad-hit" cx="75.0" cy="88.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b1"><circle class="pad-ring" cx="75.0" cy="138.8" r="16.4"/><circle class="pad-hole" cx="75.0" cy="138.8" r="9.0"/><circle class="pad-hit" cx="75.0" cy="138.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b2"><circle class="pad-ring" cx="75.0" cy="189.6" r="16.4"/><circle class="pad-hole" cx="75.0" cy="189.6" r="9.0"/><circle class="pad-hit" cx="75.0" cy="189.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b3"><circle class="pad-ring" cx="75.0" cy="240.4" r="16.4"/><circle class="pad-hole" cx="75.0" cy="240.4" r="9.0"/><circle class="pad-hit" cx="75.0" cy="240.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b4"><circle class="pad-ring" cx="75.0" cy="291.2" r="16.4"/><circle class="pad-hole" cx="75.0" cy="291.2" r="9.0"/><circle class="pad-hit" cx="75.0" cy="291.2" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b5"><circle class="pad-ring" cx="75.0" cy="342.0" r="16.4"/><circle class="pad-hole" cx="75.0" cy="342.0" r="9.0"/><circle class="pad-hit" cx="75.0" cy="342.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b6"><circle class="pad-ring" cx="75.0" cy="392.8" r="16.4"/><circle class="pad-hole" cx="75.0" cy="392.8" r="9.0"/><circle class="pad-hit" cx="75.0" cy="392.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b7"><circle class="pad-ring" cx="75.0" cy="443.6" r="16.4"/><circle class="pad-hole" cx="75.0" cy="443.6" r="9.0"/><circle class="pad-hit" cx="75.0" cy="443.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-b8"><circle class="pad-ring" cx="75.0" cy="494.4" r="16.4"/><circle class="pad-hole" cx="75.0" cy="494.4" r="9.0"/><circle class="pad-hit" cx="75.0" cy="494.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="b-gnd"><circle class="pad-ring" cx="75.0" cy="545.2" r="16.4"/><circle class="pad-hole" cx="75.0" cy="545.2" r="9.0"/><circle class="pad-hit" cx="75.0" cy="545.2" r="23.4" fill="transparent"/></g>
+  
+  <text class="pad-label" x="37.0" y="91.0" text-anchor="end" style="font-size:11.2px">VB</text>
+  <text class="pad-label" x="37.0" y="141.8" text-anchor="end" style="font-size:11.2px">B1</text>
+  <text class="pad-label" x="37.0" y="192.6" text-anchor="end" style="font-size:11.2px">B2</text>
+  <text class="pad-label" x="37.0" y="243.4" text-anchor="end" style="font-size:11.2px">B3</text>
+  <text class="pad-label" x="37.0" y="294.2" text-anchor="end" style="font-size:11.2px">B4</text>
+  <text class="pad-label" x="37.0" y="345.0" text-anchor="end" style="font-size:11.2px">B5</text>
+  <text class="pad-label" x="37.0" y="395.8" text-anchor="end" style="font-size:11.2px">B6</text>
+  <text class="pad-label" x="37.0" y="446.6" text-anchor="end" style="font-size:11.2px">B7</text>
+  <text class="pad-label" x="37.0" y="497.4" text-anchor="end" style="font-size:11.2px">B8</text>
+  <text class="pad-label" x="37.0" y="548.2" text-anchor="end" style="font-size:11.2px">GND</text>
+  <text class="pad-label" x="381.0" y="91.0" text-anchor="start" style="font-size:11.2px">VA</text>
+  <text class="pad-label" x="381.0" y="141.8" text-anchor="start" style="font-size:11.2px">A1</text>
+  <text class="pad-label" x="381.0" y="192.6" text-anchor="start" style="font-size:11.2px">A2</text>
+  <text class="pad-label" x="381.0" y="243.4" text-anchor="start" style="font-size:11.2px">A3</text>
+  <text class="pad-label" x="381.0" y="294.2" text-anchor="start" style="font-size:11.2px">A4</text>
+  <text class="pad-label" x="381.0" y="345.0" text-anchor="start" style="font-size:11.2px">A5</text>
+  <text class="pad-label" x="381.0" y="395.8" text-anchor="start" style="font-size:11.2px">A6</text>
+  <text class="pad-label" x="381.0" y="446.6" text-anchor="start" style="font-size:11.2px">A7</text>
+  <text class="pad-label" x="381.0" y="497.4" text-anchor="start" style="font-size:11.2px">A8</text>
+  <text class="pad-label" x="381.0" y="548.2" text-anchor="start" style="font-size:11.2px">OE</text>
+
+  <text class="edge-note" x="209" y="18" text-anchor="middle">↑ TXS0108E 8 路电平转换模块 · x=0 端</text>
+  
+  
+  <text class="note" x="209" y="588" text-anchor="middle">俯视 · 元件面朝上 · 板框 26 × 16 mm</text>
+  <text class="note" x="209" y="604" text-anchor="middle">孔位/排针按机械数据：常见 HW-221 蓝板外形（实物图比例）</text>
+</svg>

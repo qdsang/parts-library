@@ -1,0 +1,166 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: power-buck-xl1509
+name: XL1509 可调降压模块（迷你版）
+aliases: [XL1509, 迷你降压模块, 5-40V 转 1.2-35V, 2A 降压]
+category: power
+subcategory: buck
+tags: [可调输出, 5-40V 输入, 2A, 电位器调压, 小体积]
+status: draft
+identity:
+  vendor: 芯龙（XLSEMI）/ 多家载板
+  chip: XL1509-ADJ
+  series: XL1509
+  note: 比 LM2596 小一圈、发热也小一点，还带个电位器能拧电压。12V 转 5V、24V 转 9V 这类差价常用的就是它。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 5–40
+    unit: V
+    source: official
+    verified_at: null
+  - key: vout
+    label: 输出电压
+    value: 1.2–35（电位器可调）
+    unit: V
+    source: official
+    verified_at: null
+    note: 出厂一般拧在 5V 附近；调压前先接万用表，别直接接负载
+  - key: current
+    label: 输出电流
+    value: 2（持续 1.5 建议）
+    unit: A
+    source: official
+    verified_at: null
+    note: 超过 1.5A 要吹风；标称 3A 的是加大散热片的版本
+  - key: freq
+    label: 开关频率
+    value: 150
+    unit: kHz
+    source: official
+    verified_at: null
+  - key: eff
+    label: 效率
+    value: 约 85
+    unit: '%'
+    source: community
+    verified_at: null
+  - key: size
+    label: 板尺寸
+    value: 22.3×16.8
+    unit: mm
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 4 个焊盘（IN+ / IN- / OUT+ / OUT-）
+    logic_voltage: 5
+    input_voltage: [5, 40]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 5
+      peak: 2000
+    note: 没有防反接；输入端并个 TVS 或串肖特基更稳。调压电位器是单圈，拧过头会跳到 35V。
+  mechanical:
+    mount: pad
+    header_pitch: null
+    pin_count: 4
+    note: 板 22.3×16.8mm，四角焊盘孔；电感与电解电容占高度约 7mm
+capabilities: {}
+dimensions:
+  length: 22.3
+  width: 16.8
+  height: 7
+  weight: 3
+  bbox_tolerance: 1
+  note: 带标注图为 22.3×16.8mm；含电感高约 7mm
+mechanical:
+  grade: approximate
+  source:
+    name: 卖家图标注 22.3 × 16.8 mm
+    note: 长宽取标注值；板厚 1.2、四角焊盘孔按 M2 给，没量实物
+    checked_at: 2026-12-16
+  outline: { shape: rect, length_mm: 22.3, width_mm: 16.8 }
+  thickness_mm: 1.2
+  thickness_source: assumed
+  mount_holes_source: derived
+  mount_holes:
+    - { x: 2.2, y: 2.2, d: 2.2 }
+    - { x: 20.1, y: 2.2, d: 2.2 }
+    - { x: 2.2, y: 14.6, d: 2.2 }
+    - { x: 20.1, y: 14.6, d: 2.2 }
+  caveat: "四角是焊盘孔；电位器位置在长边中段，做壳要留调节口。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.1, 0.36, 0.2]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: cyl
+      name: ind
+      at: [2, 4.2, 1]
+      r: 3.2
+      h: 6
+      axis: y
+      color: [0.16, 0.16, 0.17]
+      metallic: 0.2
+      roughness: 0.85
+    - shape: cyl
+      name: cap
+      at: [-4.5, 3.5, -2]
+      r: 2.4
+      h: 5.6
+      axis: y
+      color: [0.12, 0.14, 0.2]
+      metallic: 0.5
+      roughness: 0.5
+    - shape: box
+      name: ic
+      at: [-4, 1.6, 4.5]
+      size: [4.4, 1.2, 3.6]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: box
+      name: pot
+      at: [7.5, 1.8, 4]
+      size: [3.2, 1.6, 3.2]
+      color: [0.55, 0.42, 0.2]
+      metallic: 0.7
+      roughness: 0.5
+  note: 绿板 + 贴片电感 + 电解电容 + XL1509 + 蓝色单圈电位器 + 四角焊盘孔。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 高清正面：绿板、470 电感、25V 47µF 电容、XL1509 与电位器
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 22.3×16.8mm，四角焊盘与 IN+/OUT+ 丝印可见
+price_summary:
+  currency: CNY
+  range: [2, 6]
+  typical: 3
+  checked_at: null
+  note: 经验区间：单只 ¥2–4（优信标 ¥3.1），带散热片版 ¥6–8。
+resources:
+  - type: datasheet
+    label: XL1509 数据手册（芯龙）
+    url: "https://www.xlsemi.com/datasheet/XL1509%20datasheet.pdf"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../schema/pinmap.schema.json",
+  "board": {
+    "width_mm": 18,
+    "height_mm": 23.5,
+    "orientation": "USB-C 朝上（x=0 端），元件面朝上"
+  },
+  "orientation": "USB-C 朝上，元件面朝观察者；左右各 9 个半孔焊盘",
+  "units": "mm",
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 20,
+    "direction_note": "USB-C 朝上；左侧一列 TX→GPIO7，右侧一列 5V→GPIO8",
+    "top_note": "USB-C 端（x=0）",
+    "bottom_note": "末端"
+  },
+  "verified": true,
+  "verified_note": "丝印顺序与 GPIO 映射依据 espboards.dev 的 pinout（据 ESP32-S3 数据手册 v2.2 绘制）及其正视图丝印，并与 teachmemicro 的 GPIO 对照表交叉核对，两处在 TX=GPIO43、RX=GPIO44、1=GPIO1 上一致。焊盘位置按正视图排布；不同批次丝印可能整体错位，接线前建议拿万用表核一个脚。",
+  "canvas": {
+    "width_mm": 18,
+    "height_mm": 22.5,
+    "px_per_mm": 20,
+    "width_px": 360,
+    "height_px": 450,
+    "view_box": {
+      "w": 560,
+      "h": 640
+    },
+    "offset_x": 100,
+    "offset_y": 90,
+    "render": "board.svg"
+  },
+  "_note": "两侧各 9 个侧排针，合计 18 个。底面另有 20 个 castellated 焊盘（GPIO14-18、21、33-42、45-48），不在本图范围内。坐标单位是板内像素（1mm = 20px），渲染时再加 offset。",
+  "capabilities": {
+    "数字": "任意 GPIO 可做数字输入输出",
+    "ADC": "GPIO1-10 走 ADC1，GPIO11-13 走 ADC2；开 Wi-Fi 时 ADC2 不可用",
+    "PWM": "LEDC 外设 8 个通道，可任意分配到 GPIO",
+    "中断": "任意 GPIO 支持外部中断",
+    "I2C": "软件映射到任意 GPIO，社区常见用 8/9",
+    "UART": "UART0 固定 GPIO43(TX)/GPIO44(RX)"
+  },
+  "interfaces": {
+    "i2c": {
+      "scl": "9",
+      "sda": "8"
+    },
+    "uart": {
+      "tx": "TX",
+      "rx": "RX"
+    }
+  },
+  "pins": [
+    {
+      "id": "TX",
+      "silkscreen": "TX",
+      "gpio": 43,
+      "side": "left",
+      "order": 1,
+      "x": 22,
+      "y": 22,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "confidence": "high",
+      "note": "UART0 TX。默认串口日志输出，占用后调试口就没了。"
+    },
+    {
+      "id": "RX",
+      "silkscreen": "RX",
+      "gpio": 44,
+      "side": "left",
+      "order": 2,
+      "x": 22,
+      "y": 72.8,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "uart"
+      ],
+      "confidence": "high",
+      "note": "UART0 RX。串口下载模式靠它，占用后不能用 UART 烧录。"
+    },
+    {
+      "id": "1",
+      "silkscreen": "1",
+      "gpio": 1,
+      "side": "left",
+      "order": 3,
+      "x": 22,
+      "y": 123.6,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH0。无启动职责，随便用。"
+    },
+    {
+      "id": "2",
+      "silkscreen": "2",
+      "gpio": 2,
+      "side": "left",
+      "order": 4,
+      "x": 22,
+      "y": 174.4,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH1。"
+    },
+    {
+      "id": "3",
+      "silkscreen": "3",
+      "gpio": 3,
+      "side": "left",
+      "order": 5,
+      "x": 22,
+      "y": 225.2,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt",
+        "strapping"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH2，strapping 脚。只在烧了 EFUSE_STRAP_JTAG_SEL 之后才影响启动，之前会被忽略。"
+    },
+    {
+      "id": "4",
+      "silkscreen": "4",
+      "gpio": 4,
+      "side": "left",
+      "order": 6,
+      "x": 22,
+      "y": 276,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH3。"
+    },
+    {
+      "id": "5",
+      "silkscreen": "5",
+      "gpio": 5,
+      "side": "left",
+      "order": 7,
+      "x": 22,
+      "y": 326.8,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH4。"
+    },
+    {
+      "id": "6",
+      "silkscreen": "6",
+      "gpio": 6,
+      "side": "left",
+      "order": 8,
+      "x": 22,
+      "y": 377.6,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH5。"
+    },
+    {
+      "id": "7",
+      "silkscreen": "7",
+      "gpio": 7,
+      "side": "left",
+      "order": 9,
+      "x": 22,
+      "y": 428.4,
+      "label_anchor": "left",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH6。"
+    },
+    {
+      "id": "5V",
+      "silkscreen": "5V",
+      "gpio": null,
+      "side": "right",
+      "order": 1,
+      "x": 338,
+      "y": 22,
+      "label_anchor": "right",
+      "functions": [
+        "power"
+      ],
+      "confidence": "high",
+      "note": "USB 5V 直连，经过 LDO 之前的电压。可从这里取 5V，但受 LDO 与 USB 供电能力限制。"
+    },
+    {
+      "id": "GND",
+      "silkscreen": "GND",
+      "gpio": null,
+      "side": "right",
+      "order": 2,
+      "x": 338,
+      "y": 72.8,
+      "label_anchor": "right",
+      "functions": [
+        "ground"
+      ],
+      "confidence": "high",
+      "note": "电源地，不受 GPIO 逻辑影响。"
+    },
+    {
+      "id": "3V3",
+      "silkscreen": "3V3",
+      "gpio": null,
+      "side": "right",
+      "order": 3,
+      "x": 338,
+      "y": 123.6,
+      "label_anchor": "right",
+      "functions": [
+        "power"
+      ],
+      "confidence": "high",
+      "note": "LDO 输出，可给外部传感器供电，总电流有限（约 500mA 级别，扣掉芯片自身）。"
+    },
+    {
+      "id": "13",
+      "silkscreen": "13",
+      "gpio": 13,
+      "side": "right",
+      "order": 4,
+      "x": 338,
+      "y": 174.4,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC2_CH2，同时是 FSPI 的 FSPIQ。开 Wi-Fi 时 ADC2 不可用。"
+    },
+    {
+      "id": "12",
+      "silkscreen": "12",
+      "gpio": 12,
+      "side": "right",
+      "order": 5,
+      "x": 338,
+      "y": 225.2,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC2_CH1，同时是 FSPI 的 FSPICLK。开 Wi-Fi 时 ADC2 不可用。"
+    },
+    {
+      "id": "11",
+      "silkscreen": "11",
+      "gpio": 11,
+      "side": "right",
+      "order": 6,
+      "x": 338,
+      "y": 276,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC2_CH0，同时是 FSPI 的 FSPID。开 Wi-Fi 时 ADC2 不可用。"
+    },
+    {
+      "id": "10",
+      "silkscreen": "10",
+      "gpio": 10,
+      "side": "right",
+      "order": 7,
+      "x": 338,
+      "y": 326.8,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH9，同时是 FSPI 的 FSPICS0。"
+    },
+    {
+      "id": "9",
+      "silkscreen": "9",
+      "gpio": 9,
+      "side": "right",
+      "order": 8,
+      "x": 338,
+      "y": 377.6,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt",
+        "i2c-candidate"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH8。社区常拿它当 I2C 的 SCL，软件映射即可。"
+    },
+    {
+      "id": "8",
+      "silkscreen": "8",
+      "gpio": 8,
+      "side": "right",
+      "order": 9,
+      "x": 338,
+      "y": 428.4,
+      "label_anchor": "right",
+      "functions": [
+        "digital",
+        "analog",
+        "pwm",
+        "interrupt",
+        "i2c-candidate"
+      ],
+      "confidence": "high",
+      "note": "ADC1_CH7。社区常拿它当 I2C 的 SDA。"
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "usb-c",
+      "x": 96,
+      "y": 2,
+      "w": 168,
+      "h": 56,
+      "label": "USB-C"
+    },
+    {
+      "type": "chip",
+      "x": 105,
+      "y": 175,
+      "w": 150,
+      "h": 150
+    },
+    {
+      "type": "button",
+      "x": 48,
+      "y": 112,
+      "w": 54,
+      "h": 38,
+      "label": "BOOT"
+    },
+    {
+      "type": "button",
+      "x": 258,
+      "y": 112,
+      "w": 54,
+      "h": 38,
+      "label": "RESET"
+    },
+    {
+      "type": "led-rgb",
+      "x": 288,
+      "y": 352,
+      "w": 38,
+      "h": 38
+    },
+    {
+      "type": "led-pwr",
+      "x": 30,
+      "y": 34,
+      "w": 22,
+      "h": 16
+    },
+    {
+      "type": "antenna",
+      "x": 105,
+      "y": 402,
+      "w": 150,
+      "h": 38
+    }
+  ]
+}

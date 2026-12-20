@@ -1,0 +1,164 @@
+id: sensor-rain-mh-rd
+name: 雨滴传感器模块（MH-RD）
+aliases: [雨滴模块, 雨水传感器, MH-RD, 降雨检测]
+category: sensor
+subcategory: rain
+tags: [雨滴, DO/AO, 双板, 3.3-5V]
+status: draft
+identity:
+  vendor: 多家通用
+  chip: LM393 + 镍层感应板
+  series: null
+  note: 一块控制板 + 一块 54×40 的感应板，靠水的导电性判断。做天窗自动关、晾衣架防雨都能用。
+specs:
+  - key: supply
+    label: 供电
+    value: 3.3–5
+    unit: V
+    source: official
+    verified_at: null
+  - key: out
+    label: 输出
+    value: DO 数字 + AO 模拟
+    source: official
+    verified_at: null
+  - key: area
+    label: 感应板
+    value: 54×40
+    unit: mm
+    source: official
+    verified_at: null
+  - key: size
+    label: 控制板
+    value: 31×14.2
+    unit: mm
+    source: community
+    verified_at: null
+
+interfaces:
+  electrical:
+    connector: 4 针排针（VCC / GND / DO / AO）+ 感应板 2 针
+    logic_voltage: 3.3
+    input_voltage: [3.3, 5]
+    five_v_tolerant: True
+    supply_current_ma:
+      idle: 2
+      peak: 12
+    note: 水越多 AO 电压越高；感应板不能长期通电泡水，会电解腐蚀。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 4
+    note: 控制板 4 针 2.54；感应板另用 2 芯线接，54×40mm 四角有 3mm 孔
+capabilities: {}
+dimensions:
+  length: 31
+  width: 14.2
+  height: 9
+  weight: 6
+  bbox_tolerance: 1.5
+  note: 控制板 31×14.2mm；感应板 54×40mm 另计，本模型只画控制板
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 31
+    width_mm: 14.2
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 23.8
+      "y": 7.1
+      d: 3.5
+      label: M1
+      pos_source: photo
+    - x: 2.5
+      "y": 2.4
+      d: 2.2
+      label: M2
+      pos_source: photo
+    - x: 2.5
+      "y": 11.8
+      d: 2.2
+      label: M3
+      pos_source: photo
+  headers:
+    rows: 1
+    count: 4
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 3.29
+    first_x_mm: 29
+    single_side: a
+    housing: false
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      matched: 4/4
+    extra_groups:
+      - id: probe
+        rows: 1
+        count: 2
+        pitch_mm: 2.54
+        along: z
+        first_z_mm: 5.83
+        first_x_mm: 2
+        single_side: a
+        housing: false
+        drill_d_mm: 1
+        source: photo
+  caveat: MH-RD 控制板 31×14.2：4 针（VCC/GND/DO/AO）在右端短边沿板宽排；左端另有 2 针探头接口（x≈2.0，仅画 2 个 Ø1 脚孔，未命名到 pinmap）；安装孔共 3 个——排针左侧 1 个 Ø3.5 主孔（x≈23.8,y≈7.1），探头端顶部左右两角各 1 个 Ø2.2 孔（x≈2.5，y≈2.4/11.8）。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  note: 控制板：小板 + 电位器 + LM393；4 针接口与左端 2 针探头口只画孔不画塑壳/塑座，避免盖住脚孔和安装孔；感应板不建模。
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.05, 0.15, 0.45]
+    - shape: box
+      name: pot
+      at: [-3, 3.2, 0]
+      size: [6, 4, 6]
+      color: [0.2, 0.35, 0.75]
+      metallic: 0.2
+      roughness: 0.6
+    - shape: box
+      name: ic
+      at: [3.2, 1.4, 0]
+      size: [5, 1.2, 4]
+      color: [0.09, 0.09, 0.1]
+      metallic: 0.2
+      roughness: 0.6
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（带标注）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 图上标 31/14.2mm，另有 54/40mm 的感应板
+price_summary:
+  currency: CNY
+  range: [3, 7]
+  typical: 4.5
+  checked_at: null
+  note: 经验区间：一套（双板）¥3–6。
+resources: []
+pinmap: pinmap.json

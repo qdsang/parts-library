@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>零件库 · DIY 零件档案</title>
+    <meta name="description" content="个人 DIY 零件库：参数、接口、引脚、3D 模型、实物照片与参考价格。" />
+    <meta name="theme-color" content="#f6f4f1" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%BASE_URL%favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <!--seo-->
+    <script>
+      // 兼容旧版 hash 链接：#/p/mcu/xxx → /mcu/xxx/，#/c/motor → /motor/
+      ;(function () {
+        var h = location.hash
+        if (h.indexOf('#/') === 0) {
+          var base = location.pathname.replace(/\/index\.html$/, '')
+          if (base.slice(-1) !== '/') base += '/'
+          var rel = h.slice(2).replace(/^p\//, '').replace(/^c\//, '')
+          location.replace(base + rel + location.search)
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

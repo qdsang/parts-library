@@ -1,0 +1,99 @@
+{
+  "layout": {
+    "type": "dual",
+    "pitch_mm": 2.54,
+    "px_per_mm": 12,
+    "span_mm": 7.62,
+    "anchor": "end",
+    "column_x": [
+      0.36,
+      0.64
+    ],
+    "direction_note": "2×4 排针在板一端（天线朝外），板内位置为示意"
+  },
+  "board": {
+    "width_mm": 15,
+    "height_mm": 29,
+    "orientation": "NRF24L01+"
+  },
+  "verified": false,
+  "verified_note": "2×4 排针顺序在不同批次上有镜像差异，接线前对着模块背面丝印核一遍。",
+  "source_note": "引脚定义依据 Nordic nRF24L01+ 规格书 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "3.3V"
+    },
+    {
+      "id": "ce",
+      "silkscreen": "CE",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "使能"
+    },
+    {
+      "id": "csn",
+      "silkscreen": "CSN",
+      "functions": [
+        "spi"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "片选"
+    },
+    {
+      "id": "sck",
+      "silkscreen": "SCK",
+      "functions": [
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "mosi",
+      "silkscreen": "MOSI",
+      "functions": [
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "miso",
+      "silkscreen": "MISO",
+      "functions": [
+        "spi"
+      ],
+      "side": "b",
+      "confidence": "high"
+    },
+    {
+      "id": "irq",
+      "silkscreen": "IRQ",
+      "functions": [
+        "interrupt"
+      ],
+      "side": "b",
+      "confidence": "high"
+    }
+  ]
+}

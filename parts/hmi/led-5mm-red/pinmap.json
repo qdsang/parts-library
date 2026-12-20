@@ -1,0 +1,38 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 26,
+    "direction_note": "长脚正极，短脚负极（灯内小片为正）"
+  },
+  "board": {
+    "width_mm": 5,
+    "height_mm": 8.6,
+    "orientation": "Ø5mm，脚长 8.6mm"
+  },
+  "verified": true,
+  "source_note": "极性依据 LED 通用封装约定 · 2026-12-15 录入",
+  "pins": [
+    {
+      "id": "anode",
+      "silkscreen": "A",
+      "functions": [
+        "digital",
+        "pwm"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "长脚 +"
+    },
+    {
+      "id": "cathode",
+      "silkscreen": "K",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "短脚 −"
+    }
+  ]
+}

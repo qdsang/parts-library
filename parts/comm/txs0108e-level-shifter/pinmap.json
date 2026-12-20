@@ -1,0 +1,199 @@
+{
+  "layout": {
+    "type": "dual",
+    "horizontal": true,
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "两排各 10 针，沿长边相对；丝印朝上，A 侧（低压）在丝印下方那排"
+  },
+  "board": {
+    "width_mm": 26,
+    "height_mm": 16,
+    "note": "两排沿长边，排间距 13.4mm"
+  },
+  "verified": false,
+  "verified_note": "A 侧 VA/A1…A8/OE、B 侧 VB/B1…B8/GND 是国内 HW-221 板的通用顺序；个别批次 OE 与 GND 位置对调，接线前对丝印认。",
+  "source_note": "引脚名依据 TI TXS0108E 数据手册与 HW-221 板丝印 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "a-va",
+      "silkscreen": "VA",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a1",
+      "silkscreen": "A1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a2",
+      "silkscreen": "A2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a3",
+      "silkscreen": "A3",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a4",
+      "silkscreen": "A4",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a5",
+      "silkscreen": "A5",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a6",
+      "silkscreen": "A6",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a7",
+      "silkscreen": "A7",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-a8",
+      "silkscreen": "A8",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "a-oe",
+      "silkscreen": "OE",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-vb",
+      "silkscreen": "VB",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b1",
+      "silkscreen": "B1",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b2",
+      "silkscreen": "B2",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b3",
+      "silkscreen": "B3",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b4",
+      "silkscreen": "B4",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b5",
+      "silkscreen": "B5",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b6",
+      "silkscreen": "B6",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b7",
+      "silkscreen": "B7",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-b8",
+      "silkscreen": "B8",
+      "functions": [
+        "digital"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    },
+    {
+      "id": "b-gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "power"
+      ],
+      "side": "b",
+      "confidence": "medium"
+    }
+  ]
+}

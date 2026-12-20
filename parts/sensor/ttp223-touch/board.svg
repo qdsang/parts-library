@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 396" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="44.5" y="38" width="220.0" height="300.0" rx="20.0" fill="url(#pcbGrad)"/><rect x="44.5" y="38" width="220.0" height="300.0" rx="20.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  
+  <g class="pin" data-pin="gnd"><circle class="pad-ring" cx="205.3" cy="90.0" r="16.4"/><circle class="pad-hole" cx="205.3" cy="90.0" r="9.0"/><circle class="pad-hit" cx="205.3" cy="90.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="sig"><circle class="pad-ring" cx="154.5" cy="90.0" r="16.4"/><circle class="pad-hole" cx="154.5" cy="90.0" r="9.0"/><circle class="pad-hit" cx="154.5" cy="90.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="vcc"><circle class="pad-ring" cx="103.7" cy="90.0" r="16.4"/><circle class="pad-hole" cx="103.7" cy="90.0" r="9.0"/><circle class="pad-hit" cx="103.7" cy="90.0" r="23.4" fill="transparent"/></g>
+  <text class="pad-label pad-label-in" x="205.3" y="124.4" text-anchor="middle" style="font-size:11.2px">GND</text>
+  <text class="pad-label pad-label-in" x="154.5" y="124.4" text-anchor="middle" style="font-size:11.2px">I/O</text><text class="pad-gpio pad-gpio-in" x="154.5" y="136.4" text-anchor="middle" style="font-size:8.4px">触摸输出</text>
+  <text class="pad-label pad-label-in" x="103.7" y="124.4" text-anchor="middle" style="font-size:11.2px">VCC</text><text class="pad-gpio pad-gpio-in" x="103.7" y="136.4" text-anchor="middle" style="font-size:8.4px">2–5.5V</text>
+  
+  
+
+  <text class="edge-note" x="154.5" y="18" text-anchor="middle">↑ TTP223 电容触摸按键模块 · x=0 端</text>
+  
+  
+  <text class="note" x="154.5" y="368" text-anchor="middle">俯视 · 元件面朝上 · 板框 15 × 11 mm</text>
+  <text class="note" x="154.5" y="384" text-anchor="middle">孔位/排针按机械数据：卖家标注实物图 + 正反面丝印（透视折算）</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 464" class="board-svg" id="boardSvg" data-geom="mech">
+  <style>
+    .board-svg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: transparent; }
+    .pad-label { fill: var(--svg-label, #2c4438); font-weight: 600; letter-spacing: .2px; }
+    .pad-gpio { fill: var(--svg-gpio, #617a6d); letter-spacing: .2px; }
+    .pad-label-in { fill: var(--svg-label-in, #eaf2ec); }
+    .pad-gpio-in { fill: var(--svg-gpio-in, #9db5a6); }
+    .pad-ring { fill: #c9a227; stroke: #7d6415; stroke-width: .8; }
+    .pad-hole { fill: #0b120e; }
+    .pin { cursor: pointer; }
+    .pin:hover .pad-ring { fill: #ffd85e; }
+    .note { fill: var(--svg-note, #6f8076); font-size: 9.2px; letter-spacing: .3px; }
+    .edge-note { fill: var(--svg-label, #2c4438); font-size: 10px; font-weight: 600; letter-spacing: .5px; }
+    .board-svg .is-active .pad-ring { fill: #ffd85e; stroke: #fff6c9; }
+    .board-svg .is-dim { opacity: .28; }
+  </style>
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0f1d16"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="pcb" x="75.0" y="38" width="320.0" height="368.0" rx="20.0" fill="url(#pcbGrad)"/><rect x="75.0" y="38" width="320.0" height="368.0" rx="20.0" fill="none" stroke="#2c4a3a" stroke-width="1.6"/>
+  
+  <g class="pin" data-pin="in1"><circle class="pad-ring" cx="365.0" cy="95.0" r="16.4"/><circle class="pad-hole" cx="365.0" cy="95.0" r="9.0"/><circle class="pad-hit" cx="365.0" cy="95.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in2"><circle class="pad-ring" cx="365.0" cy="145.8" r="16.4"/><circle class="pad-hole" cx="365.0" cy="145.8" r="9.0"/><circle class="pad-hit" cx="365.0" cy="145.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="vcc"><circle class="pad-ring" cx="365.0" cy="196.6" r="16.4"/><circle class="pad-hole" cx="365.0" cy="196.6" r="9.0"/><circle class="pad-hit" cx="365.0" cy="196.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="gnd-1"><circle class="pad-ring" cx="365.0" cy="247.4" r="16.4"/><circle class="pad-hole" cx="365.0" cy="247.4" r="9.0"/><circle class="pad-hit" cx="365.0" cy="247.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in3"><circle class="pad-ring" cx="365.0" cy="298.2" r="16.4"/><circle class="pad-hole" cx="365.0" cy="298.2" r="9.0"/><circle class="pad-hit" cx="365.0" cy="298.2" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="in4"><circle class="pad-ring" cx="365.0" cy="349.0" r="16.4"/><circle class="pad-hole" cx="365.0" cy="349.0" r="9.0"/><circle class="pad-hit" cx="365.0" cy="349.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="out1"><circle class="pad-ring" cx="105.0" cy="95.0" r="16.4"/><circle class="pad-hole" cx="105.0" cy="95.0" r="9.0"/><circle class="pad-hit" cx="105.0" cy="95.0" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="out2"><circle class="pad-ring" cx="105.0" cy="145.8" r="16.4"/><circle class="pad-hole" cx="105.0" cy="145.8" r="9.0"/><circle class="pad-hit" cx="105.0" cy="145.8" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="out3"><circle class="pad-ring" cx="105.0" cy="196.6" r="16.4"/><circle class="pad-hole" cx="105.0" cy="196.6" r="9.0"/><circle class="pad-hit" cx="105.0" cy="196.6" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="out4"><circle class="pad-ring" cx="105.0" cy="247.4" r="16.4"/><circle class="pad-hole" cx="105.0" cy="247.4" r="9.0"/><circle class="pad-hit" cx="105.0" cy="247.4" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="vint"><circle class="pad-ring" cx="105.0" cy="298.2" r="16.4"/><circle class="pad-hole" cx="105.0" cy="298.2" r="9.0"/><circle class="pad-hit" cx="105.0" cy="298.2" r="23.4" fill="transparent"/></g>
+  <g class="pin" data-pin="slp"><circle class="pad-ring" cx="105.0" cy="349.0" r="16.4"/><circle class="pad-hole" cx="105.0" cy="349.0" r="9.0"/><circle class="pad-hit" cx="105.0" cy="349.0" r="23.4" fill="transparent"/></g>
+  
+  <text class="pad-label" x="63.0" y="94.0" text-anchor="end" style="font-size:11.2px">OUT1</text><text class="pad-gpio" x="63.0" y="105.0" text-anchor="end" style="font-size:8.4px">A+</text>
+  <text class="pad-label" x="63.0" y="144.8" text-anchor="end" style="font-size:11.2px">OUT2</text><text class="pad-gpio" x="63.0" y="155.8" text-anchor="end" style="font-size:8.4px">A−</text>
+  <text class="pad-label" x="63.0" y="195.6" text-anchor="end" style="font-size:11.2px">OUT3</text><text class="pad-gpio" x="63.0" y="206.6" text-anchor="end" style="font-size:8.4px">B−</text>
+  <text class="pad-label" x="63.0" y="246.4" text-anchor="end" style="font-size:11.2px">OUT4</text><text class="pad-gpio" x="63.0" y="257.4" text-anchor="end" style="font-size:8.4px">B+</text>
+  <text class="pad-label" x="63.0" y="297.2" text-anchor="end" style="font-size:11.2px">VINT</text><text class="pad-gpio" x="63.0" y="308.2" text-anchor="end" style="font-size:8.4px">2.7–10.8V</text>
+  <text class="pad-label" x="63.0" y="348.0" text-anchor="end" style="font-size:11.2px">SLP</text><text class="pad-gpio" x="63.0" y="359.0" text-anchor="end" style="font-size:8.4px">使能</text>
+  <text class="pad-label" x="407.0" y="94.0" text-anchor="start" style="font-size:11.2px">IN1</text><text class="pad-gpio" x="407.0" y="105.0" text-anchor="start" style="font-size:8.4px">A 路</text>
+  <text class="pad-label" x="407.0" y="144.8" text-anchor="start" style="font-size:11.2px">IN2</text><text class="pad-gpio" x="407.0" y="155.8" text-anchor="start" style="font-size:8.4px">A 路</text>
+  <text class="pad-label" x="407.0" y="195.6" text-anchor="start" style="font-size:11.2px">VCC</text><text class="pad-gpio" x="407.0" y="206.6" text-anchor="start" style="font-size:8.4px">3.3/5V</text>
+  <text class="pad-label" x="407.0" y="250.4" text-anchor="start" style="font-size:11.2px">GND</text>
+  <text class="pad-label" x="407.0" y="297.2" text-anchor="start" style="font-size:11.2px">IN3</text><text class="pad-gpio" x="407.0" y="308.2" text-anchor="start" style="font-size:8.4px">B 路</text>
+  <text class="pad-label" x="407.0" y="348.0" text-anchor="start" style="font-size:11.2px">IN4</text><text class="pad-gpio" x="407.0" y="359.0" text-anchor="start" style="font-size:8.4px">B 路</text>
+
+  <text class="edge-note" x="235" y="18" text-anchor="middle">↑ DRV8833 双路电机驱动模块 · x=0 端</text>
+  
+  
+  <text class="note" x="235" y="436" text-anchor="middle">俯视 · 元件面朝上 · 板框 18.4 × 16 mm</text>
+  <text class="note" x="235" y="452" text-anchor="middle">孔位/排针按机械数据：零件档案里的长宽高（卖家页 / 资料标注）</text>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 1.0,
+    "px_per_mm": 6,
+    "direction_note": "8 针 FPC：R1–R4、C1–C4 依次排；正反接反也能用，只是行列颠倒"
+  },
+  "board": {
+    "width_mm": 76.9,
+    "height_mm": 76.9,
+    "note": "薄膜本体，排线从一侧引出"
+  },
+  "verified": false,
+  "verified_note": "引脚顺序按通用 4×4 薄膜键盘接法录入，未用万用表逐根核。",
+  "source_note": "通用 4×4 矩阵键盘定义 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "r1",
+      "silkscreen": "R1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 1 行"
+    },
+    {
+      "id": "r2",
+      "silkscreen": "R2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 2 行"
+    },
+    {
+      "id": "r3",
+      "silkscreen": "R3",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 3 行"
+    },
+    {
+      "id": "r4",
+      "silkscreen": "R4",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 4 行"
+    },
+    {
+      "id": "c1",
+      "silkscreen": "C1",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 1 列"
+    },
+    {
+      "id": "c2",
+      "silkscreen": "C2",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 2 列"
+    },
+    {
+      "id": "c3",
+      "silkscreen": "C3",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 3 列"
+    },
+    {
+      "id": "c4",
+      "silkscreen": "C4",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "第 4 列"
+    }
+  ]
+}

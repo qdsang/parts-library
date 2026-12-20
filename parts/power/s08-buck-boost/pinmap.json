@@ -1,0 +1,56 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 18,
+    "direction_note": "不是排针件：V+/V- 在一侧、Vo+/Vo- 在对侧的 4 个焊盘"
+  },
+  "board": {
+    "width_mm": 18,
+    "height_mm": 14,
+    "note": "输入焊盘一侧、输出焊盘对侧，中间两颗电感"
+  },
+  "verified": false,
+  "verified_note": "焊盘位置与档位焊盘都按实物图比例估；V+/V- 与 Vo+/Vo- 不要接反。",
+  "source_note": "引脚名依据实物丝印 V+/V-/Vo+/Vo- · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "vin",
+      "silkscreen": "V+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low",
+      "sub": "2.5–15V 输入"
+    },
+    {
+      "id": "vo",
+      "silkscreen": "Vo+",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "low",
+      "sub": "稳压输出"
+    },
+    {
+      "id": "gnd_o",
+      "silkscreen": "Vo-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "V-",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "low"
+    }
+  ]
+}

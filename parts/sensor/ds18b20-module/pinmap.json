@@ -1,0 +1,49 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 16,
+    "direction_note": "3 针在右端短边沿板宽排；图示从左→右 GND / VCC / DAT（实物丝印自上而下 DAT/VCC/GND）"
+  },
+  "board": {
+    "width_mm": 23.4,
+    "height_mm": 20.7,
+    "note": "黑色端子转接板，绿色端子在一端、3 针在另一端短边，2 孔在排针端两角"
+  },
+  "verified": true,
+  "verified_note": "实物照丝印 DAT/VCC/GND 清楚，排针在端子对端短边。",
+  "source_note": "引脚名依据 Maxim DS18B20 数据手册与实物丝印 · 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "dat",
+      "silkscreen": "DAT",
+      "functions": [
+        "digital",
+        "analog"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "1-Wire 数据"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "medium",
+      "sub": "3–5.5V"
+    },
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "medium"
+    }
+  ],
+  "verified_at": "2026-12-20"
+}

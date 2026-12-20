@@ -1,0 +1,196 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: sensor-hx711-loadcell
+name: HX711 称重 AD 模块
+aliases: [HX711, 称重模块, 电子秤模块, 应变片放大板]
+category: sensor
+subcategory: weight
+tags: [24 位, 称重, 应变片, 双通道, 绿色板]
+status: draft
+identity:
+  vendor: 多家（芯片 Avia）
+  chip: HX711
+  series: HX711
+  note: 电子秤的标准前端：24 位 ADC + 128 倍增益，直接读四线应变片（称重传感器）。称重、料位、按压检测都用它。
+specs:
+  - key: resolution
+    label: 分辨率
+    value: 24
+    unit: bit
+    source: official
+    verified_at: null
+  - key: gain
+    label: 增益
+    value: A 通道 128× / B 通道 32×
+    source: official
+    verified_at: null
+    note: B 通道常用来接第二路或做温度补偿，多数项目只用 A
+  - key: rate
+    label: 采样率
+    value: 10 或 80
+    unit: Hz
+    source: official
+    verified_at: null
+    note: 由板上 RATE 焊盘选，默认 10Hz（更稳）
+  - key: supply
+    label: 供电
+    value: 2.7–5.5
+    unit: V
+    source: official
+    verified_at: null
+  - key: current
+    label: 工作电流
+    value: '1.5'
+    unit: mA
+    source: official
+    verified_at: null
+  - key: bridge_v
+    label: 传感器激励
+    value: 等于 VCC
+    source: official
+    verified_at: null
+    note: E+/E− 输出就是供电电压，5V 供电时给应变片 5V
+interfaces:
+  electrical:
+    connector: 4P 排针（主控侧）+ 4P 焊孔（传感器侧）
+    logic_voltage: 3.3
+    input_voltage: [2.7, 5.5]
+    five_v_tolerant: true
+    supply_current_ma:
+      idle: 1.5
+      peak: 2
+    note: 用 3.3V 供电时激励电压也变 3.3V，灵敏度会降，称重前要重新标定零点与量程。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 8
+    note: 板 33.5×20.4mm，四角各 1 个 M3 孔；两端各 4 孔：传感器侧 E+/E−/A−/A+ 为焊盘，主控侧 GND/DT/SCK/VCC 为排针
+capabilities:
+  analog: true
+dimensions:
+  length: 33.5
+  width: 20.4
+  height: 4
+  weight: 4
+  bbox_tolerance: 0.6
+  note: 卖家页标注 33.5×20.4mm / 4g，与常见的"绿板大体积"版一致
+mechanical:
+  grade: surveyed
+  source:
+    name: 卖家标注实物图 + 正反面丝印（透视折算）
+    note: 外形取厂家/卖家标注值；孔位与排针按板框比例从正反面实物照折算（photo，不是卡尺/图纸直读），建模与选螺丝可用，做精装夹具前卡尺复核
+    checked_at: "2026-12-20"
+  outline:
+    shape: rect
+    length_mm: 33.5
+    width_mm: 20.4
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: photo
+  mount_holes:
+    - x: 2.2
+      "y": 2.2
+      d: 3.2
+      label: M1
+      pos_source: photo
+    - x: 31.3
+      "y": 2.2
+      d: 3.2
+      label: M2
+      pos_source: photo
+    - x: 31.3
+      "y": 18.2
+      d: 3.2
+      label: M3
+      pos_source: photo
+    - x: 2.2
+      "y": 18.2
+      d: 3.2
+      label: M4
+      pos_source: photo
+  headers:
+    rows: 2
+    count: 4
+    pitch_mm: 2.54
+    along: z
+    first_z_mm: 6.39
+    first_x_mm: 1
+    row_gap_mm: 25.6
+    drill_d_mm: 1
+    drill_source: assumed
+    source: photo
+    render_pins: true
+    pins_shown_by_default: false
+    pin_order:
+      side_a_row: low
+      side_a_reversed: false
+      side_b_reversed: false
+      matched: 8/8
+  caveat: 绿色 HX711 大板 33.5×20.4：两端短边各 1 组 4 孔，均沿板宽排（首孔距边 6.39mm）；一端 E+/E−/A−/A+（焊盘），另一端 GND/DT/SCK/VCC（排针），两组间距约 25.6mm；四角 4 个 Ø3.2 孔。
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: pcb
+      name: pcb
+      color: [0.12, 0.42, 0.22]
+      metallic: 0.25
+      roughness: 0.55
+    - shape: box
+      name: header
+      at: [11.6, 2.25, 8.5]
+      size: [10.3, 2.5, 2.5]
+      color: [0.08, 0.08, 0.09]
+      metallic: 0.15
+      roughness: 0.8
+    - shape: box
+      name: chip
+      at: [0, 1.7, 0]
+      size: [9.4, 1.0, 7.6]
+      color: [0.1, 0.1, 0.11]
+      metallic: 0.25
+      roughness: 0.5
+    - shape: box
+      name: cap
+      at: [-12, 1.7, 5]
+      size: [3.2, 1.2, 1.6]
+      color: [0.78, 0.62, 0.32]
+      metallic: 0.6
+      roughness: 0.4
+  note: 绿板 + 中置 SOP-16 芯片 + 主控侧 4 针 + 传感器侧 4 焊孔，两端各 4 孔沿板宽排。
+stock:
+  qty: 0
+  location: null
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-detail.jpg
+    source: 第三方商品图（1688）
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正面俯视，图上标了 33.5×20.4mm / 4g；右侧是配套排针
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-16
+    note: 正视角：左侧 E+/E−/A−/A+/B−/B+ 传感端，右侧 GND/DT/SCK/VCC 主控端
+price_summary:
+  currency: CNY
+  range: [2.5, 6]
+  typical: 3.6
+  checked_at: null
+  note: 经验区间：单模块 ¥2.5–4，含 1kg/5kg 传感器套装约 ¥10–20。
+resources:
+  - type: datasheet
+    label: Avia HX711 数据手册（PDF）
+    url: "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf"
+    accessed_at: 2026-12-16
+  - type: tutorial
+    label: SparkFun HX711 称重传感器接线与标定
+    url: "https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide"
+    accessed_at: 2026-12-16
+pinmap: pinmap.json

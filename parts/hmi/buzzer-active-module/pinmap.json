@@ -1,0 +1,47 @@
+{
+  "layout": {
+    "type": "single",
+    "pitch_mm": 2.54,
+    "px_per_mm": 14,
+    "direction_note": "3 针竖排在一端，蜂鸣器在另一端"
+  },
+  "board": {
+    "width_mm": 32,
+    "height_mm": 13,
+    "note": "32×13 长条板，1 个 M3 孔"
+  },
+  "verified": false,
+  "verified_note": "GND/I-O/VCC 是 MH-FMD 这版的丝印；不同批次可能把 I/O 写成 S 或 SIG。",
+  "source_note": "引脚名依据实物丝印（MH-FMD）· 2026-12-16 录入",
+  "pins": [
+    {
+      "id": "gnd",
+      "silkscreen": "GND",
+      "functions": [
+        "ground"
+      ],
+      "side": "a",
+      "confidence": "high"
+    },
+    {
+      "id": "io",
+      "silkscreen": "I/O",
+      "functions": [
+        "digital"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "低电平触发"
+    },
+    {
+      "id": "vcc",
+      "silkscreen": "VCC",
+      "functions": [
+        "power"
+      ],
+      "side": "a",
+      "confidence": "high",
+      "sub": "3.3–5V"
+    }
+  ]
+}

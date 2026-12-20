@@ -1,0 +1,232 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+id: power-boost-mt3608
+name: MT3608 升压模块（2A）
+aliases:
+  - 升压模块
+  - boost 模块
+  - MT3608
+  - 可调升压
+  - DC-DC 升压
+category: power
+subcategory: boost-converter
+tags:
+  - 升压
+  - 可调
+  - 2A
+  - 电位器
+status: draft
+identity:
+  vendor: 多家
+  chip: MT3608
+  series: null
+  note: 只能升压（输出必须比输入高），降压用 LM2596。输入侧常带一个 Micro-USB 口方便取电，注意那个口只能进不能出。
+specs:
+  - key: vin
+    label: 输入电压
+    value: 2–24
+    unit: V
+    source: official
+    verified_at: null
+  - key: vout
+    label: 输出电压
+    value: 最高 28
+    unit: V
+    source: official
+    verified_at: null
+    note: 电位器顺时针升压；空载调到目标值再带载微调
+  - key: current
+    label: 输出电流
+    value: 2（峰值，持续建议 ≤1）
+    unit: A
+    source: community
+    verified_at: null
+    note: 升压比越大可用电流越小，5V→12V 带 1A 以上发热明显
+  - key: efficiency
+    label: 效率
+    value: 约 93
+    unit: '%'
+    source: community
+    verified_at: null
+  - key: freq
+    label: 开关频率
+    value: 1.2
+    unit: MHz
+    source: official
+    verified_at: null
+    note: 频率高，电感和电容可以做小，这也是模块只有手指大的原因
+  - key: size
+    label: 外形
+    value: 36 × 17 × 14
+    source: community
+    verified_at: null
+interfaces:
+  electrical:
+    connector: 焊接焊盘 2×2（VIN+/VIN-、VOUT+/VOUT-），部分版本带 Micro-USB 输入
+    logic_voltage: 3.3
+    input_voltage:
+      - 2
+      - 24
+    five_v_tolerant: true
+    supply_current_ma:
+      typical: 1000
+    note: 焊盘不是端子，线要焊上去；没有防反接，接反大概率烧芯片。输入输出共地（非隔离）。
+  mechanical:
+    mount: none
+    note: 没有安装孔，靠双面胶或热缩管固定
+capabilities:
+  adjustable: true
+  isolation: false
+dimensions:
+  length: 37.3
+  width: 17.3
+  height: 14
+  weight: 5
+  bbox_tolerance: 5
+mechanical:
+  grade: approximate
+  source:
+    name: 零件档案里的长宽高（卖家页 / 资料标注）
+    note: 只做外形，长宽直接取 dimensions；板厚、圆角按这类模块的常见值给，不是量出来的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 37.3, width_mm: 17.3, corner_r_mm: 1, corner_r_source: assumed }
+  thickness_mm: 1.6
+  thickness_source: assumed
+  mount_holes_source: confirmed_none
+  mount_holes: []
+  pin_holes_source: not_applicable
+  caveat: "外形按卖家标注图取 37.3×17.3（原记 36×17，已更正），板厚 1.6 是推定值。接线是两端 4 个大通孔焊盘（VIN± / VOUT±，孔径约 Ø1.0），不是 2.54 排针；板上没有独立安装孔。"
+model:
+  status: draft
+  glb: model/part.glb
+  origin: bbox_center
+  geometry:
+    - shape: box
+      name: pcb
+      at:
+        - 0
+        - 0
+        - 0
+      size:
+        - 36
+        - 1.6
+        - 17
+      color:
+        - 0.1
+        - 0.2
+        - 0.45
+      metallic: 0.1
+      roughness: 0.6
+    - shape: cyl
+      name: inductor
+      at:
+        - -4
+        - 3.4
+        - 0
+      r: 5
+      h: 4.5
+      axis: 'y'
+      color:
+        - 0.28
+        - 0.28
+        - 0.3
+      metallic: 0.4
+      roughness: 0.5
+      seg: 24
+    - shape: box
+      name: pot
+      at:
+        - 7
+        - 4.4
+        - 0
+      size:
+        - 7
+        - 7
+        - 7
+      color:
+        - 0.2
+        - 0.38
+        - 0.8
+      metallic: 0
+      roughness: 0.6
+    - shape: box
+      name: diode
+      at:
+        - 2
+        - 2.4
+        - -5
+      size:
+        - 4
+        - 2
+        - 3
+      color:
+        - 0.1
+        - 0.1
+        - 0.11
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: chip
+      at:
+        - -9
+        - 2.2
+        - 4
+      size:
+        - 3
+        - 1.2
+        - 3
+      color:
+        - 0.09
+        - 0.09
+        - 0.1
+      metallic: 0.3
+      roughness: 0.5
+    - shape: box
+      name: usb
+      at:
+        - -18
+        - 1.6
+        - 0
+      size:
+        - 7.5
+        - 3.2
+        - 6
+      color:
+        - 0.16
+        - 0.165
+        - 0.18
+      metallic: 0.3
+      roughness: 0.5
+  note: PCB + 环形电感 + 蓝色电位器 + 二极管 + 芯片 + 输入 Micro-USB（部分版本没有）。
+stock:
+  qty: 3
+  location: 元件盒 E-3
+  price: null
+  currency: CNY
+  purchased_at: null
+photos:
+  - view: front
+    file: 01-front.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: VIN+/VIN-/VOUT+/VOUT- 焊盘与 37.3×17.3 尺寸标注
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 带 Micro-USB 输入的版本，蓝色电位器与 220 电感并列
+price_summary:
+  currency: CNY
+  range:
+    - 2
+    - 6
+  typical: 3
+  checked_at: null
+  note: 单块 ¥2–4；带 USB 口或带数显的 ¥5 上下。同款大量出现在"电池升 9V/12V"套件里。
+resources:
+  - type: datasheet
+    label: MT3608 数据手册（Olimex 镜像 PDF）
+    url: https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf
+    accessed_at: 2026-12-15
+    note: 1.2MHz、2–24V 输入、最高 28V 输出、内部限流都能查到

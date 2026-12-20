@@ -1,0 +1,266 @@
+# 本文件是零件的唯一真源。字段含义见 schema/part.schema.json
+# 批量录入时用脚本打过草稿，之后手改这里——别再去改脚本。
+id: mcu-rp2040-pico
+name: Raspberry Pi Pico
+aliases:
+  - 树莓派 Pico
+  - RP2040 Pico
+  - Pico 开发板
+  - rp2040
+category: mcu
+subcategory: dev-board
+tags:
+  - 3.3V域
+  - 无wifi
+  - PIO
+  - 双核
+  - 面包板
+  - 便宜
+status: partial
+identity:
+  vendor: Raspberry Pi
+  chip: RP2040
+  series: RP2040
+  note: 没有无线，但 PIO 能软件模拟各种时序（WS2812、DVI、逻辑分析仪都有人做）。引脚顺序固定、五种官方文档齐，最省心的一块。
+specs:
+  - key: mcu
+    label: 主控
+    value: RP2040
+    source: official
+    verified_at: null
+  - key: cores
+    label: 核心
+    value: 双核 ARM Cortex-M0+
+    unit: 133MHz
+    source: official
+    verified_at: null
+  - key: sram
+    label: 片内 SRAM
+    value: 264
+    unit: KB
+    source: official
+    verified_at: null
+  - key: flash
+    label: Flash
+    value: 2
+    unit: MB
+    source: official
+    verified_at: null
+    note: 板载 QSPI Flash
+  - key: adc
+    label: ADC
+    value: 3 × 12bit（4 通道）
+    source: official
+    verified_at: null
+    note: GPIO26–28 + 内部温度传感器
+  - key: pio
+    label: PIO
+    value: 2 组 × 4 状态机
+    source: official
+    verified_at: null
+    note: 这是 RP2040 的杀手锏：用软件精确控时序
+  - key: usb
+    label: USB
+    value: micro-USB 1.1
+    source: official
+    verified_at: null
+interfaces:
+  electrical:
+    connector: micro-USB
+    logic_voltage: 3.3
+    input_voltage:
+      - 1.8
+      - 5.5
+    five_v_tolerant: false
+    supply_current_ma:
+      idle: 25
+      peak: 100
+    note: VSYS 可吃 1.8–5.5V（板载 SMPS 降压），VBUS 是 USB 的 5V 直通。IO 3.3V 域，不可 5V。
+  mechanical:
+    mount: header
+    header_pitch: 2.54
+    pin_count: 40
+    mount_hole_dia: 2.1
+    hole_pitch: 17.78
+    note: 两列各 20 脚，排距 17.78（0.7 英寸）；四角 4 个 ø2.1 安装孔。孔位坐标在下面的顶层 mechanical 里
+capabilities:
+  digital:
+    - - 全部 GP0–GP28
+      - GP26–28 也是模拟脚
+  pwm:
+    - - 全部 GPIO
+      - 8 个 PWM 切片 × 2 通道
+  analog:
+    - - ADC0–ADC2
+      - GPIO26、27、28
+  interrupt:
+    - - 全部 GPIO
+      - 四个方向都能触发
+buses:
+  i2c:
+    sda: GP4
+    scl: GP5
+    voltage: 3.3
+    note: I2C0 默认；I2C1 常在 GP6/GP7
+  spi:
+    mosi: GP19
+    miso: GP16
+    sck: GP18
+    cs: GP17
+    voltage: 3.3
+    note: SPI0 默认
+  uart:
+    rx: GP1
+    tx: GP0
+    voltage: 3.3
+    note: UART0 默认；UART1 常在 GP4/GP5
+builtin:
+  - type: led-green
+    pin: GPIO25
+    note: 板载绿色 LED，接 GP25（不是普通用户脚，占用了也还能用）
+  - type: button-boot
+    pin: null
+    note: BOOTSEL 键，按住上电进 USB 大容量存储模式
+  - type: regulator
+    pin: null
+    note: 板载 SMPS，VSYS 输入
+breakout:
+  exposed_count: 40
+  exposed:
+    - GP0
+    - GP1
+    - GND
+    - GP2
+    - GP3
+    - GND
+    - GP4
+    - GP5
+    - GND
+    - GP6
+    - GP7
+    - GND
+    - GP8
+    - GP9
+    - GND
+    - GP10
+    - GP11
+    - GND
+    - GP12
+    - GP13
+    - VBUS
+    - VSYS
+    - GND
+    - 3V3_EN
+    - 3V3
+    - ADC_VREF
+    - GP28
+    - GND
+    - GP27
+    - GP26
+    - RUN
+    - GP22
+    - GND
+    - GP21
+    - GP20
+    - GP19
+    - GP18
+    - GND
+    - GP17
+    - GP16
+  note: 左列 1–20（GP0 在上，GP13 在下），右列 21–40（VBUS 在上，GP16 在下）。40 脚里有 8 个 GND，实际可用 IO 是 26 个。
+dimensions:
+  length: 51
+  width: 21
+  height: 3.5
+  weight: 3
+  bbox_tolerance: 2
+  note: 51×21 是板框，板厚 1.0。3D 包围盒量出来 52.3 是因为 micro-USB 口往外凸 1.3mm——做壳体开口要按 52.3 留
+mechanical:
+  grade: cad
+  source:
+    name: Raspberry Pi 官方 STEP（Pico-R3.step）
+    url: https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008311-DS-1-Pico-R3-step.zip
+    note: 板框、板厚、40 个排针孔、4 个安装孔全部从 STEP 三角化后量出来（scripts/import-step-holes.mjs），不是照尺寸图推的
+    checked_at: 2026-12-16
+  outline: { shape: rounded_rect, length_mm: 51.0, width_mm: 21.0, corner_r_mm: 1.0, corner_r_source: assumed }
+  thickness_mm: 1.0
+  thickness_source: measured
+  # 板坐标：左下角为原点，X 沿长边（USB 口在 X≈0 一端），Y 沿宽边。全部 STEP 实测。
+  mount_holes:
+    - { label: 左下（USB 端·窄侧）, x: 2.0, y: 4.8, d: 2.1, pos_source: cad, d_source: cad }
+    - { label: 左上（USB 端·宽侧）, x: 2.0, y: 16.2, d: 2.1, pos_source: cad, d_source: cad }
+    - { label: 右下（SWD 端·窄侧）, x: 49.0, y: 4.8, d: 2.1, pos_source: cad, d_source: cad }
+    - { label: 右上（SWD 端·宽侧）, x: 49.0, y: 16.2, d: 2.1, pos_source: cad, d_source: cad }
+  mount_holes_source: cad
+  headers:
+    axis: y
+    rows: 2
+    count: 20
+    pitch_mm: 2.54
+    # axis: y 的口径：first_x 沿长边数脚（USB 端 1.37 起），first_y 是窄侧那一列的横向位置
+    first_x_mm: 1.37
+    first_y_mm: 1.61
+    row_gap_mm: 17.78
+    drill_d_mm: 1.0
+    render_pins: false
+    pins_shown_by_default: false
+    pin_height_mm: 8.5
+    drill_source: measured
+    pin_order: { side_a_row: high, side_a_reversed: false, side_b_reversed: false, matched: "40/40" }
+    note: 两列各 20 孔、排距 17.78（0.7 英寸），孔中心距 USB 端 1.37、距两侧边 1.61，均 STEP 实测；官方尺寸图上首孔标 1.5，装机前用卡尺复核这一项。顶视 USB 朝上（x=0 端）：左列 GP0→GP13，右列 VBUS→GP16。
+  caveat: 板厚 1.0、孔径 1.0、安装孔 2.1 都是 STEP 实体量得；外框的圆角 R1.0 是推定的，STEP 边上有 castellated 半孔切口，取圆角矩形更干净。
+model:
+  status: vendor
+  glb: model/part.glb
+  origin: bbox_center
+  # 这块板不走声明式几何：官方给了 STEP，直接三角化搬进来。
+  # 开孔、USB 口、BOOTSEL、RP2040、闪存、屏下的焊盘全是 CAD 切出来的。
+  source: vendor_step
+  vendor:
+    name: Pico-R3.step
+    file: model/vendor.step
+    url: https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008311-DS-1-Pico-R3-step.zip
+    accessed_at: 2026-12-16
+    meshes: 17
+    triangles: 20680
+    note: 用 occt-import-js 三角化；STEP 里长边沿 Z 轴，导入时绕 Y 转了 90° 让长边落到 X 轴（USB 口朝 -X）。原件 1.7MB 存在 model/vendor.step，可直接回 CAD。
+stock:
+  qty: 0
+  location: 元件盒 A-4
+  price: null
+  currency: CNY
+  purchased_at: null
+
+photos:
+  - view: detail
+    file: 01-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: 正反面竖排，板边 GP0–GP40 丝印连续可读
+  - view: detail
+    file: 02-detail.jpg
+    source: 第三方商品图
+    license: unknown
+    captured_at: 2026-12-15
+    note: PCB 顶/底视图，能看出调试焊盘与 BOOTSEL 位置
+
+price_summary:
+  currency: CNY
+  range:
+    - 19
+    - 45
+  typical: 25
+  checked_at: null
+  note: 原厂 ¥30 左右，国产兼容板（如 YD-RP2040）¥19 起；注意兼容板的引脚定义可能改过。
+resources:
+  - type: datasheet
+    label: Raspberry Pi Pico 官方数据手册（PDF）
+    url: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+    accessed_at: '2026-12-15'
+    note: 第 3 章就是完整 40 脚定义表
+  - type: pinout
+    label: Pico 官方引脚图（PDF）
+    url: https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf
+    accessed_at: '2026-12-15'
+pinmap: pinmap.json
